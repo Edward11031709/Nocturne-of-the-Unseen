@@ -1,16 +1,1162 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>幽玄星夜 | Nocturne of the Unseen</title><style>
-:root{color-scheme:dark;--bg:#090b16;--panel:#14182a;--line:#34304d;--ink:#f0ecfa;--muted:#aaa6bf;--violet:#b9a5ff;--gold:#d9c18b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#29213f,transparent 38%),radial-gradient(ellipse at 90% 20%,#142b42,transparent 30%),var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #ffffff14}.brand{font-weight:800;letter-spacing:.14em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.2em}button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid var(--line);background:#191d31;border-radius:12px;padding:11px 16px}button:hover{border-color:var(--violet)}.primary{background:linear-gradient(120deg,#7868b4,#4e4a80)}main{max-width:1050px;margin:auto;padding:42px 22px 70px}.eyebrow{font-size:12px;color:var(--gold);letter-spacing:.2em}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;padding:20px 0 38px}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:.08em}.hero h1 small{display:block;color:var(--violet);font-size:15px;letter-spacing:.2em;margin-top:15px}.muted,p{color:var(--muted)}.orb{height:210px;border:1px solid #b9a5ff44;border-radius:50%;display:grid;place-items:center;font-size:55px;color:#d6caff;text-shadow:0 0 25px #a88aff;background:radial-gradient(circle,#5b4a8033,transparent 65%)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.game{background:linear-gradient(145deg,#151a2c,#0e1220);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin:8px 0}.card p{font-size:14px}.section{margin-top:34px}.game{max-width:760px;margin:10px auto;padding:clamp(18px,4vw,34px)}.scene{background:#0b0e19;border:1px solid #44395e;border-radius:15px;padding:20px;margin:18px 0}.clue{border-left:2px solid var(--gold);padding:10px 14px;background:#ffffff06;margin:10px 0}.choices{display:grid;gap:10px}.choices button{text-align:left}.feedback{background:#29223f;padding:15px;border-radius:12px;margin:15px 0}.pill{display:inline-block;border:1px solid var(--line);padding:4px 10px;border-radius:99px;color:var(--muted);font-size:13px}.footer{text-align:center;border-top:1px solid #ffffff12;color:#77758e;padding:22px;font-size:12px}@media(max-width:700px){.hero{grid-template-columns:1fr}.orb{height:135px}.grid{grid-template-columns:1fr}}
-</style></head><body><header><div class="brand">幽玄星夜<small>NOCTURNE OF THE UNSEEN</small></div><button id="lang">English</button></header><main id="app"></main><div class="footer">Original fantasy RPG prototype · Progress saved locally in this browser</div><script>
-var lang="zh",stage=0,artifact=false,companion=false,clues=false,deductionCorrect=false;
-var d={
-zh:{ey:"星夜序章 · 可玩原型",title:"在未知凝視你之前，<br>先學會凝視未知。",desc:"踏入幽玄星夜。調查異常、辨識規則、帶回禁忌之物，在每次探索中逐步接近世界真相。",start:"開始探索",hub:"觀測者基地",hubdesc:"你的臨時據點。遠方星辰正按照某種規律移動。",mission:"異常領域 · 01",name:"午夜觀測站",md:"停擺多年的觀測站重新亮起。值班紀錄只有三條，最後一條卻寫著你的名字。",enter:"進入領域",back:"返回基地",inspect:"調查線索",q:"錄音帶播放時，你聽見三次敲門。你會？",a:["立刻回答門外的人","先核對播放設備與指示燈，再決定是否回應","直接打開不存在的門"],correct:"你交叉比對聲音與設備紀錄，發現異常正在模仿規則，而不是遵守規則。",wrong:"你急於行動，觀測站的空間開始重疊。仍有機會撤離，但代價增加。",partial:"你未完全理解異常，但選擇了安全路線。封存物成功回收，基地將繼續研究殘缺紀錄。",q2:"走廊出現一扇不在原始平面圖上的門。你已確認它是異常。",b:["進門尋找答案","記錄位置，沿已驗證路線撤離","呼喚門後的聲音"],good:"你沿著驗證過的路線撤離。禁忌物「逆時星針」微微震動，一個沉默的影子跟了回來。",bad:"你帶著殘缺紀錄逃出觀測站。部分記憶模糊，但封存物仍在包裹內。",end:"探索結束",safe:"成功撤離",rough:"失序侵蝕",replay:"再次探索",relic:"逆時星針",pet:"無聲引路者",found:"已回收",reset:"重置原型",progress:"旅程紀錄",empty:"尚未探索",clues:["鐘停在 00:17，秒針卻逆向移動。","玻璃倒影出現走廊裡不存在的門。","守則：三次敲門切勿回應；若只有兩次，先確認來源。","錄音帶有三次敲門聲，播放指示燈卻只閃兩次。"],features:["異常調查","規則推理","禁忌物回收"],fd:["搜集環境線索，判斷哪些現象值得相信。","拼合觀察成為行動準則，承擔判斷後果。","帶回探索成果，逐步開啟後續成長。"]},
-en:{ey:"PROLOGUE · PLAYABLE PROTOTYPE",title:"Before the unknown<br>looks back, learn to observe.",desc:"Investigate anomalies, infer their rules, recover forbidden relics, and approach the truth one expedition at a time.",start:"Begin Expedition",hub:"Observer Outpost",hubdesc:"A temporary sanctuary. Distant stars move according to an unfamiliar pattern.",mission:"ANOMALOUS ZONE · 01",name:"Midnight Observatory",md:"A shuttered observatory lights up again. Its duty log has three entries. The last bears your name.",enter:"Enter the Zone",back:"Return to Outpost",inspect:"Investigate Clues",q:"The tape plays three knocks. What do you do?",a:["Answer immediately","Cross-check the recording and indicator first","Open the impossible door"],correct:"Cross-checking reveals the anomaly is imitating the protocol—not obeying it.",wrong:"You act too quickly. The observatory begins to overlap another space. Escape remains possible, at a cost.",partial:"You missed part of the anomaly, but chose a safe route. The relic is recovered; the outpost will study your incomplete report.",q2:"An impossible door appears, absent from the original floor plan. What now?",b:["Enter and seek answers","Record it and retreat along a verified route","Call out to whatever is behind it"],good:"You escape by a verified route. The Chronostar Needle trembles, and a silent silhouette follows you home.",bad:"You escape with incomplete notes. Some memories are blurred, but the sealed relic remains.",end:"Expedition Concluded",safe:"Safe Extraction",rough:"Reality Erosion",replay:"Explore Again",relic:"Chronostar Needle",pet:"The Silent Guide",found:"Recovered",reset:"Reset Prototype",progress:"Expedition Log",empty:"No expedition yet",clues:["The clock is frozen at 00:17; its second hand moves backward.","A door appears in the reflection, absent from the corridor.","Protocol: never answer three knocks. If only two, verify the source.","The tape records three knocks; its indicator flashes only twice."],features:["Anomaly Investigation","Rule Deduction","Forbidden Relics"],fd:["Gather clues and decide what deserves your trust.","Turn observations into rules—and face their consequences.","Bring discoveries home and unlock future growth."]}};
-function t(k){return d[lang][k]||k}function save(){localStorage.setItem("notu-proto",JSON.stringify({stage:stage,artifact:artifact,companion:companion,clues:clues,lang:lang}))}
-function load(){try{var x=JSON.parse(localStorage.getItem("notu-proto"));if(x){stage=x.stage||0;artifact=x.artifact||false;companion=x.companion||false;clues=x.clues||false;lang=x.lang||"zh"}}catch(e){}}
-function home(){document.getElementById("app").innerHTML='<section class="hero"><div><div class="eyebrow">'+t("ey")+'</div><h1>'+t("title")+'<small>NOCTURNE OF THE UNSEEN</small></h1><p>'+t("desc")+'</p><button class="primary" onclick="hub()">'+t("start")+' ↗</button></div><div class="orb">✧</div></section><section class="section"><h2>'+t("progress")+'</h2><div class="card"><p>'+(clues?"3 clues collected":t("empty"))+'</p>'+(artifact?'<span class="pill">◇ '+t("relic")+'</span>':'')+(companion?'<span class="pill">✧ '+t("pet")+'</span>':'')+'</div></section><section class="section grid">'+t("features").map(function(x,i){return '<article class="card"><div class="eyebrow">✦ 0'+(i+1)+'</div><h3>'+x+'</h3><p>'+t("fd")[i]+'</p></article>'}).join("")+'</section>';document.getElementById("lang").textContent=lang==="zh"?"English":"繁體中文"}
-function hub(){stage=1;save();document.getElementById("app").innerHTML='<div class="eyebrow">'+t("hub")+'</div><h1>'+t("hub")+'</h1><p>'+t("hubdesc")+'</p><div class="grid section"><article class="card"><div class="eyebrow">'+t("mission")+'</div><h3>'+t("name")+'</h3><p>'+t("md")+'</p><button class="primary" onclick="scene()">'+t("enter")+' →</button></article><article class="card"><h3>◇ '+t("relic")+'</h3><p>'+(artifact?t("found"):"???")+'</p></article><article class="card"><h3>✧ '+t("pet")+'</h3><p>'+(companion?t("found"):"???")+'</p></article></div><button onclick="home()">← '+t("back")+'</button> <button onclick="reset()">'+t("reset")+'</button>'}
-function scene(){document.getElementById("app").innerHTML='<div class="game"><div class="eyebrow">'+t("mission")+'</div><h2>'+t("name")+'</h2><p>'+t("md")+'</p><div class="scene"><div class="clue">Ⅰ · '+t("clues")[0]+'</div><div class="clue">Ⅱ · '+t("clues")[1]+'</div><div class="clue">Ⅲ · '+t("clues")[2]+'</div><div class="clue">Ⅳ · '+t("clues")[3]+'</div></div><p>'+t("q")+'</p><div class="choices">'+t("a").map(function(a,i){return '<button onclick="answer('+i+')">'+a+'</button>'}).join("")+'</div><p><button onclick="hub()">← '+t("back")+'</button></p></div>'}
-function answer(i){clues=true;deductionCorrect=i===1;save();var good=i===1;document.getElementById("app").innerHTML='<div class="game"><div class="eyebrow">'+(good?t("safe"):t("rough"))+'</div><h2>'+t("inspect")+'</h2><div class="scene">'+(good?t("correct"):t("wrong"))+'</div><p>'+t("q2")+'</p><div class="choices">'+t("b").map(function(a,j){return '<button onclick="finish('+(j===1)+')">'+a+'</button>'}).join("")+'</div></div>'}
-function finish(g){artifact=true;companion=!!g&&deductionCorrect;stage=2;save();document.getElementById("app").innerHTML='<div class="game"><div class="eyebrow">'+t("end")+'</div><h2>'+(g?t("safe"):t("rough"))+'</h2><div class="scene">'+(g?(deductionCorrect?t("good"):t("partial")):t("bad"))+'</div><div class="grid"><article class="card"><h3>◇ '+t("relic")+'</h3><p>'+t("found")+'</p></article><article class="card"><h3>✧ '+t("pet")+'</h3><p>'+(companion?t("found"):"—")+'</p></article></div><p><button class="primary" onclick="hub()">'+t("back")+'</button> <button onclick="scene()">'+t("replay")+'</button></p></div>'}
-function reset(){stage=0;artifact=false;companion=false;clues=false;save();home()}document.getElementById("lang").onclick=function(){lang=lang==="zh"?"en":"zh";save();home()};load();home();
-</script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幽玄星夜 | Nocturne of the Unseen</title>
+<meta name="description" content="原創神秘幻想探索推理 RPG：調查異常、拼合規則、回收禁忌遺物。An original mystery-fantasy exploration RPG.">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070912;--bg2:#0d1020;--panel:#141830;--panel2:#1a1f3d;
+  --line:#3a3560;--line-soft:#ffffff1c;
+  --ink:#f2eefc;--muted:#b3aed0;--faint:#8b86ad;
+  --violet:#b9a5ff;--violet-deep:#6d5bb5;--indigo:#4e4a80;
+  --gold:#e3c98f;--gold-deep:#b3924f;--silver:#dfe3f5;
+  --danger:#ff9d9d;--danger-bg:#3d1f2e;--ok:#9fe8c0;--ok-bg:#17352a;
+  --radius:16px;--shadow:0 18px 50px #00000070;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  --sans:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.7 var(--sans);
+  background:
+    radial-gradient(1100px 520px at 18% -8%,#2c2150 0%,transparent 55%),
+    radial-gradient(900px 480px at 92% 4%,#14304a 0%,transparent 50%),
+    radial-gradient(700px 600px at 50% 115%,#241a44 0%,transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 40%,#05060d);
+  overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.fog{position:fixed;left:-20%;right:-20%;height:34vh;bottom:-12vh;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 30% 60%,#8f83c433,transparent 60%),radial-gradient(ellipse at 72% 40%,#5f7fb82b,transparent 60%);
+  filter:blur(28px);animation:fogdrift 26s ease-in-out infinite alternate}
+@keyframes fogdrift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 5%;border-bottom:1px solid var(--line-soft);backdrop-filter:blur(8px);background:#0a0c1a99}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.22em}
+.brand small{display:block;font-family:var(--sans);color:var(--muted);font-size:10px;letter-spacing:.34em;margin-top:2px}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+main{position:relative;z-index:1;max-width:1120px;margin:auto;padding:30px 20px 80px}
+.footer{position:relative;z-index:1;text-align:center;border-top:1px solid var(--line-soft);color:var(--faint);padding:20px;font-size:12px}
+button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid var(--line);background:#191d38;
+  border-radius:12px;padding:10px 16px;min-height:44px;transition:border-color .18s,transform .18s,background .18s}
+button:hover:not(:disabled){border-color:var(--violet);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:linear-gradient(120deg,#7d68c4,#4e4a80);border-color:#9a86e0;font-weight:700}
+.gold-btn{background:linear-gradient(120deg,#c9a85e,#8f6f35);border-color:#e3c98f;color:#1c1503;font-weight:700}
+.ghost{background:transparent}
+.danger-btn{border-color:#7a3a4d;background:var(--danger-bg)}
+.small{padding:6px 12px;min-height:38px;font-size:14px}
+.eyebrow{font-size:12px;color:var(--gold);letter-spacing:.28em;text-transform:uppercase}
+.muted{color:var(--muted)} .faint{color:var(--faint);font-size:13px}
+h1{font-family:var(--serif);letter-spacing:.06em;line-height:1.25}
+h2{font-family:var(--serif);letter-spacing:.05em}
+.panel{background:linear-gradient(150deg,#171b36ee,#0e1226f2);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.fade-in{animation:fadein .55s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* --- hero / base --- */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:18px 0 30px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);margin:10px 0}
+.hero h1 small{display:block;color:var(--violet);font-size:14px;letter-spacing:.34em;margin-top:14px;font-family:var(--sans)}
+.hero-art{position:relative;border:1px solid #b9a5ff3d;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);min-height:280px}
+.hero-art svg{display:block;width:100%;height:100%}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#12162e}
+.stat b{color:var(--gold);font-size:18px}
+.stat span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button[aria-selected="true"]{background:linear-gradient(120deg,#7d68c4,#4e4a80);border-color:var(--violet);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:linear-gradient(150deg,#171b36,#0e1226);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:6px 0;font-family:var(--serif)}
+.card p{color:var(--muted);font-size:14px}
+.card .art{border-radius:12px;overflow:hidden;border:1px solid var(--line-soft);margin-bottom:12px}
+.card .art svg{display:block;width:100%;height:auto}
+.locked{opacity:.62}
+.pill{display:inline-block;border:1px solid var(--line);padding:3px 11px;border-radius:99px;color:var(--muted);font-size:13px;margin:2px 4px 2px 0}
+.pill.gold{color:var(--gold);border-color:var(--gold-deep)}
+.pill.ok{color:var(--ok);border-color:#2f6b4f}
+.pill.danger{color:var(--danger);border-color:#7a3a4d}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.portrait-row{display:flex;gap:16px;align-items:flex-end}
+.portrait{width:118px;flex:none;filter:drop-shadow(0 10px 24px #000a)}
+.portrait svg{width:100%;height:auto;display:block}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted)}
+/* --- scene --- */
+.scene-wrap{position:relative;border:1px solid #554a86;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#0a0d1f}
+.scene-wrap>svg{display:block;width:100%;height:auto}
+.scene-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,#04050cd9 100%)}
+.hotspot{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;min-height:46px;border-radius:50%;
+  padding:0;display:grid;place-items:center;font-size:17px;color:var(--gold);
+  background:radial-gradient(circle,#e3c98f33,#141830cc 68%);border:1px solid #e3c98f99;
+  box-shadow:0 0 0 0 #e3c98f55;animation:pulse 2.6s ease-out infinite;z-index:2}
+.hotspot:hover{transform:translate(-50%,-50%) scale(1.12)}
+.hotspot .hs-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:12px;color:var(--silver);background:#0a0c1acc;border:1px solid var(--line);border-radius:99px;padding:2px 10px;pointer-events:none}
+.hotspot.done{animation:none;color:var(--ok);border-color:#2f6b4f;background:radial-gradient(circle,#9fe8c022,#101a2acc 68%)}
+.hotspot.risky{color:var(--danger);border-color:#a34a63}
+.hotspot.hinted{box-shadow:0 0 0 6px #b9a5ff44,0 0 26px #b9a5ff88}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e3c98f4d}70%{box-shadow:0 0 0 15px #e3c98f00}100%{box-shadow:0 0 0 0 #e3c98f00}}
+.scene-cast{position:absolute;left:14px;bottom:0;display:flex;align-items:flex-end;gap:2px;pointer-events:none;z-index:1}
+.scene-cast .portrait{width:clamp(74px,14vw,118px)}
+.scene-cast .portrait.guide{width:clamp(60px,11vw,92px);opacity:.92}
+.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.meter{flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#12162e}
+.meter .bar{height:9px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:5px}
+.meter .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6d5bb5,#b9a5ff);transition:width .5s ease}
+.meter.disorder .fill{background:linear-gradient(90deg,#8f4a63,#ff9d9d)}
+.meter label{font-size:12px;color:var(--muted);letter-spacing:.14em;display:flex;justify-content:space-between}
+.narrative{font-family:var(--serif);font-size:17px;line-height:1.9;color:#e8e2fa}
+.feedback{border-radius:12px;padding:15px 18px;margin:15px 0;border:1px solid var(--line);background:#1d1840}
+.feedback.ok{background:var(--ok-bg);border-color:#2f6b4f}
+.feedback.bad{background:var(--danger-bg);border-color:#7a3a4d}
+.feedback.warn{background:#38301a;border-color:var(--gold-deep)}
+.clue{border-left:3px solid var(--gold);padding:10px 14px;background:#ffffff07;border-radius:0 10px 10px 0;margin:10px 0}
+.clue .cat{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.choices{display:grid;gap:10px;margin:14px 0}
+.choices button{text-align:left;padding:14px 18px;line-height:1.6}
+.choices button small{display:block;color:var(--muted);font-size:13px}
+.choices button[aria-pressed="true"]{border-color:var(--gold);background:#2a2348}
+.slot{margin:18px 0}
+.slot h3{font-family:var(--serif);margin:0 0 8px;color:var(--gold);font-size:16px;letter-spacing:.08em}
+/* notebook drawer */
+.drawer-backdrop{position:fixed;inset:0;background:#04050cb8;z-index:20;display:flex;justify-content:flex-end}
+.drawer{width:min(440px,94vw);height:100%;overflow:auto;background:linear-gradient(180deg,#171b36,#0c0f22);
+  border-left:1px solid var(--line);padding:22px;animation:slidein .3s ease both}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.modal-backdrop{position:fixed;inset:0;background:#04050cc9;z-index:30;display:grid;place-items:center;padding:18px}
+.modal{width:min(560px,96vw);max-height:90vh;overflow:auto}
+.grade{font-family:var(--serif);font-size:64px;line-height:1;color:var(--gold);text-shadow:0 0 34px #e3c98f66}
+input[type="range"]{accent-color:var(--violet);width:180px;min-height:44px}
+.log-entry{border-bottom:1px solid var(--line-soft);padding:10px 2px}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 7px;font-size:13px;background:#ffffff0d}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}
+  main{padding:20px 14px 64px}
+  .hotspot{width:42px;height:42px;min-height:42px}
+  .hotspot .hs-label{font-size:11px}
+  .portrait-row{flex-direction:column;align-items:flex-start}
+  .brand{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="fog" aria-hidden="true"></div>
+<header>
+  <div class="brand">幽玄星夜<small>NOCTURNE OF THE UNSEEN</small></div>
+  <div class="head-actions">
+    <button id="audioBtn" class="small ghost" type="button" aria-pressed="false"></button>
+    <button id="langBtn" class="small" type="button"></button>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+<div id="overlay"></div>
+<div class="footer" id="footer"></div>
+<script>
+"use strict";
+/*PURE-LOGIC-START*/
+/* Pure game data + rules. No DOM access in this block so tests can load it directly. */
+var SAVE_KEY="notu-save-v2";
+var LEGACY_KEY="notu-proto";
+var SAVE_VERSION=2;
+
+var STRINGS={
+zh:{
+  footer:"原創神秘幻想 RPG · 進度僅保存在此瀏覽器（localStorage），非雲端存檔",
+  langBtn:"English",soundOn:"🔊 音效開",soundOff:"🔇 音效關",
+  eyebrow:"星夜序章 · 垂直切片",heroTitle:"在未知凝視你之前，<br>先學會凝視未知。",
+  heroDesc:"踏入幽玄星夜。從基地出發，調查異常領域、拼合規則、承受失序侵蝕，帶回禁忌遺物與契約夥伴，逐步接近世界真相。",
+  enterBase:"進入觀測者基地",continueExpedition:"繼續進行中的探索",
+  howTo:"操作方式",howToBody:"點擊場景中發光的調查點蒐集線索；在筆記本回顧分類；在推理台把「真規則／證據／行動準則」拼合起來。失序值到達 100 會被迫撤離。隨時可以撤離保住已得線索。鍵盤可用 Tab 移動、Enter 確認。",
+  tutorialTitle:"調查員守則",tutorialOk:"我明白了，開始調查",
+  tutorialBody:"1. 點擊場景熱點調查，線索會記進筆記本並分類。2. 蒐集至少 3 條線索後，前往推理台拼合規則——答錯會增加失序。3. 失序越高越危險，100 時被迫撤離且獎勵減半；你也可以主動撤離。4. 帶回的遺物可在基地鑑定並配置，夥伴與研究能改變下一次探索。",
+  base:"觀測者基地",baseDesc:"星塵落在結界之外。這裡是你的據點：選擇異常領域、鑑定遺物、與夥伴契約、進行研究。",
+  insight:"洞察",expeditions:"探索次數",bestGrade:"最佳評級",none:"—",
+  tabZones:"異常領域",tabRelics:"遺物收藏",tabCompanion:"契約夥伴",tabResearch:"研究與能力",tabLog:"旅程紀錄",tabSettings:"設定",
+  zoneNo:"異常領域",enterZone:"進入領域",lockedZone:"尚未解鎖",unlockHint:"完成前一個領域後解鎖",
+  cleared:"已完成",bestClear:"最佳",replayNote:"再次探索獎勵較少，但可挑戰更高評級",
+  relicEmpty:"尚未回收任何遺物。完成一次探索，把禁忌之物帶回來。",
+  appraise:"鑑定遺物",appraised:"已鑑定",unappraised:"未鑑定",equip:"配置",unequip:"卸下",equipped:"配置中",
+  relicSource:"取得來源",relicEffect:"效果",
+  companionEmpty:"尚無契約夥伴。有些存在只會跟隨看懂規則的人。",
+  bond:"羈絆",companionEffect:"協同效果",
+  researchDesc:"用洞察進行研究，解鎖能改變探索方式的能力。",
+  unlock:"解鎖研究",unlocked:"已解鎖",cost:"需要洞察",notEnough:"洞察不足",
+  logEmpty:"尚無旅程紀錄。你的第一次探索將寫在這裡。",
+  settings:"設定",volume:"音量",mute:"靜音",reset:"重置存檔",resetWarn:"重置會清除全部進度、遺物、夥伴與研究，且無法復原。確定要重置嗎？",
+  resetConfirm:"確定重置",cancel:"取消",saveNote:"存檔版本 v2，保存在此瀏覽器。舊版原型存檔會自動遷移，不會遺失遺物與夥伴。",
+  backBase:"返回基地",retreat:"撤離",notebook:"線索筆記本",deduce:"前往推理台",
+  disorder:"失序值",cluesFound:"已蒐集線索",phaseExplore:"調查階段",phaseDeduce:"推理階段",phaseAction:"行動抉擇",
+  examine:"調查",alreadyExamined:"已調查過",riskySpot:"高風險調查點",
+  clueCatObserve:"觀察",clueCatRule:"規則",clueCatAnomaly:"異常",
+  notebookTitle:"線索筆記本",notebookEmpty:"還沒有線索。點擊場景中發光的調查點。",
+  close:"關閉",needClues:"至少蒐集 3 條線索才能進行推理。",
+  deduceTitle:"規則拼合",deduceDesc:"從每個欄位選出一句你認為成立的陳述。推理必須由線索支持——選錯會讓異常察覺你。",
+  slotRule:"一、異常的真規則",slotEvidence:"二、支持的證據",slotAction:"三、行動準則",
+  submitDeduction:"確認推理",pickAll:"三個欄位都要選。",
+  guideWhisper:"請無聲引路者低語",guideWhisperUsed:"引路者已低語過",
+  echoHint:"回聲視域：未調查點已標亮",
+  deductionCorrect:"推理完全成立。異常的規則在你面前顯形，失序反而平息。",
+  deductionPartial:"推理部分成立。你抓住了方向，但有一處判斷被異常利用。",
+  deductionWrong:"推理錯誤。異常順著你的誤判靠近，失序大幅上升。",
+  actionTitle:"行動抉擇",actionDesc:"規則已明（或未明）。現在決定如何收尾——每個選擇都有代價。",
+  forcedTitle:"失序爆發",forcedBody:"空間在你眼前折疊。結界把你強行拉回基地，帶回的獎勵減半，記憶也缺了一角。",
+  retreatTitle:"主動撤離",retreatBody:"你沿著已驗證的路線退回。線索保住了，異常仍在原地等下一個調查員。",
+  settleTitle:"探索結算",grade:"評級",rewardInsight:"獲得洞察",newRelic:"回收遺物",newCompanion:"契約成立",
+  again:"再次探索",nextZone:"前往新領域",toBase:"返回基地結算",
+  firstClear:"首次完成",repeatClear:"再次完成",
+  disorderUp:"失序 +",disorderDown:"失序 −",
+  companionJoined:"無聲引路者跟了回來。牠不說話，但會在你誤判時輕輕搖頭。",
+  relicGot:"禁忌遺物已封存回收。回基地鑑定後即可配置。",
+  abilityEcho:"回聲視域",abilityEchoDesc:"進入領域時，自動標亮一個尚未調查的調查點。",
+  abilityCalm:"靜心訓練",abilityCalmDesc:"所有失序增加量減少 25%。",
+  logClear:"完成領域",logRetreat:"撤離領域",logForced:"失序爆發被迫撤離",logUnlock:"解鎖研究",logAppraise:"鑑定遺物",logCompanion:"與夥伴契約",
+  version:"版本 0.2.0 · 垂直切片",
+  features:["異常調查","規則推理","禁忌物回收"],
+  featuresDesc:["點擊場景熱點蒐集線索，判斷哪些現象值得相信。","把觀察拼合成規則，承擔判斷的後果。","帶回遺物與夥伴，研究解鎖新的探索方式。"]
+},
+en:{
+  footer:"Original mystery-fantasy RPG · Progress is saved only in this browser (localStorage), not in the cloud",
+  langBtn:"繁體中文",soundOn:"🔊 Sound on",soundOff:"🔇 Sound off",
+  eyebrow:"PROLOGUE · VERTICAL SLICE",heroTitle:"Before the unknown<br>looks back, learn to observe.",
+  heroDesc:"Enter the Nocturne. Set out from your outpost, investigate anomalous zones, piece together their rules, endure reality erosion, and bring back forbidden relics and contracted companions.",
+  enterBase:"Enter the Observer Outpost",continueExpedition:"Continue the expedition in progress",
+  howTo:"How to play",howToBody:"Click the glowing investigation points in each scene to gather clues. Review them, sorted, in your notebook. At the deduction board, assemble the true rule, its evidence, and your course of action. If Disorder reaches 100 you are forced out. You may retreat at any time to keep your clues. Keyboard: Tab to move, Enter to confirm.",
+  tutorialTitle:"Investigator's Protocol",tutorialOk:"Understood — begin",
+  tutorialBody:"1. Click scene hotspots to investigate; clues are filed in your notebook by category. 2. With at least 3 clues, assemble the rule at the deduction board — wrong answers raise Disorder. 3. At 100 Disorder you are forced out with halved rewards; retreating early is always an option. 4. Appraise and equip relics at base; companions and research change your next expedition.",
+  base:"Observer Outpost",baseDesc:"Stardust settles beyond the ward. Choose an anomalous zone, appraise relics, contract companions, and conduct research.",
+  insight:"Insight",expeditions:"Expeditions",bestGrade:"Best grade",none:"—",
+  tabZones:"Anomalous Zones",tabRelics:"Relic Collection",tabCompanion:"Companions",tabResearch:"Research",tabLog:"Expedition Log",tabSettings:"Settings",
+  zoneNo:"ANOMALOUS ZONE",enterZone:"Enter the Zone",lockedZone:"Locked",unlockHint:"Clear the previous zone to unlock",
+  cleared:"Cleared",bestClear:"Best",replayNote:"Repeat expeditions pay less Insight, but you can chase a better grade",
+  relicEmpty:"No relics recovered yet. Finish an expedition and bring something forbidden home.",
+  appraise:"Appraise relic",appraised:"Appraised",unappraised:"Unappraised",equip:"Equip",unequip:"Unequip",equipped:"Equipped",
+  relicSource:"Source",relicEffect:"Effect",
+  companionEmpty:"No contracted companion yet. Some beings only follow those who understand the rules.",
+  bond:"Bond",companionEffect:"Support effect",
+  researchDesc:"Spend Insight on research to unlock abilities that change how you explore.",
+  unlock:"Unlock research",unlocked:"Unlocked",cost:"Insight required",notEnough:"Not enough Insight",
+  logEmpty:"No expedition log yet. Your first expedition will be written here.",
+  settings:"Settings",volume:"Volume",mute:"Mute",reset:"Reset save",resetWarn:"Resetting erases all progress, relics, companions and research. This cannot be undone. Reset anyway?",
+  resetConfirm:"Yes, reset",cancel:"Cancel",saveNote:"Save version v2, stored in this browser. Legacy prototype saves migrate automatically; relics and companions are preserved.",
+  backBase:"Return to Outpost",retreat:"Retreat",notebook:"Clue Notebook",deduce:"Go to Deduction Board",
+  disorder:"Disorder",cluesFound:"Clues found",phaseExplore:"Investigation",phaseDeduce:"Deduction",phaseAction:"Decision",
+  examine:"Investigate",alreadyExamined:"Already investigated",riskySpot:"High-risk point",
+  clueCatObserve:"Observation",clueCatRule:"Protocol",clueCatAnomaly:"Anomaly",
+  notebookTitle:"Clue Notebook",notebookEmpty:"No clues yet. Click the glowing points in the scene.",
+  close:"Close",needClues:"Gather at least 3 clues before deducing.",
+  deduceTitle:"Assemble the Rule",deduceDesc:"Pick one statement from each column. Deduction must rest on your clues — a wrong pick lets the anomaly notice you.",
+  slotRule:"I. The anomaly's true rule",slotEvidence:"II. Supporting evidence",slotAction:"III. Course of action",
+  submitDeduction:"Confirm deduction",pickAll:"Choose one statement in every column.",
+  guideWhisper:"Ask the Silent Guide to whisper",guideWhisperUsed:"The Guide has already whispered",
+  echoHint:"Echo Sight: an unexamined point is highlighted",
+  deductionCorrect:"Your deduction holds completely. The rule stands revealed, and Disorder subsides.",
+  deductionPartial:"Your deduction partly holds. You found the direction, but one judgment was turned against you.",
+  deductionWrong:"Your deduction is wrong. The anomaly follows your mistake closer; Disorder surges.",
+  actionTitle:"The Decision",actionDesc:"The rule is known (or not). Decide how this ends — every choice has a price.",
+  forcedTitle:"Disorder Eruption",forcedBody:"Space folds before your eyes. The ward drags you back to base; rewards are halved and a corner of memory is missing.",
+  retreatTitle:"Voluntary Retreat",retreatBody:"You withdraw along a verified route. Your clues survive; the anomaly waits for the next investigator.",
+  settleTitle:"Expedition Report",grade:"Grade",rewardInsight:"Insight gained",newRelic:"Relic recovered",newCompanion:"Contract formed",
+  again:"Explore Again",nextZone:"Go to the new zone",toBase:"Return to Outpost",
+  firstClear:"First clear",repeatClear:"Repeat clear",
+  disorderUp:"Disorder +",disorderDown:"Disorder −",
+  companionJoined:"The Silent Guide followed you home. It never speaks, but shakes its head when you misjudge.",
+  relicGot:"The forbidden relic is sealed and recovered. Appraise it at base to equip it.",
+  abilityEcho:"Echo Sight",abilityEchoDesc:"On entering a zone, one unexamined investigation point is highlighted.",
+  abilityCalm:"Stillmind Training",abilityCalmDesc:"All Disorder gains are reduced by 25%.",
+  logClear:"Cleared zone",logRetreat:"Retreated from zone",logForced:"Forced out by Disorder",logUnlock:"Unlocked research",logAppraise:"Appraised relic",logCompanion:"Contracted a companion",
+  version:"Version 0.2.0 · Vertical Slice",
+  features:["Anomaly Investigation","Rule Deduction","Forbidden Relics"],
+  featuresDesc:["Click scene hotspots to gather clues and decide what deserves trust.","Assemble observations into rules — and face the consequences.","Bring home relics and companions; research unlocks new ways to explore."]
+}};
+
+var RELICS={
+  needle:{icon:"◇",
+    name:{zh:"逆時星針",en:"Chronostar Needle"},
+    desc:{zh:"針尖永遠指向三分鐘前的星空。握著它，錯誤的判斷會先被時間察覺。",en:"Its tip always points at the sky of three minutes ago. Held tight, time notices your mistakes before you do."},
+    effect:{zh:"配置時：推理錯誤造成的失序增加減半。",en:"While equipped: Disorder from a wrong deduction is halved."},
+    source:{zh:"午夜觀測站",en:"Midnight Observatory"}},
+  bellcore:{icon:"♪",
+    name:{zh:"霧鐘芯",en:"Mist Bell Core"},
+    desc:{zh:"沉沒鐘樓的鐘芯，表面凝著不散的霧。靠近異常時會發出只有你聽得見的低鳴。",en:"The core of the sunken belfry's bell, filmed with undying mist. Near an anomaly it hums only for you."},
+    effect:{zh:"配置時：調查高風險點不再增加失序。",en:"While equipped: investigating high-risk points no longer raises Disorder."},
+    source:{zh:"沉沒鐘樓",en:"The Sunken Belfry"}}
+};
+var COMPANION={
+  id:"guide",icon:"✧",
+  name:{zh:"無聲引路者",en:"The Silent Guide"},
+  desc:{zh:"一個沉默的影子，提著不會熄滅的燈。牠不回答問題，只在你即將誤判時輕輕搖頭。",en:"A silent silhouette carrying a lamp that never goes out. It answers nothing, but shakes its head when you are about to misjudge."},
+  effect:{zh:"每場探索可在推理台請牠低語一次，排除一個錯誤陳述；同行時失序增加 −15%。",en:"Once per expedition it whispers at the deduction board to eliminate one false statement; Disorder gains −15% while it accompanies you."}
+};
+var ABILITIES={
+  echo:{cost:25,nameKey:"abilityEcho",descKey:"abilityEchoDesc"},
+  calm:{cost:35,nameKey:"abilityCalm",descKey:"abilityCalmDesc"}
+};
+
+var ZONES=[
+{
+  id:"observatory",no:"01",relic:"needle",companion:true,
+  name:{zh:"午夜觀測站",en:"Midnight Observatory"},
+  desc:{zh:"停擺多年的觀測站重新亮起。值班紀錄只有三條，最後一條卻寫著你的名字。",en:"A shuttered observatory lights up again. Its duty log has three entries. The last bears your name."},
+  intro:{zh:"圓頂之下，望遠鏡正緩緩轉向一個不存在的星座。空氣裡有舊紙與星塵的味道。點擊發光的調查點，蒐集線索。",en:"Beneath the dome, the telescope slowly turns toward a constellation that does not exist. The air smells of old paper and stardust. Click the glowing points to gather clues."},
+  hotspots:[
+    {id:"clock",x:22,y:30,icon:"◷",risky:false,cat:"observe",
+     label:{zh:"停擺的鐘",en:"Frozen clock"},
+     text:{zh:"鐘停在 00:17，秒針卻逆向移動，每退一格，遠處就傳來一聲極輕的敲擊。",en:"The clock is frozen at 00:17, yet its second hand moves backward. Each tick backward is answered by a faint knock, somewhere far away."}},
+    {id:"mirror",x:74,y:38,icon:"▦",risky:false,cat:"anomaly",
+     label:{zh:"玻璃倒影",en:"Glass reflection"},
+     text:{zh:"玻璃倒影裡出現一扇走廊中不存在的門。門縫透著光，門把的形狀像一枚星針。",en:"A door appears in the reflection, absent from the corridor itself. Light leaks from its seams; its handle is shaped like a star needle."}},
+    {id:"protocol",x:40,y:62,icon:"✎",risky:false,cat:"rule",
+     label:{zh:"值班守則",en:"Duty protocol"},
+     text:{zh:"守則寫道：「三次敲門，切勿回應；若只有兩次，先確認來源。異常會模仿規則，但無法讓所有徵兆一致。」",en:"The protocol reads: 'Never answer three knocks. If only two, verify the source. The anomaly imitates rules, but cannot make every sign agree.'"}},
+    {id:"tape",x:60,y:70,icon:"◎",risky:false,cat:"observe",
+     label:{zh:"錄音設備",en:"Recording deck"},
+     text:{zh:"錄音帶播放出三次敲門聲，播放指示燈卻只閃了兩次。第三次敲門，沒有對應的訊號來源。",en:"The tape plays three knocks, but its indicator flashes only twice. The third knock has no signal source."}},
+    {id:"telescope",x:50,y:22,icon:"✦",risky:true,cat:"anomaly",
+     label:{zh:"望遠鏡星圖",en:"Telescope chart"},
+     text:{zh:"你湊近目鏡：一顆星正以敲門的節奏明滅——三下、停頓、三下。你的名字出現在星圖邊緣，墨跡未乾。",en:"You lean to the eyepiece: a star blinks in the rhythm of knocking — three, pause, three. Your name appears at the chart's edge, ink still wet."}}
+  ],
+  deduction:{
+    rule:[
+      {id:"r1",correct:true,text:{zh:"異常會模仿敲門的次數，卻無法讓所有徵兆一致。",en:"The anomaly imitates the number of knocks, but cannot make every sign agree."}},
+      {id:"r2",correct:false,text:{zh:"聽見三次敲門就必須回應，否則會被困住。",en:"Three knocks must be answered, or you will be trapped."}},
+      {id:"r3",correct:false,text:{zh:"倒影中的門是真正的出口，應該立刻打開。",en:"The door in the reflection is the true exit and should be opened at once."}}
+    ],
+    evidence:[
+      {id:"e1",correct:true,text:{zh:"錄音有三次敲門，指示燈卻只閃兩次——徵兆不一致。",en:"Three knocks on tape, only two indicator flashes — the signs disagree."}},
+      {id:"e2",correct:false,text:{zh:"秒針逆向移動，證明時間正在倒流。",en:"The backward second hand proves time is flowing in reverse."}},
+      {id:"e3",correct:false,text:{zh:"值班紀錄寫著我的名字，證明我屬於這裡。",en:"The duty log bears my name, proving I belong here."}}
+    ],
+    action:[
+      {id:"a1",correct:true,text:{zh:"不回應敲門，記錄門的位置，沿已驗證路線撤離。",en:"Do not answer. Record the door's position and retreat along a verified route."}},
+      {id:"a2",correct:false,text:{zh:"打開倒影中的門，進去尋找答案。",en:"Open the reflected door and go in for answers."}},
+      {id:"a3",correct:false,text:{zh:"呼喚門後的存在，問它想要什麼。",en:"Call out to whatever is behind the door and ask what it wants."}}
+    ]
+  },
+  actions:[
+    {id:"seal",disorder:0,bonus:0,
+     label:{zh:"封存逆時星針，沿驗證路線撤離",en:"Seal the Chronostar Needle and retreat by the verified route"},
+     hint:{zh:"穩妥收尾。",en:"A safe conclusion."},
+     text:{zh:"你以守則的節奏敲了兩下牆面——真正的回應方式。倒影中的門緩緩閉合，星針落入封存盒。",en:"You knock twice on the wall, in the protocol's rhythm — the true reply. The reflected door closes; the Needle settles into its case."}},
+    {id:"enter",disorder:30,bonus:14,
+     label:{zh:"推開不存在的門，踏入倒影",en:"Push open the impossible door and step into the reflection"},
+     hint:{zh:"高風險：失序 +30，但能帶回更多洞察。",en:"High risk: Disorder +30, but far more Insight."},
+     text:{zh:"門後是同一座觀測站，卻在三分鐘之前。你看見自己還沒寫下的紀錄，搶在空間折疊前退了出來。",en:"Beyond the door is the same observatory, three minutes earlier. You read a log entry you have not written yet, and slip out before space folds."}},
+    {id:"leave",disorder:-10,bonus:-6,
+     label:{zh:"放棄封存，立刻撤離",en:"Abandon the sealing and leave now"},
+     hint:{zh:"失序 −10，但獎勵減少，遺物仍可回收。",en:"Disorder −10, reduced reward; the relic can still be recovered."},
+     text:{zh:"你退得很快，快到異常來不及模仿你的腳步。封存盒只裝了一半，但星針還在。",en:"You retreat fast — too fast for the anomaly to imitate your footsteps. The case is half-sealed, but the Needle is yours."}}
+  ]
+},
+{
+  id:"belfry",no:"02",relic:"bellcore",companion:false,
+  name:{zh:"沉沒鐘樓",en:"The Sunken Belfry"},
+  desc:{zh:"湖底的鐘樓在無風之夜浮出水面。鐘聲先於敲擊傳來，聽見的人會忘記自己為何而來。",en:"On windless nights the belfry rises from the lake. Its toll arrives before the strike, and listeners forget why they came."},
+  intro:{zh:"霧貼著水面，鐘樓的影子比樓本身更長。每一聲鐘響，都像從你的記憶裡敲出來的。",en:"Mist clings to the water; the belfry's shadow is longer than the tower. Every toll sounds as if struck from inside your memory."},
+  hotspots:[
+    {id:"rope",x:46,y:34,icon:"≋",risky:false,cat:"observe",
+     label:{zh:"鐘繩",en:"Bell rope"},
+     text:{zh:"鐘繩上半截乾燥，下半截浸滿湖水——彷彿有人剛從水下拉過它。",en:"The rope is dry above and soaked below — as if someone just pulled it from underwater."}},
+    {id:"tide",x:24,y:66,icon:"≈",risky:false,cat:"observe",
+     label:{zh:"水痕刻度",en:"Tide marks"},
+     text:{zh:"牆上的水痕刻度每往上一格，日期就倒退一年。最高一格寫著明天的日期。",en:"Each higher tide mark is dated one year earlier. The highest bears tomorrow's date."}},
+    {id:"hymn",x:70,y:58,icon:"♫",risky:false,cat:"rule",
+     label:{zh:"倒置的聖歌譜",en:"Inverted hymn sheet"},
+     text:{zh:"樂譜是倒著印的，註記寫道：「鐘聲若先於敲擊，勿數拍子；數你自己的心跳，走到第三下就停。」",en:"The hymn is printed upside down. A note reads: 'If the toll precedes the strike, do not count the beat. Count your heartbeat, and stop at the third.'"}},
+    {id:"pigeons",x:80,y:26,icon:"✧",risky:false,cat:"anomaly",
+     label:{zh:"沉默的鴿群",en:"Silent pigeons"},
+     text:{zh:"鴿群停在鐘口邊緣，一動不動，眼睛全望著水面下同一個位置。",en:"Pigeons line the bell's rim, utterly still, every eye fixed on the same spot beneath the water."}},
+    {id:"plaque",x:34,y:84,icon:"▤",risky:true,cat:"anomaly",
+     label:{zh:"水下銘牌",en:"Submerged plaque"},
+     text:{zh:"你把手探入冰冷的湖水摸索銘牌：上面刻著歷任敲鐘人的名字，最後一個，是你的。",en:"You reach into the cold lake and trace the plaque: names of every bell-ringer. The last is yours."}}
+  ],
+  deduction:{
+    rule:[
+      {id:"r1",correct:true,text:{zh:"鐘聲會先於敲擊傳來，數拍子的人會被拖進倒退的時間。",en:"The toll arrives before the strike; counting its beat drags you into receding time."}},
+      {id:"r2",correct:false,text:{zh:"只要敲響鐘三次，鐘樓就會沉回湖底。",en:"Ring the bell three times and the belfry will sink back into the lake."}},
+      {id:"r3",correct:false,text:{zh:"鴿群是異常的本體，驅散牠們即可。",en:"The pigeons are the anomaly's body; scatter them and it ends."}}
+    ],
+    evidence:[
+      {id:"e1",correct:true,text:{zh:"聖歌譜註記警告：鐘聲先於敲擊時，要數心跳而非拍子。",en:"The hymn's note warns: when the toll precedes the strike, count heartbeats, not beats."}},
+      {id:"e2",correct:false,text:{zh:"鐘繩下半截是濕的，證明有人躲在水下。",en:"The soaked rope proves someone is hiding underwater."}},
+      {id:"e3",correct:false,text:{zh:"水痕最高格是明天的日期，證明明天會漲潮。",en:"Tomorrow's date on the highest mark proves a flood is coming."}}
+    ],
+    action:[
+      {id:"a1",correct:true,text:{zh:"數自己的心跳，第三下時取下霧鐘芯並撤離。",en:"Count your heartbeat; on the third, take the Mist Bell Core and withdraw."}},
+      {id:"a2",correct:false,text:{zh:"跟著鐘聲的拍子走上鐘樓頂端。",en:"Climb to the top of the belfry in time with the tolling."}},
+      {id:"a3",correct:false,text:{zh:"拉動鐘繩，敲出屬於自己的鐘聲。",en:"Pull the rope and ring a toll of your own."}}
+    ]
+  },
+  actions:[
+    {id:"seal",disorder:0,bonus:0,
+     label:{zh:"依心跳節奏取下霧鐘芯，涉水撤離",en:"Take the Mist Bell Core on your heartbeat and wade out"},
+     hint:{zh:"穩妥收尾。",en:"A safe conclusion."},
+     text:{zh:"第三下心跳時，鐘聲遲疑了。你取下霧鐘芯，霧在你身後合攏，像什麼都沒發生。",en:"On the third heartbeat, the toll hesitates. You take the Core; the mist closes behind you as if nothing happened."}},
+    {id:"enter",disorder:30,bonus:14,
+     label:{zh:"潛入水下，查看銘牌之下的東西",en:"Dive beneath the plaque to see what lies below"},
+     hint:{zh:"高風險：失序 +30，但能帶回更多洞察。",en:"High risk: Disorder +30, but far more Insight."},
+     text:{zh:"水下有一整座倒置的城市，燈火通明。你在窒息感襲來前浮出水面，手裡多了不屬於你的記憶。",en:"Beneath the water lies an inverted city, fully lit. You surface before suffocation, carrying a memory that is not yours."}},
+    {id:"leave",disorder:-10,bonus:-6,
+     label:{zh:"放棄鐘芯，立刻涉水撤離",en:"Leave the Core and wade out now"},
+     hint:{zh:"失序 −10，但獎勵減少，遺物仍可回收。",en:"Disorder −10, reduced reward; the relic can still be recovered."},
+     text:{zh:"你退回岸邊時，鐘聲才姍姍來遲地響起。霧鐘芯被浪推到你腳邊，像一句沒說完的話。",en:"As you reach the shore, the toll finally arrives, late. The Core washes to your feet like an unfinished sentence."}}
+  ]
+}];
+
+function defaultSave(){
+  return {version:SAVE_VERSION,lang:"zh",insight:0,runs:0,bestGrade:null,
+    tutorialSeen:false,
+    relics:{},companion:{obtained:false,bond:0},
+    abilities:{},equippedRelic:null,
+    cleared:{},log:[],settledRuns:[],run:null,
+    audio:{muted:false,volume:0.7}};
+}
+function migrateSave(raw,legacyRaw){
+  var s=defaultSave();
+  if(raw&&typeof raw==="object"){
+    if(raw.version===SAVE_VERSION){
+      for(var k in s){if(raw[k]!==undefined)s[k]=raw[k];}
+      s.version=SAVE_VERSION;
+      if(!s.audio)s.audio={muted:false,volume:0.7};
+      return s;
+    }
+  }
+  if(legacyRaw&&typeof legacyRaw==="object"){
+    /* Legacy prototype: {stage,artifact,companion,clues,lang} */
+    if(legacyRaw.lang==="en"||legacyRaw.lang==="zh")s.lang=legacyRaw.lang;
+    if(legacyRaw.artifact)s.relics.needle={obtained:true,appraised:false};
+    if(legacyRaw.companion){s.companion={obtained:true,bond:1};}
+    if(legacyRaw.stage>=2){s.runs=1;s.cleared.observatory="B";s.bestGrade="B";}
+    if(legacyRaw.clues||legacyRaw.stage>=1)s.tutorialSeen=true;
+    s.log.push({type:"migrate",at:Date.now()});
+  }
+  return s;
+}
+function zoneById(id){for(var i=0;i<ZONES.length;i++)if(ZONES[i].id===id)return ZONES[i];return null;}
+function zoneUnlocked(save,zoneId){
+  var idx=-1;for(var i=0;i<ZONES.length;i++)if(ZONES[i].id===zoneId)idx=i;
+  if(idx<=0)return true;
+  return !!save.cleared[ZONES[idx-1].id];
+}
+function scoreDeduction(zone,picks){
+  var slots=["rule","evidence","action"],score=0;
+  for(var i=0;i<slots.length;i++){
+    var opts=zone.deduction[slots[i]];
+    for(var j=0;j<opts.length;j++)if(opts[j].id===picks[slots[i]]&&opts[j].correct)score++;
+  }
+  return score; /* 0..3 */
+}
+function disorderGain(save,base,opts){
+  opts=opts||{};
+  var gain=base;
+  if(gain>0){
+    if(save.abilities&&save.abilities.calm)gain*=0.75;
+    if(save.companion&&save.companion.obtained)gain*=0.85;
+    if(opts.wrongDeduction&&save.equippedRelic==="needle")gain*=0.5;
+    if(opts.risky&&save.equippedRelic==="bellcore")gain=0;
+  }
+  return Math.round(gain);
+}
+function clampDisorder(v){return Math.max(0,Math.min(100,v));}
+function gradeFor(score,disorder,forced){
+  if(forced)return "C";
+  if(score===3&&disorder<45)return "S";
+  if(score>=2&&disorder<70)return "A";
+  if(score>=1)return "B";
+  return "C";
+}
+var GRADE_REWARD={S:42,A:34,B:26,C:16};
+var GRADE_RANK={S:4,A:3,B:2,C:1};
+function computeReward(save,zoneId,grade,bonus,forced,retreated,clueCount){
+  if(retreated)return clueCount*3;
+  var first=!save.cleared[zoneId];
+  var base=GRADE_REWARD[grade]||16;
+  var total=first?base:Math.round(base*0.35);
+  total+=bonus||0;
+  if(forced)total=Math.floor(total/2);
+  return Math.max(0,total);
+}
+/* Applies a finished run exactly once. Returns {duplicate, reward, grade, newRelic, newCompanion}. */
+function settleRun(save,run,outcome){
+  if(save.settledRuns.indexOf(run.id)>=0){
+    return {duplicate:true,reward:0,grade:run.grade||null,newRelic:false,newCompanion:false};
+  }
+  var zone=zoneById(run.zoneId);
+  var grade=outcome.retreated?null:gradeFor(run.deductionScore||0,run.disorder,!!outcome.forced);
+  var reward=computeReward(save,run.zoneId,grade,outcome.bonus||0,!!outcome.forced,!!outcome.retreated,run.clues.length);
+  save.settledRuns.push(run.id);
+  if(save.settledRuns.length>60)save.settledRuns=save.settledRuns.slice(-60);
+  save.runs+=1;
+  save.insight+=reward;
+  var newRelic=false,newCompanion=false;
+  if(!outcome.retreated&&zone){
+    if(!save.relics[zone.relic]){save.relics[zone.relic]={obtained:true,appraised:false};newRelic=true;}
+    var prev=save.cleared[run.zoneId];
+    if(!prev||GRADE_RANK[grade]>GRADE_RANK[prev])save.cleared[run.zoneId]=grade;
+    if(!save.bestGrade||GRADE_RANK[grade]>GRADE_RANK[save.bestGrade])save.bestGrade=grade;
+    if(zone.companion&&!save.companion.obtained&&(run.deductionScore===3||outcome.actionId==="enter")){
+      save.companion={obtained:true,bond:1};newCompanion=true;
+    }else if(save.companion.obtained){
+      save.companion.bond+=1;
+    }
+  }
+  save.log.unshift({type:outcome.forced?"forced":(outcome.retreated?"retreat":"clear"),
+    zoneId:run.zoneId,grade:grade,reward:reward,at:Date.now()});
+  save.log=save.log.slice(0,40);
+  save.run=null;
+  return {duplicate:false,reward:reward,grade:grade,newRelic:newRelic,newCompanion:newCompanion};
+}
+/*PURE-LOGIC-END*/
+
+/* ---------- procedural SVG art (original, no external assets) ---------- */
+function starField(seed,n,w,h){
+  var out="",x=seed;
+  function rnd(){x=(x*1103515245+12345)%2147483648;return x/2147483648;}
+  for(var i=0;i<n;i++){
+    var cx=(rnd()*w).toFixed(1),cy=(rnd()*h*0.72).toFixed(1),r=(rnd()*1.5+0.4).toFixed(2),o=(0.25+rnd()*0.75).toFixed(2);
+    out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#e8e2ff" opacity="'+o+'"/>';
+    if(i%17===0)out+='<path d="M'+cx+' '+(cy-6)+' L'+cx+' '+(+cy+6)+' M'+(cx-6)+' '+cy+' L'+(+cx+6)+' '+cy+'" stroke="#cfc2ff" stroke-width="0.7" opacity="'+(o*0.7)+'"/>';
+  }
+  return out;
+}
+function sceneSVG(zoneId){
+  if(zoneId==="belfry")return belfrySVG();
+  return observatorySVG();
+}
+function observatorySVG(){
+  return '<svg viewBox="0 0 800 500" role="img" aria-label="Midnight Observatory scene">'
+  +'<defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131a3d"/><stop offset=".55" stop-color="#1d1740"/><stop offset="1" stop-color="#0a0d20"/></linearGradient>'
+  +'<radialGradient id="moon1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fdf6dd"/><stop offset=".7" stop-color="#e9dcb4"/><stop offset="1" stop-color="#e9dcb400"/></radialGradient>'
+  +'<linearGradient id="dome1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3670"/><stop offset="1" stop-color="#1a1c38"/></linearGradient>'
+  +'<linearGradient id="floor1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232048"/><stop offset="1" stop-color="#0b0e20"/></linearGradient></defs>'
+  +'<rect width="800" height="500" fill="url(#sky1)"/>'+starField(7,130,800,500)
+  +'<circle cx="648" cy="92" r="74" fill="url(#moon1)" opacity=".55"/><circle cx="648" cy="92" r="34" fill="#f4ead0"/><circle cx="636" cy="84" r="7" fill="#e2d3ac"/><circle cx="660" cy="102" r="5" fill="#e2d3ac"/>'
+  /* distant hills */
+  +'<path d="M0 392 Q140 340 300 382 T800 372 V500 H0 Z" fill="#141233"/>'
+  /* observatory building */
+  +'<g><rect x="238" y="300" width="324" height="150" rx="8" fill="#1d1f42" stroke="#4a4278"/>'
+  +'<path d="M238 302 A162 128 0 0 1 562 302 Z" fill="url(#dome1)" stroke="#5d5296"/>'
+  +'<path d="M372 196 A162 128 0 0 1 470 186 L492 302 L404 302 Z" fill="#0d1026" opacity=".85"/>'
+  /* telescope */
+  +'<g transform="rotate(-24 430 250)"><rect x="392" y="238" width="150" height="24" rx="11" fill="#8f7fd0" stroke="#cbbcf5"/><rect x="520" y="233" width="34" height="34" rx="8" fill="#e3c98f"/><rect x="376" y="242" width="22" height="16" rx="5" fill="#5d5296"/></g>'
+  +'<path d="M430 262 L398 348 M430 262 L466 348 M430 262 L430 348" stroke="#6d5bb5" stroke-width="7" stroke-linecap="round"/>'
+  /* windows */
+  +'<g fill="#f0d9a0"><rect x="272" y="332" width="30" height="44" rx="14" opacity=".92"/><rect x="498" y="332" width="30" height="44" rx="14" opacity=".55"/><rect x="385" y="322" width="30" height="44" rx="14" opacity=".8"/></g>'
+  +'<g stroke="#4a4278"><path d="M287 332 V376 M272 354 H302 M513 332 V376 M498 354 H528 M400 322 V366 M385 344 H415"/></g>'
+  /* door + reflection door */
+  +'<rect x="372" y="386" width="56" height="64" rx="26" fill="#12142e" stroke="#e3c98f" stroke-width="1.6"/>'
+  +'<rect x="566" y="330" width="62" height="104" rx="30" fill="#2a2150" stroke="#b9a5ff" stroke-dasharray="5 5" opacity=".9"/>'
+  +'<circle cx="614" cy="384" r="5" fill="#e3c98f"/>'
+  /* clock tower left */
+  +'<rect x="128" y="238" width="74" height="212" rx="8" fill="#1a1c3c" stroke="#4a4278"/>'
+  +'<path d="M118 242 L165 192 L212 242 Z" fill="#2c2760" stroke="#5d5296"/>'
+  +'<circle cx="165" cy="292" r="27" fill="#10122a" stroke="#e3c98f" stroke-width="2"/>'
+  +'<path d="M165 292 L165 272 M165 292 L178 300" stroke="#e3c98f" stroke-width="3" stroke-linecap="round"/>'
+  +'<path d="M165 292 L152 308" stroke="#ff9d9d" stroke-width="2" stroke-linecap="round"/>'
+  /* right annex with tape window */
+  +'<rect x="596" y="352" width="118" height="98" rx="8" fill="#191b3a" stroke="#4a4278"/>'
+  +'<circle cx="636" cy="392" r="15" fill="none" stroke="#b9a5ff" stroke-width="3"/><circle cx="678" cy="392" r="15" fill="none" stroke="#b9a5ff" stroke-width="3"/>'
+  +'<circle cx="636" cy="392" r="3.5" fill="#e3c98f"/><circle cx="678" cy="392" r="3.5" fill="#5d5296"/>'
+  +'</g>'
+  /* ground + path + lamps */
+  +'<rect y="448" width="800" height="52" fill="url(#floor1)"/>'
+  +'<path d="M368 500 L396 450 L410 450 L446 500 Z" fill="#2e2860" opacity=".8"/>'
+  +'<g stroke="#6d5bb5" stroke-width="4"><path d="M96 448 V392 M704 448 V392"/></g>'
+  +'<circle cx="96" cy="384" r="11" fill="#f0d9a0"/><circle cx="96" cy="384" r="24" fill="#f0d9a0" opacity=".16"/>'
+  +'<circle cx="704" cy="384" r="11" fill="#f0d9a0"/><circle cx="704" cy="384" r="24" fill="#f0d9a0" opacity=".16"/>'
+  /* mist */
+  +'<ellipse cx="200" cy="452" rx="230" ry="26" fill="#9a8fd0" opacity=".13"/><ellipse cx="620" cy="462" rx="260" ry="30" fill="#7f96c8" opacity=".11"/>'
+  +'</svg>';
+}
+function belfrySVG(){
+  return '<svg viewBox="0 0 800 500" role="img" aria-label="Sunken Belfry scene">'
+  +'<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101736"/><stop offset=".6" stop-color="#1c1a42"/><stop offset="1" stop-color="#0a1024"/></linearGradient>'
+  +'<linearGradient id="lake2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a52"/><stop offset="1" stop-color="#070b1c"/></linearGradient>'
+  +'<linearGradient id="tower2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34306a"/><stop offset="1" stop-color="#171a38"/></linearGradient></defs>'
+  +'<rect width="800" height="500" fill="url(#sky2)"/>'+starField(23,110,800,430)
+  +'<circle cx="140" cy="84" r="62" fill="#e9dcb4" opacity=".35"/><circle cx="140" cy="84" r="29" fill="#f4ead0"/>'
+  /* tower */
+  +'<g><path d="M330 452 L352 168 L448 168 L470 452 Z" fill="url(#tower2)" stroke="#554a96"/>'
+  +'<path d="M338 172 L400 84 L462 172 Z" fill="#241e52" stroke="#6d5bb5"/>'
+  +'<path d="M400 84 V58" stroke="#e3c98f" stroke-width="3"/><circle cx="400" cy="52" r="6" fill="#e3c98f"/>'
+  /* bell arch */
+  +'<path d="M362 300 V214 a38 38 0 0 1 76 0 V300 Z" fill="#0c0f26" stroke="#6d5bb5"/>'
+  +'<path d="M376 268 q0-44 24-44 q24 0 24 44 l7 20 h-62 Z" fill="#c9a85e" stroke="#e3c98f"/>'
+  +'<circle cx="400" cy="296" r="8" fill="#8f6f35"/>'
+  +'<path d="M400 304 C396 344 404 380 398 430" stroke="#b9a5ff" stroke-width="4" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>'
+  /* windows + tide marks */
+  +'<rect x="382" y="330" width="36" height="52" rx="17" fill="#f0d9a0" opacity=".75"/>'
+  +'<g stroke="#8fb7d9" stroke-width="2.4" opacity=".8"><path d="M338 404 h44 M342 424 h40 M346 444 h36"/></g>'
+  /* pigeons */
+  +'<g fill="#cfc8ee"><ellipse cx="596" cy="140" rx="13" ry="8"/><circle cx="608" cy="133" r="5"/><ellipse cx="636" cy="128" rx="12" ry="7"/><circle cx="647" cy="122" r="5"/><ellipse cx="560" cy="156" rx="11" ry="7"/><circle cx="570" cy="150" r="4.5"/></g>'
+  /* hymn stand right, plaque left */
+  +'<g><path d="M628 452 L648 356 M676 452 L656 356" stroke="#6d5bb5" stroke-width="5"/><rect x="612" y="300" width="82" height="58" rx="6" fill="#efe6cf" transform="rotate(180 653 329)"/><path d="M624 316 h58 M624 330 h58 M624 344 h40" stroke="#7a6a45" stroke-width="3"/></g>'
+  +'<rect x="150" y="392" width="92" height="58" rx="8" fill="#232048" stroke="#8fb7d9" transform="rotate(-6 196 421)"/><path d="M166 412 h60 M166 428 h44" stroke="#b9a5ff" stroke-width="3"/>'
+  +'</g>'
+  /* lake */
+  +'<rect y="450" width="800" height="50" fill="url(#lake2)"/>'
+  +'<g stroke="#8fb7d9" opacity=".55" stroke-linecap="round"><path d="M60 466 h90 M210 480 h130 M470 468 h110 M640 482 h100 M356 486 h90"/></g>'
+  +'<ellipse cx="400" cy="458" rx="300" ry="18" fill="#9a8fd0" opacity=".14"/>'
+  +'<ellipse cx="180" cy="440" rx="220" ry="24" fill="#7f96c8" opacity=".12"/>'
+  +'</svg>';
+}
+function investigatorSVG(){
+  return '<svg viewBox="0 0 160 220" role="img" aria-label="Investigator">'
+  +'<defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3577"/><stop offset="1" stop-color="#171a38"/></linearGradient></defs>'
+  +'<ellipse cx="80" cy="212" rx="46" ry="7" fill="#000" opacity=".45"/>'
+  +'<path d="M80 62 C52 70 42 96 40 140 L34 210 L126 210 L120 140 C118 96 108 70 80 62Z" fill="url(#coat)" stroke="#6d5bb5"/>'
+  +'<path d="M80 66 L64 210 M80 66 L96 210" stroke="#e3c98f" stroke-width="2" opacity=".75"/>'
+  +'<path d="M58 96 q22 12 44 0 l-4 20 q-18 9 -36 0Z" fill="#e3c98f" opacity=".9"/>'
+  +'<circle cx="80" cy="46" r="24" fill="#e8d5c0"/>'
+  +'<path d="M54 44 a26 26 0 0 1 52 0 l3 20 q-10-16-16-24 q-13 7-26 1 q-6 8-10 23Z" fill="#241e52"/>'
+  +'<circle cx="71" cy="48" r="2.6" fill="#241e52"/><circle cx="89" cy="48" r="2.6" fill="#241e52"/>'
+  +'<path d="M74 59 q6 4 12 0" stroke="#9a6a5a" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  /* lantern in hand */
+  +'<path d="M118 118 q18 8 20 26" stroke="#3d3577" stroke-width="11" fill="none" stroke-linecap="round"/>'
+  +'<g><rect x="126" y="146" width="24" height="32" rx="6" fill="#1a1c38" stroke="#e3c98f"/><circle cx="138" cy="162" r="8" fill="#f0d9a0"/><circle cx="138" cy="162" r="17" fill="#f0d9a0" opacity=".22"/><path d="M130 146 a8 8 0 0 1 16 0" stroke="#e3c98f" fill="none"/></g>'
+  +'<circle cx="80" cy="128" r="7" fill="none" stroke="#e3c98f" stroke-width="2"/><path d="M80 121 v14 M73 128 h14" stroke="#e3c98f" stroke-width="1.6"/>'
+  +'</svg>';
+}
+function guideSVG(){
+  return '<svg viewBox="0 0 160 220" role="img" aria-label="Silent Guide">'
+  +'<ellipse cx="80" cy="212" rx="40" ry="6" fill="#000" opacity=".5"/>'
+  +'<path d="M80 34 C50 44 40 84 42 128 L36 210 q14-10 24 0 q10-10 20 0 q10-10 20 0 q10-10 24 0 L118 128 C120 84 110 44 80 34Z" fill="#0d0f24" stroke="#554a96"/>'
+  +'<ellipse cx="80" cy="66" rx="21" ry="26" fill="#05060f"/>'
+  +'<circle cx="72" cy="64" r="3" fill="#e8e2ff"/><circle cx="88" cy="64" r="3" fill="#e8e2ff"/>'
+  +'<path d="M56 44 a28 30 0 0 1 48 0" stroke="#b9a5ff" stroke-width="2.4" fill="none" opacity=".8"/>'
+  +'<path d="M42 118 q-16 10-14 30" stroke="#0d0f24" stroke-width="11" fill="none" stroke-linecap="round"/>'
+  +'<g><rect x="16" y="148" width="22" height="30" rx="6" fill="#12142e" stroke="#b9a5ff"/><circle cx="27" cy="163" r="7" fill="#cfc2ff"/><circle cx="27" cy="163" r="16" fill="#b9a5ff" opacity=".2"/></g>'
+  +'<path d="M64 150 l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1Z" fill="#e3c98f" opacity=".9"/>'
+  +'</svg>';
+}
+function heroSVG(){
+  return '<svg viewBox="0 0 520 340" role="img" aria-label="Nocturne key art" preserveAspectRatio="xMidYMid slice">'
+  +'<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161c44"/><stop offset="1" stop-color="#0a0d20"/></linearGradient></defs>'
+  +'<rect width="520" height="340" fill="url(#hsky)"/>'+starField(41,90,520,340)
+  +'<circle cx="408" cy="78" r="52" fill="#e9dcb4" opacity=".4"/><circle cx="408" cy="78" r="26" fill="#f4ead0"/>'
+  +'<path d="M0 286 Q130 240 260 276 T520 266 V340 H0Z" fill="#141233"/>'
+  +'<g><rect x="168" y="216" width="184" height="76" rx="6" fill="#1d1f42" stroke="#4a4278"/>'
+  +'<path d="M168 218 A92 74 0 0 1 352 218Z" fill="#332c66" stroke="#5d5296"/>'
+  +'<g transform="rotate(-24 262 190)"><rect x="228" y="180" width="104" height="17" rx="8" fill="#8f7fd0"/><rect x="320" y="176" width="24" height="25" rx="6" fill="#e3c98f"/></g>'
+  +'<rect x="244" y="246" width="32" height="46" rx="15" fill="#12142e" stroke="#e3c98f"/>'
+  +'<rect x="196" y="234" width="20" height="30" rx="9" fill="#f0d9a0" opacity=".9"/><rect x="304" y="234" width="20" height="30" rx="9" fill="#f0d9a0" opacity=".6"/></g>'
+  +'<ellipse cx="160" cy="300" rx="170" ry="20" fill="#9a8fd0" opacity=".14"/><ellipse cx="390" cy="312" rx="180" ry="22" fill="#7f96c8" opacity=".12"/>'
+  +'</svg>';
+}
+
+/* ---------- app state ---------- */
+function loadSave(){
+  var raw=null,legacy=null;
+  try{raw=JSON.parse(localStorage.getItem(SAVE_KEY));}catch(e){}
+  try{legacy=JSON.parse(localStorage.getItem(LEGACY_KEY));}catch(e){}
+  return migrateSave(raw,legacy);
+}
+var save=loadSave();
+var ui={screen:save.run?"scene":"home",tab:"zones",feedback:null,lastResult:null,
+        picks:{},eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false};
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+function t(k){return (STRINGS[save.lang]&&STRINGS[save.lang][k])||STRINGS.zh[k]||k;}
+function L(obj){return obj?(obj[save.lang]||obj.zh||""):"";}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function run(){return save.run;}
+function zone(){return run()?zoneById(run().zoneId):null;}
+
+/* ---------- audio (WebAudio synth, no assets) ---------- */
+var audioCtx=null,ambientNodes=null;
+function ensureAudio(){
+  if(save.audio.muted)return null;
+  if(!audioCtx){
+    try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+  }
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,dur,type,vol,when){
+  var ctx=ensureAudio();if(!ctx)return;
+  var o=ctx.createOscillator(),g=ctx.createGain(),start=ctx.currentTime+(when||0);
+  o.type=type||"sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(0,start);
+  g.gain.linearRampToValueAtTime((vol||0.12)*save.audio.volume,start+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+  o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+dur+0.05);
+}
+function sfx(name){
+  if(save.audio.muted)return;
+  if(name==="click")tone(660,0.12,"sine",0.06);
+  else if(name==="clue"){tone(880,0.35,"sine",0.1);tone(1318,0.5,"sine",0.07,0.12);}
+  else if(name==="danger"){tone(196,0.7,"triangle",0.16);tone(185,0.9,"triangle",0.14,0.15);}
+  else if(name==="success"){tone(659,0.4,"sine",0.1);tone(880,0.5,"sine",0.1,0.14);tone(1174,0.8,"sine",0.09,0.3);}
+  else if(name==="knock"){tone(90,0.18,"sine",0.3);tone(90,0.18,"sine",0.3,0.45);}
+  else if(name==="bell"){tone(392,1.6,"sine",0.14);tone(587,1.2,"sine",0.06,0.02);}
+  startAmbient();
+}
+function startAmbient(){
+  var ctx=ensureAudio();if(!ctx||ambientNodes)return;
+  var g=ctx.createGain();g.gain.value=0.035*save.audio.volume;g.connect(ctx.destination);
+  var o1=ctx.createOscillator(),o2=ctx.createOscillator();
+  o1.type="sine";o1.frequency.value=110;o2.type="sine";o2.frequency.value=164.8;
+  var lfo=ctx.createOscillator(),lg=ctx.createGain();
+  lfo.frequency.value=0.07;lg.gain.value=0.018;lfo.connect(lg);lg.connect(g.gain);
+  o1.connect(g);o2.connect(g);o1.start();o2.start();lfo.start();
+  ambientNodes={g:g,o1:o1,o2:o2,lfo:lfo};
+}
+function stopAmbient(){
+  if(!ambientNodes)return;
+  try{ambientNodes.o1.stop();ambientNodes.o2.stop();ambientNodes.lfo.stop();ambientNodes.g.disconnect();}catch(e){}
+  ambientNodes=null;
+}
+
+/* ---------- starfield canvas ---------- */
+function drawStars(){
+  var c=document.getElementById("stars");if(!c)return;
+  var w=c.width=window.innerWidth,h=c.height=window.innerHeight,ctx=c.getContext("2d");
+  ctx.clearRect(0,0,w,h);
+  var x=99;function rnd(){x=(x*1103515245+12345)%2147483648;return x/2147483648;}
+  for(var i=0;i<170;i++){
+    ctx.globalAlpha=0.15+rnd()*0.65;ctx.fillStyle="#e8e2ff";
+    ctx.beginPath();ctx.arc(rnd()*w,rnd()*h,rnd()*1.4+0.3,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+window.addEventListener("resize",drawStars);
+
+/* ---------- shared fragments ---------- */
+function statsHTML(){
+  return '<div class="stats">'
+    +'<div class="stat"><span>'+t("insight")+'</span><b>✦ '+save.insight+'</b></div>'
+    +'<div class="stat"><span>'+t("expeditions")+'</span><b>'+save.runs+'</b></div>'
+    +'<div class="stat"><span>'+t("bestGrade")+'</span><b>'+(save.bestGrade||t("none"))+'</b></div>'
+    +'<div class="stat"><span>'+t("version")+'</span><b>0.2.0</b></div></div>';
+}
+function hudHTML(){
+  var r=run(),z=zone();
+  return '<div class="hud">'
+    +'<span class="pill gold">'+t("zoneNo")+" "+z.no+" · "+esc(L(z.name))+'</span>'
+    +'<span class="pill">'+(r.phase==="explore"?t("phaseExplore"):r.phase==="deduce"?t("phaseDeduce"):t("phaseAction"))+'</span>'
+    +'<div class="meter"><label><span>'+t("cluesFound")+'</span><span>'+r.clues.length+" / "+z.hotspots.length+'</span></label>'
+    +'<div class="bar"><div class="fill" style="width:'+(r.clues.length/z.hotspots.length*100)+'%"></div></div></div>'
+    +'<div class="meter disorder"><label><span>'+t("disorder")+'</span><span>'+r.disorder+' / 100</span></label>'
+    +'<div class="bar"><div class="fill" style="width:'+r.disorder+'%"></div></div></div></div>';
+}
+function feedbackHTML(){
+  if(!ui.feedback)return "";
+  return '<div class="feedback '+ui.feedback.kind+'" role="status">'+ui.feedback.html+'</div>';
+}
+
+/* ---------- screens ---------- */
+function renderHome(){
+  var cont=run()?'<button class="gold-btn" data-action="continue">'+t("continueExpedition")+' →</button>':"";
+  return '<section class="hero fade-in"><div>'
+    +'<div class="eyebrow">'+t("eyebrow")+'</div><h1>'+t("heroTitle")+'<small>NOCTURNE OF THE UNSEEN</small></h1>'
+    +'<p class="muted">'+t("heroDesc")+'</p>'+statsHTML()
+    +'<div class="row"><button class="primary" data-action="base">'+t("enterBase")+' ↗</button>'+cont+'</div>'
+    +'<p class="faint">'+t("howTo")+'：'+t("howToBody")+'</p></div>'
+    +'<div class="hero-art">'+heroSVG()+'</div></section>'
+    +'<section class="grid">'+t("features").map(function(f,i){
+        return '<article class="card"><div class="eyebrow">✦ 0'+(i+1)+'</div><h3>'+esc(f)+'</h3><p>'+esc(t("featuresDesc")[i])+'</p></article>';
+      }).join("")+'</section>';
+}
+function tabBtn(id,label){
+  return '<button data-action="tab" data-tab="'+id+'" aria-selected="'+(ui.tab===id)+'">'+label+'</button>';
+}
+function renderBase(){
+  var html='<div class="fade-in"><div class="eyebrow">'+t("base")+'</div>'
+    +'<div class="portrait-row"><div class="portrait">'+investigatorSVG()+'</div>'
+    +(save.companion.obtained?'<div class="portrait">'+guideSVG()+'</div>':"")
+    +'<div><h1 style="margin:4px 0">'+t("base")+'</h1><p class="muted">'+t("baseDesc")+'</p>'+statsHTML()+'</div></div>'
+    +'<div class="tabs" role="tablist">'
+    +tabBtn("zones",t("tabZones"))+tabBtn("relics",t("tabRelics"))+tabBtn("companion",t("tabCompanion"))
+    +tabBtn("research",t("tabResearch"))+tabBtn("log",t("tabLog"))+tabBtn("settings",t("tabSettings"))
+    +'</div>'+feedbackHTML();
+  if(ui.tab==="zones")html+=renderZones();
+  else if(ui.tab==="relics")html+=renderRelics();
+  else if(ui.tab==="companion")html+=renderCompanion();
+  else if(ui.tab==="research")html+=renderResearch();
+  else if(ui.tab==="log")html+=renderLog();
+  else if(ui.tab==="settings")html+=renderSettings();
+  return html+'</div>';
+}
+function renderZones(){
+  return '<div class="grid">'+ZONES.map(function(z){
+    var unlocked=zoneUnlocked(save,z.id),best=save.cleared[z.id];
+    return '<article class="card'+(unlocked?"":" locked")+'"><div class="art">'+sceneSVG(z.id)+'</div>'
+      +'<div class="eyebrow">'+t("zoneNo")+" "+z.no+'</div><h3>'+esc(L(z.name))+'</h3><p>'+esc(L(z.desc))+'</p>'
+      +(best?'<span class="pill ok">'+t("cleared")+" · "+t("bestClear")+" "+best+'</span><p class="faint">'+t("replayNote")+'</p>':"")
+      +(unlocked
+        ?'<button class="primary" data-action="enter" data-zone="'+z.id+'">'+t("enterZone")+' →</button>'
+        :'<span class="pill danger">🔒 '+t("lockedZone")+'</span><p class="faint">'+t("unlockHint")+'</p>')
+      +'</article>';
+  }).join("")+'</div>';
+}
+function renderRelics(){
+  var ids=Object.keys(RELICS).filter(function(id){return save.relics[id]&&save.relics[id].obtained;});
+  if(!ids.length)return '<div class="empty">'+t("relicEmpty")+'</div>';
+  return '<div class="grid">'+ids.map(function(id){
+    var r=RELICS[id],st=save.relics[id],equipped=save.equippedRelic===id;
+    return '<article class="card"><div class="eyebrow">'+r.icon+" "+t("tabRelics")+'</div><h3>'+esc(L(r.name))+'</h3>'
+      +'<p>'+esc(L(r.desc))+'</p><p class="faint">'+t("relicSource")+"："+esc(L(r.source))+'</p>'
+      +(st.appraised
+        ?'<span class="pill ok">'+t("appraised")+'</span><p><b>'+t("relicEffect")+'：</b>'+esc(L(r.effect))+'</p>'
+          +(equipped?'<span class="pill gold">'+t("equipped")+'</span> <button class="small" data-action="unequip">'+t("unequip")+'</button>'
+                    :'<button class="small primary" data-action="equip" data-relic="'+id+'">'+t("equip")+'</button>')
+        :'<span class="pill">'+t("unappraised")+'</span> <button class="small gold-btn" data-action="appraise" data-relic="'+id+'">'+t("appraise")+'</button>')
+      +'</article>';
+  }).join("")+'</div>';
+}
+function renderCompanion(){
+  if(!save.companion.obtained)return '<div class="empty">'+t("companionEmpty")+'</div>';
+  return '<div class="panel"><div class="portrait-row"><div class="portrait">'+guideSVG()+'</div><div>'
+    +'<div class="eyebrow">'+COMPANION.icon+" "+t("tabCompanion")+'</div><h2 style="margin:4px 0">'+esc(L(COMPANION.name))+'</h2>'
+    +'<p class="muted">'+esc(L(COMPANION.desc))+'</p>'
+    +'<span class="pill gold">'+t("bond")+" Lv."+save.companion.bond+'</span>'
+    +'<p><b>'+t("companionEffect")+'：</b>'+esc(L(COMPANION.effect))+'</p></div></div></div>';
+}
+function renderResearch(){
+  return '<p class="muted">'+t("researchDesc")+'</p><div class="grid">'
+    +Object.keys(ABILITIES).map(function(id){
+      var a=ABILITIES[id],owned=!!save.abilities[id],afford=save.insight>=a.cost;
+      return '<article class="card"><div class="eyebrow">✦ '+t("tabResearch")+'</div><h3>'+t(a.nameKey)+'</h3><p>'+t(a.descKey)+'</p>'
+        +(owned?'<span class="pill ok">'+t("unlocked")+'</span>'
+          :'<p class="faint">'+t("cost")+"：✦ "+a.cost+'</p><button class="small '+(afford?"primary":"")+'" data-action="research" data-ability="'+id+'" '+(afford?"":"disabled")+'>'+t("unlock")+(afford?"":"（"+t("notEnough")+"）")+'</button>')
+        +'</article>';
+    }).join("")+'</div>';
+}
+function renderLog(){
+  if(!save.log.length)return '<div class="empty">'+t("logEmpty")+'</div>';
+  var labels={clear:t("logClear"),retreat:t("logRetreat"),forced:t("logForced"),
+              unlock:t("logUnlock"),appraise:t("logAppraise"),companion:t("logCompanion"),migrate:"—"};
+  return '<div class="panel">'+save.log.map(function(e){
+    var z=e.zoneId?zoneById(e.zoneId):null;
+    var when=new Date(e.at).toLocaleString(save.lang==="zh"?"zh-TW":"en-US");
+    return '<div class="log-entry"><b>'+esc(labels[e.type]||e.type)+'</b>'
+      +(z?" · "+esc(L(z.name)):"")+(e.grade?" · "+t("grade")+" "+e.grade:"")
+      +(e.reward?" · ✦ +"+e.reward:"")+'<div class="faint">'+esc(when)+'</div></div>';
+  }).join("")+'</div>';
+}
+function renderSettings(){
+  return '<div class="panel"><h2>'+t("settings")+'</h2>'
+    +'<p><label>'+t("volume")+' <input type="range" id="volRange" min="0" max="100" value="'+Math.round(save.audio.volume*100)+'" aria-label="'+t("volume")+'"></label> '
+    +'<button class="small" data-action="mute" aria-pressed="'+save.audio.muted+'">'+(save.audio.muted?t("soundOff"):t("soundOn"))+'</button></p>'
+    +'<p class="faint">'+t("saveNote")+'</p><p class="faint">'+t("version")+'</p>'
+    +(ui.confirmReset
+      ?'<div class="feedback bad">'+t("resetWarn")+'<div class="row" style="margin-top:10px"><button class="danger-btn" data-action="reset-confirm">'+t("resetConfirm")+'</button><button data-action="reset-cancel">'+t("cancel")+'</button></div></div>'
+      :'<button class="danger-btn" data-action="reset">'+t("reset")+'</button>')
+    +'</div>';
+}
+
+function echoHintId(){
+  var r=run(),z=zone();
+  if(!save.abilities.echo||!r||r.phase!=="explore")return null;
+  for(var i=0;i<z.hotspots.length;i++)if(r.clues.indexOf(z.hotspots[i].id)<0)return z.hotspots[i].id;
+  return null;
+}
+function renderScene(){
+  var r=run(),z=zone(),hint=echoHintId();
+  var hotspots=z.hotspots.map(function(h){
+    var done=r.clues.indexOf(h.id)>=0;
+    return '<button class="hotspot'+(done?" done":"")+(h.risky&&!done?" risky":"")+(hint===h.id?" hinted":"")+'" '
+      +'style="left:'+h.x+'%;top:'+h.y+'%" data-action="examine" data-hotspot="'+h.id+'" '
+      +'aria-label="'+esc(t("examine")+"："+L(h.label)+(done?"（"+t("alreadyExamined")+"）":""))+'">'
+      +(done?"✓":h.icon)+'<span class="hs-label">'+esc(L(h.label))+'</span></button>';
+  }).join("");
+  var body="";
+  if(r.phase==="explore"){
+    body='<p class="narrative">'+esc(L(z.intro))+'</p>'+feedbackHTML()
+      +(hint?'<p><span class="pill gold">✦ '+t("echoHint")+'</span></p>':"")
+      +'<div class="row"><button class="primary" data-action="to-deduce" '+(r.clues.length>=3?"":"disabled")+'>'+t("deduce")+' →</button>'
+      +(r.clues.length<3?'<span class="faint">'+t("needClues")+"（"+r.clues.length+" / 3）</span>":"")
+      +'<button data-action="notebook">📓 '+t("notebook")+"（"+r.clues.length+"）</button>"
+      +'<button class="ghost" data-action="retreat">'+t("retreat")+'</button></div>';
+  }else if(r.phase==="deduce"){
+    body=renderDeduce();
+  }else if(r.phase==="action"){
+    body=renderAction();
+  }
+  return '<div class="fade-in"><div class="spread"><div><div class="eyebrow">'+t("zoneNo")+" "+z.no+'</div>'
+    +'<h1 style="margin:4px 0">'+esc(L(z.name))+'</h1></div>'
+    +'<button class="ghost small" data-action="notebook">📓 '+t("notebook")+'</button></div>'
+    +hudHTML()
+    +'<div class="scene-wrap">'+sceneSVG(z.id)+'<div class="scene-vignette"></div>'
+    +'<div class="scene-cast"><div class="portrait">'+investigatorSVG()+'</div>'
+    +(save.companion.obtained?'<div class="portrait guide">'+guideSVG()+'</div>':"")
+    +'</div>'+hotspots+'</div>'
+    +'<div class="panel" style="margin-top:16px">'+body+'</div></div>';
+}
+function slotHTML(slot,title){
+  var z=zone();
+  return '<div class="slot"><h3>'+title+'</h3><div class="choices">'
+    +z.deduction[slot].map(function(o){
+      var eliminated=ui.eliminated===o.id;
+      return '<button data-action="pick" data-slot="'+slot+'" data-option="'+o.id+'" aria-pressed="'+(ui.picks[slot]===o.id)+'" '+(eliminated?"disabled":"")+'>'
+        +esc(L(o.text))+(eliminated?'<small>✧ '+t("guideWhisperUsed")+'</small>':"")+'</button>';
+    }).join("")+'</div></div>';
+}
+function renderDeduce(){
+  var canWhisper=save.companion.obtained&&!ui.whisperUsed;
+  return '<h2>'+t("deduceTitle")+'</h2><p class="muted">'+t("deduceDesc")+'</p>'+feedbackHTML()
+    +slotHTML("rule",t("slotRule"))+slotHTML("evidence",t("slotEvidence"))+slotHTML("action",t("slotAction"))
+    +'<div class="row"><button class="primary" data-action="submit-deduction">'+t("submitDeduction")+'</button>'
+    +(save.companion.obtained
+      ?'<button data-action="whisper" '+(canWhisper?"":"disabled")+'>✧ '+(canWhisper?t("guideWhisper"):t("guideWhisperUsed"))+'</button>':"")
+    +'<button data-action="notebook">📓 '+t("notebook")+'</button>'
+    +'<button class="ghost" data-action="back-explore">← '+t("phaseExplore")+'</button>'
+    +'<button class="ghost" data-action="retreat">'+t("retreat")+'</button></div>';
+}
+function renderAction(){
+  var z=zone();
+  return '<h2>'+t("actionTitle")+'</h2><p class="muted">'+t("actionDesc")+'</p>'+feedbackHTML()
+    +'<div class="choices">'+z.actions.map(function(a){
+      return '<button data-action="choose-action" data-choice="'+a.id+'">'+esc(L(a.label))+'<small>'+esc(L(a.hint))+'</small></button>';
+    }).join("")+'</div>'
+    +'<div class="row"><button data-action="notebook">📓 '+t("notebook")+'</button>'
+    +'<button class="ghost" data-action="retreat">'+t("retreat")+'</button></div>';
+}
+function renderSettle(){
+  var res=ui.lastResult||{},z=zoneById(res.zoneId);
+  var title=res.forced?t("forcedTitle"):res.retreated?t("retreatTitle"):t("settleTitle");
+  var nextZone=null;
+  if(z&&!res.retreated){
+    var idx=ZONES.indexOf(z);
+    if(idx>=0&&idx<ZONES.length-1&&zoneUnlocked(save,ZONES[idx+1].id)&&!save.cleared[ZONES[idx+1].id])nextZone=ZONES[idx+1];
+  }
+  return '<div class="fade-in panel" style="max-width:760px;margin:auto"><div class="eyebrow">'+t("settleTitle")+'</div>'
+    +'<div class="spread"><h1 style="margin:6px 0">'+title+(z?" · "+esc(L(z.name)):"")+'</h1>'
+    +(res.grade?'<div style="text-align:center"><div class="grade">'+res.grade+'</div><div class="faint">'+t("grade")+" · "+(res.firstClear?t("firstClear"):t("repeatClear"))+'</div></div>':"")
+    +'</div>'
+    +(res.narrative?'<p class="narrative">'+esc(res.narrative)+'</p>':"")
+    +'<div class="stats"><div class="stat"><span>'+t("rewardInsight")+'</span><b>✦ +'+(res.reward||0)+'</b></div>'
+    +'<div class="stat"><span>'+t("insight")+'</span><b>✦ '+save.insight+'</b></div></div>'
+    +(res.newRelic?'<div class="feedback ok">◇ <b>'+t("newRelic")+"："+esc(L(RELICS[z.relic].name))+'</b><br>'+t("relicGot")+'</div>':"")
+    +(res.newCompanion?'<div class="feedback ok">✧ <b>'+t("newCompanion")+"："+esc(L(COMPANION.name))+'</b><br>'+t("companionJoined")+'</div>':"")
+    +'<div class="row"><button class="primary" data-action="base">'+t("toBase")+'</button>'
+    +(nextZone?'<button class="gold-btn" data-action="enter" data-zone="'+nextZone.id+'">'+t("nextZone")+"："+esc(L(nextZone.name))+' →</button>':"")
+    +(z?'<button data-action="enter" data-zone="'+z.id+'">'+t("again")+'</button>':"")
+    +'</div></div>';
+}
+function renderNotebook(){
+  var r=run(),z=zone();
+  var cats=[["observe",t("clueCatObserve")],["rule",t("clueCatRule")],["anomaly",t("clueCatAnomaly")]];
+  var body="";
+  if(!r||!r.clues.length)body='<p class="muted">'+t("notebookEmpty")+'</p>';
+  else{
+    body=cats.map(function(c){
+      var items=z.hotspots.filter(function(h){return h.cat===c[0]&&r.clues.indexOf(h.id)>=0;});
+      if(!items.length)return "";
+      return '<h3 class="eyebrow" style="margin-top:18px">'+c[1]+'</h3>'+items.map(function(h){
+        return '<div class="clue"><div class="cat">'+esc(L(h.label))+'</div>'+esc(L(h.text))+'</div>';
+      }).join("");
+    }).join("");
+  }
+  return '<div class="drawer-backdrop" data-action="close-notebook"><aside class="drawer" role="dialog" aria-label="'+t("notebookTitle")+'" onclick="event.stopPropagation()">'
+    +'<div class="spread"><h2 style="margin:0">📓 '+t("notebookTitle")+'</h2><button class="small" data-action="close-notebook">'+t("close")+'</button></div>'
+    +body+'</aside></div>';
+}
+function renderTutorial(){
+  return '<div class="modal-backdrop"><div class="modal panel" role="dialog" aria-modal="true" aria-label="'+t("tutorialTitle")+'">'
+    +'<div class="eyebrow">'+t("eyebrow")+'</div><h2>'+t("tutorialTitle")+'</h2>'
+    +'<p class="narrative">'+t("tutorialBody")+'</p>'
+    +'<button class="primary" data-action="tutorial-ok">'+t("tutorialOk")+'</button></div></div>';
+}
+function render(){
+  document.documentElement.lang=save.lang==="zh"?"zh-Hant":"en";
+  document.getElementById("langBtn").textContent=t("langBtn");
+  var ab=document.getElementById("audioBtn");
+  ab.textContent=save.audio.muted?t("soundOff"):t("soundOn");
+  ab.setAttribute("aria-pressed",String(!save.audio.muted));
+  document.getElementById("footer").textContent=t("footer")+" · "+t("version");
+  var app=document.getElementById("app");
+  if(ui.screen==="home")app.innerHTML=renderHome();
+  else if(ui.screen==="base")app.innerHTML=renderBase();
+  else if(ui.screen==="scene"&&run())app.innerHTML=renderScene();
+  else if(ui.screen==="settle")app.innerHTML=renderSettle();
+  else{ui.screen="home";app.innerHTML=renderHome();}
+  document.getElementById("overlay").innerHTML=
+    (ui.showTutorial?renderTutorial():"")+(ui.showNotebook?renderNotebook():"");
+  var vol=document.getElementById("volRange");
+  if(vol)vol.addEventListener("input",function(){
+    save.audio.volume=Number(vol.value)/100;persist();
+    if(ambientNodes)ambientNodes.g.gain.value=0.035*save.audio.volume;
+  });
+}
+
+/* ---------- game flow ---------- */
+function setFeedback(kind,html){ui.feedback={kind:kind,html:html};}
+function startRun(zoneId){
+  var z=zoneById(zoneId);
+  if(!z||!zoneUnlocked(save,zoneId))return;
+  save.run={id:"run-"+Date.now()+"-"+Math.floor(Math.random()*1e6),zoneId:zoneId,
+    phase:"explore",clues:[],disorder:0,deductionScore:null,startedAt:Date.now()};
+  ui.picks={};ui.eliminated=null;ui.whisperUsed=false;ui.feedback=null;ui.screen="scene";
+  persist();sfx(zoneId==="belfry"?"bell":"knock");render();window.scrollTo(0,0);
+}
+function addDisorder(base,opts){
+  var r=run();if(!r)return 0;
+  var gain=disorderGain(save,base,opts);
+  r.disorder=clampDisorder(r.disorder+gain);
+  return gain;
+}
+function finishRun(outcome,narrative){
+  var r=run();if(!r)return;
+  var firstClear=!save.cleared[r.zoneId];
+  var res=settleRun(save,r,outcome);
+  ui.lastResult={zoneId:r.zoneId,grade:res.grade,reward:res.reward,
+    newRelic:res.newRelic,newCompanion:res.newCompanion,
+    forced:!!outcome.forced,retreated:!!outcome.retreated,
+    firstClear:firstClear,narrative:narrative||""};
+  ui.screen="settle";ui.feedback=null;ui.showNotebook=false;
+  persist();
+  sfx(outcome.forced?"danger":"success");
+  render();window.scrollTo(0,0);
+}
+function checkForced(){
+  var r=run();
+  if(r&&r.disorder>=100){
+    finishRun({forced:true,bonus:0},t("forcedBody"));
+    return true;
+  }
+  return false;
+}
+function examine(hotspotId){
+  var r=run(),z=zone();if(!r||r.phase!=="explore")return;
+  var h=null;z.hotspots.forEach(function(x){if(x.id===hotspotId)h=x;});
+  if(!h)return;
+  if(r.clues.indexOf(h.id)>=0){
+    setFeedback("warn",'<div class="clue"><div class="cat">'+esc(L(h.label))+" · "+t("alreadyExamined")+'</div>'+esc(L(h.text))+'</div>');
+    render();return;
+  }
+  r.clues.push(h.id);
+  var base=h.risky?14:5;
+  var gain=addDisorder(base,{risky:h.risky});
+  var catLabel=h.cat==="observe"?t("clueCatObserve"):h.cat==="rule"?t("clueCatRule"):t("clueCatAnomaly");
+  setFeedback(h.risky?"warn":"ok",
+    '<div class="clue"><div class="cat">'+catLabel+" · "+esc(L(h.label))+(h.risky?" · "+t("riskySpot"):"")+'</div>'+esc(L(h.text))+'</div>'
+    +'<span class="pill '+(gain>0?"danger":"ok")+'">'+t("disorderUp")+gain+'</span>');
+  persist();sfx(h.risky?"danger":"clue");
+  if(checkForced())return;
+  render();
+}
+function submitDeduction(){
+  var r=run(),z=zone();if(!r)return;
+  if(!ui.picks.rule||!ui.picks.evidence||!ui.picks.action){
+    setFeedback("warn",t("pickAll"));render();return;
+  }
+  var score=scoreDeduction(z,ui.picks);
+  r.deductionScore=score;
+  var gain=0;
+  if(score===3){gain=addDisorder(-8,{});setFeedback("ok","✦ "+t("deductionCorrect"));}
+  else if(score===2){gain=addDisorder(12,{});setFeedback("warn",t("deductionPartial")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
+  else{gain=addDisorder(28,{wrongDeduction:true});setFeedback("bad",t("deductionWrong")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
+  r.phase="action";persist();
+  sfx(score===3?"success":"danger");
+  if(checkForced())return;
+  render();
+}
+function whisper(){
+  var z=zone();if(!z||ui.whisperUsed||!save.companion.obtained)return;
+  var slots=["rule","evidence","action"];
+  for(var i=0;i<slots.length;i++){
+    var wrong=z.deduction[slots[i]].filter(function(o){return !o.correct&&ui.picks[slots[i]]!==o.id;});
+    if(wrong.length){ui.eliminated=wrong[0].id;break;}
+  }
+  ui.whisperUsed=true;sfx("clue");render();
+}
+function chooseAction(choiceId){
+  var r=run(),z=zone();if(!r)return;
+  var a=null;z.actions.forEach(function(x){if(x.id===choiceId)a=x;});
+  if(!a)return;
+  addDisorder(a.disorder,{});
+  if(r.disorder>=100){finishRun({forced:true,bonus:a.bonus,actionId:a.id},t("forcedBody"));return;}
+  finishRun({bonus:a.bonus,actionId:a.id},L(a.text));
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-action]");
+  if(el&&el.disabled)return;
+  if(!el)return;
+  var action=el.getAttribute("data-action");
+  if(action!=="examine")sfx("click");
+  switch(action){
+    case "base":ui.screen="base";ui.feedback=null;render();window.scrollTo(0,0);break;
+    case "continue":ui.screen="scene";render();window.scrollTo(0,0);break;
+    case "tab":ui.tab=el.getAttribute("data-tab");ui.feedback=null;ui.confirmReset=false;render();break;
+    case "enter":startRun(el.getAttribute("data-zone"));break;
+    case "examine":examine(el.getAttribute("data-hotspot"));break;
+    case "notebook":ui.showNotebook=true;render();break;
+    case "close-notebook":ui.showNotebook=false;render();break;
+    case "to-deduce":
+      if(run()&&run().clues.length>=3){run().phase="deduce";ui.feedback=null;persist();render();}
+      break;
+    case "back-explore":if(run()){run().phase="explore";persist();render();}break;
+    case "pick":ui.picks[el.getAttribute("data-slot")]=el.getAttribute("data-option");render();break;
+    case "submit-deduction":submitDeduction();break;
+    case "whisper":whisper();break;
+    case "choose-action":chooseAction(el.getAttribute("data-choice"));break;
+    case "retreat":finishRun({retreated:true},t("retreatBody"));break;
+    case "appraise":{
+      var rid=el.getAttribute("data-relic");
+      if(save.relics[rid]&&!save.relics[rid].appraised){
+        save.relics[rid].appraised=true;
+        save.log.unshift({type:"appraise",at:Date.now()});save.log=save.log.slice(0,40);
+        setFeedback("ok","◇ "+esc(L(RELICS[rid].name))+" · "+t("appraised")+"："+esc(L(RELICS[rid].effect)));
+        persist();sfx("success");
+      }
+      render();break;}
+    case "equip":save.equippedRelic=el.getAttribute("data-relic");persist();render();break;
+    case "unequip":save.equippedRelic=null;persist();render();break;
+    case "research":{
+      var aid=el.getAttribute("data-ability"),ab=ABILITIES[aid];
+      if(ab&&!save.abilities[aid]&&save.insight>=ab.cost){
+        save.insight-=ab.cost;save.abilities[aid]=true;
+        save.log.unshift({type:"unlock",at:Date.now()});save.log=save.log.slice(0,40);
+        setFeedback("ok","✦ "+t(ab.nameKey)+" · "+t("unlocked"));
+        persist();sfx("success");
+      }
+      render();break;}
+    case "mute":
+      save.audio.muted=!save.audio.muted;persist();
+      if(save.audio.muted)stopAmbient();else sfx("clue");
+      render();break;
+    case "reset":ui.confirmReset=true;render();break;
+    case "reset-cancel":ui.confirmReset=false;render();break;
+    case "reset-confirm":{
+      var lang=save.lang;
+      save=defaultSave();save.lang=lang;save.tutorialSeen=true;
+      ui={screen:"home",tab:"zones",feedback:null,lastResult:null,picks:{},
+          eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false};
+      persist();render();window.scrollTo(0,0);break;}
+    case "tutorial-ok":
+      save.tutorialSeen=true;ui.showTutorial=false;persist();render();break;
+  }
+});
+document.getElementById("langBtn").addEventListener("click",function(){
+  save.lang=save.lang==="zh"?"en":"zh";persist();sfx("click");render();
+});
+document.getElementById("audioBtn").addEventListener("click",function(){
+  save.audio.muted=!save.audio.muted;persist();
+  if(save.audio.muted)stopAmbient();else sfx("clue");
+  render();
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&ui.showNotebook){ui.showNotebook=false;render();}
+});
+/* expose a tiny hook for automated verification */
+window.__notu={getSave:function(){return save;},startRun:startRun,examine:examine,
+  submitDeduction:submitDeduction,chooseAction:chooseAction,ui:ui,
+  setPicks:function(p){ui.picks=p;}};
+persist();
+if(!save.tutorialSeen)ui.showTutorial=true;
+drawStars();
+render();
+</script>
+</body>
+</html>

@@ -220,8 +220,8 @@ Repository：Edward11031709/Nocturne-of-the-Unseen
 ## 12. 目前已知基線（2026-12-11）
 
 - Repo 已驗證為 public，預設分支 main。
-- 現有原型為單檔 index.html，具有暗紫星夜 UI、基地／午夜觀測站調查、四條線索、推理選擇、撤離選擇、遺物／夥伴結果、localStorage 及中英切換。
-- 現有版本仍屬早期原型；不可視為完整 RPG 或正式發行版。
+- v0.2.0 垂直切片（2026-12-11）：單檔自包含 index.html，程序化 SVG 場景與角色、場景熱點調查、分類線索筆記本、三欄規則拼合推理、失序值／撤離／被迫撤離、評級結算與洞察、兩個異常領域（午夜觀測站、沉沒鐘樓）、遺物鑑定與配置、夥伴協同、研究能力、旅程紀錄、新手引導、WebAudio 音效與靜音/音量、存檔 v2 與舊存檔遷移、繁中/英文完整覆蓋；附 tests/vertical-slice.test.mjs 自動化測試。
+- 尚未驗證：真實瀏覽器與手機實機視覺驗收、Pages 實際部署、itch.io ZIP 乾淨環境遊玩。不可視為完整 RPG 或正式發行版。
 - 已新增 .github/workflows/pages.yml 用於 GitHub Pages Actions 部署；仍需在 Repository Settings → Pages 設定 Source = GitHub Actions，並確認實際 workflow 成功。
 - 預期 Pages URL：https://Edward11031709.github.io/Nocturne-of-the-Unseen/
 - itch.io 為短期主要發布目標；尚未確認實際 itch.io 上傳或發布。
@@ -230,6 +230,7 @@ Repository：Edward11031709/Nocturne-of-the-Unseen
 
 - 2026-12-10：使用者確認接受公開 repo 作為公開測試，短期主要目標仍是 itch.io。
 - 2026-12-11：使用者要求將討論中的產品需求寫入 GitHub，確保每次接手可讀；本文件為規格基準。
+- 2026-12-11：使用者指出文字版本太簡陋，要求機制與視覺呈現一起升級至可上 itch.io 的垂直切片；並授權直接修改、測試通過後 merge，有問題再以 GitHub 復原。
 - 後續新增決策請附日期、需求、理由與影響。
 
 ---
