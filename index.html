@@ -271,6 +271,67 @@ h1,h2{font-family:var(--serif)}
   .rune-card{height:70px;min-height:70px}
 }
 
+
+/* ===== v0.4.0: ticker accessibility, chapters, new puzzles/trials ===== */
+#ticker{position:sticky;top:0;z-index:35;display:none;overflow:hidden;border-bottom:2px solid #e3c98f88;
+  background:linear-gradient(90deg,#141033f2,#241a4af2,#141033f2);backdrop-filter:blur(8px)}
+#ticker.show{display:block}
+#ticker .ticker-track{display:inline-flex;gap:64px;white-space:nowrap;padding:8px 0;font-weight:800;
+  font-family:var(--serif);letter-spacing:.06em;animation:tickerscroll 14s linear infinite}
+#ticker.danger{border-bottom-color:#ff9d9d;background:linear-gradient(90deg,#3d1226f5,#5a1a33f5,#3d1226f5);color:#ffd7d7}
+#ticker.safe{border-bottom-color:#9fe8c0;background:linear-gradient(90deg,#0f2e22f5,#17452ff5,#0f2e22f5);color:#d8ffe9}
+#ticker.info{color:#ffe9b0}
+@keyframes tickerscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.scene-wrap.ticker-danger{box-shadow:0 0 0 3px #ff9d9daa,0 0 34px #ff5d7366,var(--shadow)}
+.scene-wrap.ticker-safe{box-shadow:0 0 0 3px #9fe8c0aa,0 0 30px #9fe8c055,var(--shadow)}
+.chapter-head{display:flex;align-items:center;gap:14px;margin:26px 0 12px}
+.chapter-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#e3c98f88,transparent)}
+.chapter-head h2{margin:0;font-size:21px;color:#ffe9b0}
+.zone-meta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.diff-dots{color:var(--gold);letter-spacing:2px}
+.progress-line{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:8px 0}
+.progress-line>div{height:100%;background:linear-gradient(90deg,#8a6fd6,#e3c98f);border-radius:99px}
+.seat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.seat-btn{height:76px;min-height:76px;border-radius:14px 14px 8px 8px;font-family:var(--serif);font-size:22px;
+  background:linear-gradient(170deg,#3a2f6e,#1a1c38 70%);border:1.5px solid #6d5f9e}
+.seat-btn.lit{border-color:#ffe9b0;color:#2a1d02;background:linear-gradient(170deg,#fff3cf,#e3c98f);box-shadow:0 0 20px #e3c98f88}
+.spot-grid,.shelf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.spot-btn,.shelf-btn{min-height:84px;border-radius:14px;font-size:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--washi),linear-gradient(165deg,#23204d,#12142e);border:1.5px solid #6d5f9e}
+.spot-btn small,.shelf-btn small{font-size:12px;color:var(--muted)}
+.spot-btn.found{border-color:#ffe9b0;box-shadow:0 0 20px #e3c98f88}
+.shelf-btn.taken{border-color:#9fe8c0;opacity:.75}
+.shelf-btn .price{font-size:11px;padding:1px 8px;border-radius:99px;background:#f2e7d5;color:#241e52;font-weight:800}
+.shelf-btn .price.red{background:#c62f4d;color:#fff}
+.broadcast-box{border:1.5px solid #e3c98f88;border-radius:16px;padding:18px;margin:16px 0;text-align:center;
+  background:radial-gradient(500px 160px at 50% 0%,#33255e,#12142e);font-family:var(--serif);font-size:19px}
+.knock-door{display:flex;gap:14px;justify-content:center;margin:16px 0}
+.knock-dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  border:2px solid #6d5f9e;background:#141733;color:var(--muted)}
+.knock-dot.on{border-color:#ffe9b0;background:radial-gradient(circle,#fff3cf,#e3c98f);color:#2a1d02;box-shadow:0 0 22px #e3c98fcc}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.ach-card{border:1px solid #e3c98f66;border-radius:16px;padding:16px;background:var(--washi),linear-gradient(155deg,#1d1a42,#0d1128)}
+.ach-card.locked{opacity:.5;border-color:var(--line)}
+.ach-card .ach-icon{font-size:28px}
+.toggle-row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:#12162e}
+/* animated scene details */
+.stream-light{animation:streammove 1.6s linear infinite}
+@keyframes streammove{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+.rain-line{animation:rainfall .55s linear infinite}
+@keyframes rainfall{from{transform:translateY(-14px);opacity:0}25%{opacity:.85}to{transform:translateY(46px);opacity:0}}
+.neon-flicker{animation:neonflicker 3.4s steps(1) infinite}
+@keyframes neonflicker{0%,100%{opacity:1}88%{opacity:1}89%{opacity:.35}90%{opacity:1}93%{opacity:.5}94%{opacity:1}}
+.shadow-sweep{animation:shadowsweep 5s ease-in-out infinite alternate;transform-origin:640px 300px}
+@keyframes shadowsweep{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.train-sway{animation:trainsway 2.8s ease-in-out infinite alternate}
+@keyframes trainsway{from{transform:translateY(0)}to{transform:translateY(3px)}}
+@media(max-width:760px){
+  .seat-btn{height:64px;min-height:64px}
+  .spot-btn,.shelf-btn{min-height:72px;font-size:28px}
+  #ticker .ticker-track{animation-duration:10s;font-size:14px}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
@@ -288,6 +349,7 @@ h1,h2{font-family:var(--serif)}
     <button id="langBtn" class="small" type="button"></button>
   </div>
 </header>
+<div id="ticker" role="status" aria-live="polite"></div>
 <main id="app" aria-live="polite"></main>
 <div id="overlay"></div>
 <nav id="bottomNav" aria-label="Main"></nav>
@@ -298,7 +360,7 @@ h1,h2{font-family:var(--serif)}
 /* Pure game data + rules. No DOM access in this block so tests can load it directly. */
 var SAVE_KEY="notu-save-v2";
 var LEGACY_KEY="notu-proto";
-var SAVE_VERSION=3;
+var SAVE_VERSION=4;
 
 var STRINGS={
 zh:{
@@ -324,7 +386,7 @@ zh:{
   unlock:"解鎖研究",unlocked:"已解鎖",cost:"需要洞察",notEnough:"洞察不足",
   logEmpty:"尚無旅程紀錄。你的第一次探索將寫在這裡。",
   settings:"設定",volume:"音量",mute:"靜音",reset:"重置存檔",resetWarn:"重置會清除全部進度、遺物、夥伴與研究，且無法復原。確定要重置嗎？",
-  resetConfirm:"確定重置",cancel:"取消",saveNote:"存檔版本 v3，保存在此瀏覽器。v2 與舊版原型存檔會自動遷移，不會遺失遺物、夥伴與進度。",
+  resetConfirm:"確定重置",cancel:"取消",saveNote:"存檔版本 v4，保存在此瀏覽器。v3、v2 與舊版原型存檔會自動遷移，不會遺失遺物、夥伴、研究與進度。",
   backBase:"返回基地",retreat:"撤離",notebook:"線索筆記本",deduce:"前往推理台",
   disorder:"失序值",cluesFound:"已蒐集線索",phaseExplore:"調查階段",phaseDeduce:"推理階段",phaseAction:"行動抉擇",
   examine:"調查",alreadyExamined:"已調查過",riskySpot:"高風險調查點",
@@ -351,7 +413,7 @@ zh:{
   abilityEcho:"回聲視域",abilityEchoDesc:"進入領域時，自動標亮一個尚未調查的調查點。",
   abilityCalm:"靜心訓練",abilityCalmDesc:"所有失序增加量減少 25%。",
   logClear:"完成領域",logRetreat:"撤離領域",logForced:"失序爆發被迫撤離",logUnlock:"解鎖研究",logAppraise:"鑑定遺物",logCompanion:"與夥伴契約",
-  version:"版本 0.3.0 · 手遊化大改",
+  version:"版本 0.4.0 · 規則怪談擴充",
   courtyard:"星夜庭院",announcement:"異常速報",eventTitle:"午夜觀測站異常再啟",
   eventDesc:"圓頂之下星圖錯位，影子比本體慢了三秒。拾取道具、解開機關，親自驗證規則。",
   enterNow:"立即前往",navHome:"庭院",navZones:"領域",navRelics:"遺物",navCompanion:"夥伴",navResearch:"研究",navMore:"紀錄",
@@ -396,7 +458,7 @@ en:{
   unlock:"Unlock research",unlocked:"Unlocked",cost:"Insight required",notEnough:"Not enough Insight",
   logEmpty:"No expedition log yet. Your first expedition will be written here.",
   settings:"Settings",volume:"Volume",mute:"Mute",reset:"Reset save",resetWarn:"Resetting erases all progress, relics, companions and research. This cannot be undone. Reset anyway?",
-  resetConfirm:"Yes, reset",cancel:"Cancel",saveNote:"Save version v3, stored in this browser. v2 and legacy prototype saves migrate automatically; relics, companions and progress are preserved.",
+  resetConfirm:"Yes, reset",cancel:"Cancel",saveNote:"Save version v4, stored in this browser. v3, v2 and legacy prototype saves migrate automatically; relics, companions, research and progress are preserved.",
   backBase:"Return to Outpost",retreat:"Retreat",notebook:"Clue Notebook",deduce:"Go to Deduction Board",
   disorder:"Disorder",cluesFound:"Clues found",phaseExplore:"Investigation",phaseDeduce:"Deduction",phaseAction:"Decision",
   examine:"Investigate",alreadyExamined:"Already investigated",riskySpot:"High-risk point",
@@ -423,7 +485,7 @@ en:{
   abilityEcho:"Echo Sight",abilityEchoDesc:"On entering a zone, one unexamined investigation point is highlighted.",
   abilityCalm:"Stillmind Training",abilityCalmDesc:"All Disorder gains are reduced by 25%.",
   logClear:"Cleared zone",logRetreat:"Retreated from zone",logForced:"Forced out by Disorder",logUnlock:"Unlocked research",logAppraise:"Appraised relic",logCompanion:"Contracted a companion",
-  version:"Version 0.3.0 · Mobile-game overhaul",
+  version:"Version 0.4.0 · Rule-anomaly expansion",
   courtyard:"Starlit Courtyard",announcement:"ANOMALY BULLETIN",eventTitle:"The Observatory Anomaly Rekindles",
   eventDesc:"Beneath the dome the star chart slips, and shadows lag three seconds behind. Take items, solve mechanisms, test the rule yourself.",
   enterNow:"Go Now",navHome:"Courtyard",navZones:"Zones",navRelics:"Relics",navCompanion:"Companion",navResearch:"Research",navMore:"Log",
@@ -548,7 +610,7 @@ function useItemResult(zoneId,objectId,itemId,flags){
   if(obj.flag&&flags[obj.flag])return {ok:false,reason:"already-done"};
   if(!itemId)return {ok:false,reason:"no-item-selected"};
   if(itemId!==obj.requires)return {ok:false,reason:"wrong-item"};
-  return {ok:true,flag:obj.flag,gives:obj.gives||null,consumes:itemId==="matches"?false:true};
+  return {ok:true,flag:obj.flag,gives:obj.gives||null,consumes:!(ITEMS[itemId]&&ITEMS[itemId].consumable===false)};
 }
 function starStepCorrect(step,starIndex){return STAR_ORDER[step]===starIndex;}
 function ringsAligned(angles){
@@ -690,21 +752,475 @@ var ZONES=[
   ]
 }];
 
+
+/* ===== v0.4.0 expansion: three new rule-anomaly zones + systems =====
+   Prologue zones (observatory/belfry) become the tutorial chapter.
+   All content original; bilingual; no external assets. */
+Object.assign(STRINGS.zh,{
+  chapterPrologue:"序章 · 新手教學",chapterOne:"第一章 · 規則怪談",chapterPreview:"未開放領域",
+  difficulty:"難度",estTime:"預估時長",minutes:"分鐘",completion:"完成度",rewardRelic:"回收遺物",
+  recommended:"推薦洞察",tutorialZone:"教學領域",
+  abilityEarplug:"靜默耳塞",abilityEarplugDesc:"規則試煉失敗造成的失序增加減半。視覺提示不受影響。",
+  abilityArchive:"異常檔案索引",abilityArchiveDesc:"只需蒐集 2 條線索即可前往推理台。",
+  achievements:"成就",achievementUnlocked:"成就解鎖",achLocked:"尚未解鎖",
+  endingTitle:"結局稱號",newAchievement:"新成就",
+  settingsVisual:"視覺提示（跑馬燈）",settingsVisualDesc:"所有聲音事件都有等效的跑馬燈文字、顏色與圖示提示，靜音也能完整遊玩。",
+  settingsVibration:"震動回饋",settingsVibrationDesc:"危險狀態變化時震動提醒（手機支援時）。",
+  on:"開啟",off:"關閉",
+  tickerBellToll:"🔔 鐘聲響起——不要移動！",tickerBellSafe:"🤫 寂靜空檔——現在可以前進",
+  tickerShadowNear:"👤 影子進入金色區域——現在抓住它！",tickerShadowFar:"👤 等待影子滑進金色區域…",
+  tickerBroadcastName:"📢 廣播正在呼叫你的名字——不要回應！",tickerBroadcastStation:"📢 廣播報站名——可以起身確認",
+  tickerBroadcastOther:"📢 廣播呼叫別人的名字——保持沉默",
+  tickerKnock:"🚪 敲門聲：第 {n} 下",tickerKnockOpen:"🚪 第三下——現在可以開門",
+  tickerShadowClerk:"👥 店員的影子掃過來了——不要看、不要拿！",tickerShadowClear:"👥 影子離開了——現在拿取商品",
+  tickerDanger:"⚠ 異常注意到你了",tickerSuccess:"✦ 機關解開了",tickerClue:"📓 新線索已記錄",
+  seatPuzzle:"座位號碼機關",seatDesc:"座位號碼會自己改變。依票根浮現的順序，點選正確的座位號碼牌。",
+  spotPuzzle:"找異常",spotDesc:"房間裡有一樣東西不對勁。點出與其他格格不入的那一格，連續三輪。",
+  shelfPuzzle:"貨架找商品",shelfDesc:"依購物清單拿取三樣商品。價格牌變成紅色的，絕對不要碰。",
+  broadcastTrial:"廣播辨識",broadcastDesc:"廣播叫到你的名字時不要回應；報站名時可以起身；叫別人的名字時保持沉默。看跑馬燈與廣播文字判斷，不需要聽聲音。",
+  respondBtn:"回應廣播",silentBtn:"保持沉默",standBtn:"起身確認",
+  knockTrial:"敲門判斷",knockDesc:"敲門聲三下才能開門。看跑馬燈的下數與門上的光點，第三下時按下開門。",
+  openDoorBtn:"開門",knockCountLabel:"敲門下數",
+  clerkTrial:"影子迴避",clerkDesc:"店員的影子掃過貨架時不要看、不要拿。影子離開時拿取三樣商品。",
+  grabBtn:"拿取商品",grabProgress:"已拿取",
+  trialRound:"回合",
+  previewZoneName:"閉館圖書館",previewZoneDesc:"閉館後，書架之間傳來翻頁聲。借閱卡上的還書日期，是你出生的那一天。（下一章開放）",
+  endingWatcher:"守夜記錄者",endingWatcherDesc:"你走完了所有已知領域，把每一條規則都寫進檔案。星夜仍在，但它開始怕你。",
+  endingReturner:"歸途者",endingReturnerDesc:"你帶回了遺物與真相，也帶回了自己的名字。庭院的燈還亮著。",
+  endingLost:"未歸的調查員",endingLostDesc:"有些領域你只是擦身而過。異常仍在等你回來，把故事寫完。",
+  keycardShield:"四樓房卡替你擋下了這次誤用，異常沒有察覺。",
+  whisperTwice:"羈絆加深：引路者每場可低語兩次。"
+});
+Object.assign(STRINGS.en,{
+  chapterPrologue:"Prologue · Tutorial",chapterOne:"Chapter One · Rule Anomalies",chapterPreview:"Unopened Zone",
+  difficulty:"Difficulty",estTime:"Est. time",minutes:"min",completion:"Completion",rewardRelic:"Relic",
+  recommended:"Recommended Insight",tutorialZone:"Tutorial zone",
+  abilityEarplug:"Silent Earplugs",abilityEarplugDesc:"Disorder from failed Rule Trials is halved. Visual cues are unaffected.",
+  abilityArchive:"Anomaly Archive Index",abilityArchiveDesc:"Only 2 clues are needed to use the Deduction Board.",
+  achievements:"Achievements",achievementUnlocked:"Achievement unlocked",achLocked:"Locked",
+  endingTitle:"Ending Title",newAchievement:"New achievement",
+  settingsVisual:"Visual cues (ticker)",settingsVisualDesc:"Every sound event has an equivalent ticker message, color and icon cue. Fully playable while muted.",
+  settingsVibration:"Vibration feedback",settingsVibrationDesc:"Vibrate on dangerous state changes (where the device supports it).",
+  on:"On",off:"Off",
+  tickerBellToll:"🔔 The bell tolls — do not move!",tickerBellSafe:"🤫 Silence — you may move now",
+  tickerShadowNear:"👤 The shadow is in the golden zone — catch it now!",tickerShadowFar:"👤 Wait for the shadow to slide into the golden zone…",
+  tickerBroadcastName:"📢 The broadcast is calling YOUR name — do not respond!",tickerBroadcastStation:"📢 Station announcement — you may stand and check",
+  tickerBroadcastOther:"📢 The broadcast calls someone else — stay silent",
+  tickerKnock:"🚪 Knocking: knock {n}",tickerKnockOpen:"🚪 Third knock — you may open the door now",
+  tickerShadowClerk:"👥 The clerk's shadow sweeps over — don't look, don't grab!",tickerShadowClear:"👥 The shadow has passed — grab the goods now",
+  tickerDanger:"⚠ The anomaly has noticed you",tickerSuccess:"✦ Mechanism solved",tickerClue:"📓 New clue recorded",
+  seatPuzzle:"Seat Number Mechanism",seatDesc:"Seat numbers change on their own. Tap the seat plates in the order your ticket stub revealed.",
+  spotPuzzle:"Spot the Anomaly",spotDesc:"One thing in this room is wrong. Tap the odd one out, three rounds in a row.",
+  shelfPuzzle:"Shelf Hunt",shelfDesc:"Take the three items on your shopping list. Never touch anything with a red price tag.",
+  broadcastTrial:"Broadcast Discernment",broadcastDesc:"Never respond when the broadcast calls your name; stand for station announcements; stay silent for other names. Judge by the ticker and broadcast text — no sound needed.",
+  respondBtn:"Respond",silentBtn:"Stay silent",standBtn:"Stand and check",
+  knockTrial:"Knock Judgment",knockDesc:"Only open after the third knock. Watch the ticker count and the lights on the door; press Open on knock three.",
+  openDoorBtn:"Open the Door",knockCountLabel:"Knocks",
+  clerkTrial:"Shadow Evasion",clerkDesc:"When the clerk's shadow sweeps the shelves, don't look and don't grab. Take three items while it is away.",
+  grabBtn:"Grab an Item",grabProgress:"Taken",
+  trialRound:"Round",
+  previewZoneName:"The Closed Library",previewZoneDesc:"After closing, pages turn between the shelves. The due date on your library card is the day you were born. (Next chapter)",
+  endingWatcher:"Warden of the Record",endingWatcherDesc:"You walked every known zone and filed every rule. The starry night remains — but it has begun to fear you.",
+  endingReturner:"The One Who Returned",endingReturnerDesc:"You brought back relics and truth, and your own name with them. The courtyard lamps still burn.",
+  endingLost:"The Unreturned Investigator",endingLostDesc:"Some zones you only brushed past. The anomalies still wait for you to finish the story.",
+  keycardShield:"The fourth-floor keycard absorbed that mistake; the anomaly noticed nothing.",
+  whisperTwice:"Bond deepened: the Guide can whisper twice per expedition."
+});
+RELICS.endlessTicket={icon:"🎫",rarity:"SSR",
+  name:{zh:"無終點車票",en:"Ticket Without a Terminus"},
+  desc:{zh:"票面終點站欄位永遠空白。握著它，機關的錯誤會先被列車吞掉一半。",en:"Its destination field is always blank. Held tight, the train swallows half of every mechanism's mistake."},
+  effect:{zh:"配置時：機關小遊戲錯誤造成的失序增加減半。",en:"While equipped: Disorder from mechanism mistakes is halved."},
+  source:{zh:"午夜列車",en:"Midnight Train"}};
+RELICS.floorKeycard={icon:"🪪",rarity:"SR",
+  name:{zh:"四樓房卡",en:"Fourth-Floor Keycard"},
+  desc:{zh:"刷卡時，電梯會多亮一個不存在的樓層。它記得每一次誤用，並替你擋下第一次。",en:"Swiping it lights a floor that does not exist. It remembers every mistake — and absorbs the first one for you."},
+  effect:{zh:"配置時：每場探索第一次用錯道具不增加失序。",en:"While equipped: the first wrong-item use each expedition raises no Disorder."},
+  source:{zh:"雨夜旅館",en:"Rainy-Night Hotel"}};
+RELICS.shadowReceipt={icon:"🧾",rarity:"SR",
+  name:{zh:"影子收據",en:"Shadow Receipt"},
+  desc:{zh:"收據上印著你沒買過的東西，總額欄寫著你的影子重量。帶著它深入異常，代價會輕一些。",en:"It lists things you never bought; the total is the weight of your shadow. Carrying it deep into an anomaly lightens the price."},
+  effect:{zh:"配置時：選擇高風險深入行動的失序增加減半。",en:"While equipped: Disorder from the high-risk 'enter' action is halved."},
+  source:{zh:"深夜便利商店",en:"Late-Night Convenience Store"}};
+ABILITIES.earplug={cost:55,nameKey:"abilityEarplug",descKey:"abilityEarplugDesc"};
+ABILITIES.archive={cost:70,nameKey:"abilityArchive",descKey:"abilityArchiveDesc"};
+Object.assign(ITEMS,{
+  matches:Object.assign({},ITEMS.matches,{consumable:false}),
+  ticketStub:{icon:"🎟",consumable:false,name:{zh:"褪色票根",en:"Faded Ticket Stub"}},
+  silverWhistle:{icon:"📯",name:{zh:"銀色哨子",en:"Silver Whistle"}},
+  nightPass:{icon:"🌙",consumable:false,name:{zh:"夜行通行證",en:"Night Pass"}},
+  roomKey403:{icon:"🔑",consumable:false,name:{zh:"403 號房鑰匙",en:"Room 403 Key"}},
+  brassCoin:{icon:"🪙",name:{zh:"舊銅幣",en:"Old Brass Coin"}},
+  talisman:{icon:"🧧",name:{zh:"鎮門符紙",en:"Door-Sealing Talisman"}},
+  shoppingList:{icon:"📝",consumable:false,name:{zh:"購物清單",en:"Shopping List"}},
+  loyaltyCard:{icon:"💳",consumable:false,name:{zh:"會員卡",en:"Loyalty Card"}},
+  shadowReceiptItem:{icon:"🧾",consumable:false,name:{zh:"無字收據",en:"Blank Receipt"}}
+});
+var ACHIEVEMENTS={
+  firstS:{icon:"♛",name:{zh:"首次 S 評級",en:"First S Grade"},desc:{zh:"以 S 評級完成任一領域。",en:"Clear any zone with an S grade."}},
+  lowDisorder:{icon:"🕯",name:{zh:"不驚動異常",en:"Unnoticed"},desc:{zh:"以失序 15 以下完成任一領域。",en:"Clear a zone with Disorder at 15 or below."}},
+  chapterOne:{icon:"🚂",name:{zh:"踏入規則怪談",en:"Into the Rule Anomalies"},desc:{zh:"完成午夜列車。",en:"Clear the Midnight Train."}},
+  collector:{icon:"◇",name:{zh:"禁忌收藏家",en:"Forbidden Collector"},desc:{zh:"回收全部五件遺物。",en:"Recover all five relics."}},
+  allZones:{icon:"🌌",name:{zh:"走完已知星夜",en:"The Known Night, Walked"},desc:{zh:"完成全部五個領域。",en:"Clear all five zones."}},
+  bondGuide:{icon:"✧",name:{zh:"無聲的羈絆",en:"Silent Bond"},desc:{zh:"與無聲引路者的羈絆達到 Lv.5。",en:"Reach Bond Lv.5 with the Silent Guide."}}
+};
+/* zone metadata for prologue zones */
+ZONES[0].chapter="prologue";ZONES[0].difficulty=1;ZONES[0].minutes=8;ZONES[0].trial="shadow";
+ZONES[1].chapter="prologue";ZONES[1].difficulty=2;ZONES[1].minutes=10;ZONES[1].trial="bell";
+ZONE_OBJECTS.train=[
+ {id:"lostbox",x:12,y:78,icon:"🧳",kind:"pickup",gives:"ticketStub",
+  label:{zh:"失物招領箱",en:"Lost & found box"},
+  text:{zh:"箱裡只有一張褪色票根，座位欄的數字正緩緩蠕動，最後停在一個順序上。",en:"Only a faded ticket stub inside. Its seat numbers writhe, then settle into a sequence."}},
+ {id:"timetable",x:30,y:36,icon:"🕛",kind:"use",requires:"ticketStub",flag:"routeKnown",
+  label:{zh:"時刻表看板",en:"Timetable board"},
+  text:{zh:"票根貼上看板的瞬間，所有班次都變成同一班：00:00，終點站欄位空白。座位順序浮現在玻璃上。",en:"The moment the stub touches the board, every service becomes one: 00:00, destination blank. A seat sequence surfaces on the glass."},
+  lockedText:{zh:"看板上的班次每秒都在變。需要一張票根來錨定它。",en:"The departures change every second. A ticket stub could anchor them."}},
+ {id:"conductorDoor",x:88,y:48,icon:"🚪",kind:"use",requires:"ticketStub",flag:"doorOpened",gives:"silverWhistle",
+  label:{zh:"列車長室的門",en:"Conductor's door"},
+  text:{zh:"門縫下塞出一支銀色哨子，附紙條：「查票時，不要讓他看見你的臉。」",en:"A silver whistle slides under the door with a note: 'When tickets are checked, do not let him see your face.'"},
+  lockedText:{zh:"門鎖著。門縫下有一道影子，似乎在等你出示車票。",en:"Locked. A shadow under the door seems to wait for you to show a ticket."}},
+ {id:"luggage",x:64,y:24,icon:"🎒",kind:"use",requires:"silverWhistle",flag:"luggageOpen",gives:"nightPass",
+  label:{zh:"行李架上的黑包",en:"Black bag on the rack"},
+  text:{zh:"哨聲響起，黑包自己拉開拉鍊，吐出一張夜行通行證，照片欄是你的臉，眼睛閉著。",en:"At the whistle, the black bag unzips itself and offers a Night Pass. The photo is your face, eyes closed."},
+  lockedText:{zh:"黑包的拉鍊紋絲不動，包身隨著列車節奏輕輕呼吸。",en:"The zipper will not budge. The bag breathes with the rhythm of the train."}},
+ {id:"exitGate",x:50,y:82,icon:"🌙",kind:"use",requires:"nightPass",flag:"gateOpen",
+  label:{zh:"車廂盡頭的閘門",en:"Gate at the carriage end"},
+  text:{zh:"通行證刷過閘門，綠燈亮起——但閘門外不是月台，是一節一模一樣的車廂。",en:"The pass beeps green — but beyond the gate is not a platform. It is an identical carriage."},
+  lockedText:{zh:"閘門需要夜行通行證。感應區映出你遲疑的臉。",en:"The gate needs a Night Pass. Its reader reflects your hesitation."}},
+ {id:"seatPuzzle",x:46,y:56,icon:"💺",kind:"puzzle",puzzle:"seats",requiresFlag:"routeKnown",
+  label:{zh:"座位號碼牌機關",en:"Seat plate mechanism"},
+  lockedText:{zh:"座位號碼每秒都在換。先用票根錨定時刻表，看清順序。",en:"The seat numbers change every second. Anchor the timetable with the stub first."}}
+];
+ZONE_OBJECTS.hotel=[
+ {id:"deskDrawer",x:14,y:72,icon:"🗄",kind:"pickup",gives:"roomKey403",
+  label:{zh:"櫃台抽屜",en:"Front-desk drawer"},
+  text:{zh:"抽屜裡有一把 403 號房鑰匙，鑰匙圈上刻著：「聽見敲門，先數，再開。」",en:"A Room 403 key. Its ring is engraved: 'When knocking comes, count first. Then open.'"}},
+ {id:"elevator",x:50,y:44,icon:"🛗",kind:"use",requires:"roomKey403",flag:"floorUnlocked",gives:"brassCoin",
+  label:{zh:"老舊電梯",en:"Old elevator"},
+  text:{zh:"鑰匙插入電梯面板，樓層燈依序亮起：1、2、3、——然後多出一個沒有數字的燈。投幣口吐出一枚舊銅幣。",en:"The key turns in the panel; floors light in order: 1, 2, 3 — then one more lamp with no number. The coin slot returns an old brass coin."},
+  lockedText:{zh:"電梯面板需要鑰匙才能啟動。樓層按鈕只有 1、2、3。",en:"The elevator panel needs a key. Its buttons read only 1, 2, 3."}},
+ {id:"vending",x:86,y:66,icon:"🥤",kind:"use",requires:"brassCoin",flag:"talismanGot",gives:"talisman",
+  label:{zh:"走廊販賣機",en:"Corridor vending machine"},
+  text:{zh:"銅幣投入，販賣機掉出一張鎮門符紙，螢幕顯示：「謝謝惠顧，請勿在四樓停留。」",en:"The coin drops; the machine dispenses a door-sealing talisman. Its screen reads: 'Thank you. Do not linger on the fourth floor.'"},
+  lockedText:{zh:"販賣機只收舊銅幣，商品欄全是符紙與蠟燭。",en:"It takes only old brass coins. Every slot holds talismans and candles."}},
+ {id:"door404",x:72,y:40,icon:"🚪",kind:"use",requires:"talisman",flag:"doorSealed",
+  label:{zh:"404 號房門",en:"Room 404 door"},
+  text:{zh:"符紙貼上門板，門後的敲門聲停了——但符紙上的字，變成了你的名字。",en:"The talisman seals the door; the knocking behind it stops — but its writing has become your name."},
+  lockedText:{zh:"404 號房門後傳來規律的敲門聲。需要鎮門之物。",en:"Measured knocking comes from behind Room 404. It needs something to seal it."}},
+ {id:"guestbook",x:28,y:54,icon:"📖",kind:"use",requires:"roomKey403",flag:"guestbookRead",
+  label:{zh:"住客登記簿",en:"Guest register"},
+  text:{zh:"用鑰匙撬開登記簿的鎖扣：最後一頁寫著你的名字，入住日期是明天，退房欄空白。",en:"The key pries the register open: the last page bears your name, check-in tomorrow, check-out blank."},
+  lockedText:{zh:"登記簿被鎖扣扣住，封面寫著「櫃台人員專用」。",en:"The register is latched shut: 'Front desk only.'"}},
+ {id:"spotPuzzle",x:36,y:26,icon:"🖼",kind:"puzzle",puzzle:"spotdiff",requiresFlag:"floorUnlocked",
+  label:{zh:"走廊畫框機關",en:"Corridor picture frames"},
+  lockedText:{zh:"畫框裡的房間全都一樣——太一樣了。先啟動電梯，讓四樓顯形。",en:"Every framed room looks identical — too identical. Wake the elevator first."}}
+];
+ZONE_OBJECTS.store=[
+ {id:"counterNote",x:16,y:76,icon:"📝",kind:"pickup",gives:"shoppingList",
+  label:{zh:"櫃台便條",en:"Counter note"},
+  text:{zh:"便條是你的筆跡：「牛奶、電池、不要看店員的影子。價格牌變紅就放下。」",en:"The note is in your handwriting: 'Milk, batteries, don't look at the clerk's shadow. If a price tag turns red, put it down.'"}},
+ {id:"bulletin",x:34,y:34,icon:"📌",kind:"use",requires:"shoppingList",flag:"listRead",gives:"loyaltyCard",
+  label:{zh:"公告欄",en:"Notice board"},
+  text:{zh:"清單貼上公告欄，背後掉出一張會員卡，卡面照片裡的你，正看著鏡頭外的某處。",en:"Pinning the list to the board shakes loose a loyalty card. In its photo, you are looking at something off-camera."},
+  lockedText:{zh:"公告欄貼滿了褪色的特價傳單，日期全是明天。",en:"The board is layered with faded flyers, all dated tomorrow."}},
+ {id:"register",x:82,y:58,icon:"🧾",kind:"use",requires:"loyaltyCard",flag:"registerOpen",gives:"shadowReceiptItem",
+  label:{zh:"無人收銀台",en:"Unmanned register"},
+  text:{zh:"會員卡刷過，收銀機自己結帳，印出一張無字收據。螢幕顯示：「影子已結清。」",en:"The card swipes; the register checks out by itself and prints a blank receipt. The screen reads: 'Shadow settled.'"},
+  lockedText:{zh:"收銀台沒有店員，螢幕停在「請刷會員卡」。",en:"No clerk at the register. The screen waits: 'Please swipe your loyalty card.'"}},
+ {id:"backDoor",x:60,y:26,icon:"🚪",kind:"use",requires:"shadowReceiptItem",flag:"backDoorOpen",
+  label:{zh:"倉庫後門",en:"Stockroom door"},
+  text:{zh:"無字收據塞進門縫，門鎖喀地打開。門後傳來冰箱的嗡鳴，和你自己的腳步聲。",en:"The blank receipt slides into the seam; the lock clicks. Beyond: refrigerator hum, and your own footsteps."},
+  lockedText:{zh:"後門鎖著，門把冰冷，上面有不屬於你的指紋。",en:"Locked. The handle is cold, with fingerprints that are not yours."}},
+ {id:"fridge",x:90,y:30,icon:"🧊",kind:"use",requires:"shoppingList",flag:"fridgeChecked",
+  label:{zh:"飲料冰箱",en:"Drinks fridge"},
+  text:{zh:"照清單核對冰箱：牛奶的保存期限是你的生日，電池放在優格旁邊，價格牌全是白的——暫時。",en:"You check the fridge against the list: the milk expires on your birthday, batteries sit by the yogurt, every price tag is white — for now."},
+  lockedText:{zh:"冰箱霧氣太重，看不清裡面。需要清單才知道要找什麼。",en:"The fridge glass is too fogged. You need the list to know what to look for."}},
+ {id:"shelfPuzzle",x:46,y:60,icon:"🛒",kind:"puzzle",puzzle:"shelf",requiresFlag:"listRead",
+  label:{zh:"貨架找商品",en:"Shelf hunt"},
+  lockedText:{zh:"貨架上的價格牌顏色一直在變。先讀懂清單，再動手拿。",en:"The price tags keep changing color. Understand the list before grabbing anything."}}
+];
+ZONES.push(
+{
+  id:"train",no:"03",relic:"endlessTicket",companion:false,chapter:"chapter1",difficulty:3,minutes:14,trial:"broadcast",
+  name:{zh:"午夜列車",en:"Midnight Train"},
+  desc:{zh:"末班車之後還有一班。廣播會叫乘客的名字，被叫到的人，下一站就不見了。",en:"After the last train, there is one more. Its broadcast calls passengers by name; those called are gone by the next station."},
+  intro:{zh:"車廂燈光昏黃，窗外流光不止，乘客們全都低著頭。廣播沙沙作響，像在清喉嚨。記住：它叫你的名字時，不要回應。",en:"Amber carriage light, streaming windows, every passenger's head bowed. The broadcast crackles, clearing its throat. Remember: when it calls your name, do not respond."},
+  hotspots:[
+    {id:"broadcast",x:50,y:16,icon:"📢",risky:false,cat:"rule",
+     label:{zh:"廣播喇叭",en:"Broadcast speaker"},
+     text:{zh:"喇叭下貼著乘車須知：「廣播叫到你的名字時不要回應。報站名時可以起身。叫別人名字時保持沉默。」",en:"Beneath the speaker, a notice: 'Do not respond when the broadcast calls your name. You may stand for station announcements. Stay silent for other names.'"}},
+    {id:"seats",x:36,y:62,icon:"💺",risky:false,cat:"observe",
+     label:{zh:"座位號碼牌",en:"Seat number plates"},
+     text:{zh:"你坐下的瞬間，座位號碼從 7 變成 13，又變成你的生日。其他座位的號碼也在緩緩輪換。",en:"As you sit, your seat number changes from 7 to 13, then to your birthday. Every other plate is slowly rotating too."}},
+    {id:"passengers",x:70,y:58,icon:"🧎",risky:false,cat:"observe",
+     label:{zh:"低頭的乘客",en:"Bowed passengers"},
+     text:{zh:"乘客們全都低著頭，膝上放著車票。有一位的票根上，名字正在被逐字擦掉。",en:"Every passenger bows over a ticket. On one stub, a name is being erased letter by letter."}},
+    {id:"conductor",x:84,y:34,icon:"🎩",risky:true,cat:"anomaly",
+     label:{zh:"查票員的影子",en:"Conductor's shadow"},
+     text:{zh:"查票員還沒走進這節車廂，他的影子已經先到了——影子手裡拿著剪票鉗，朝你的座位移動。",en:"The conductor has not entered this carriage, but his shadow has arrived first — ticket punch in hand, moving toward your seat."}},
+    {id:"window",x:18,y:30,icon:"🪟",risky:false,cat:"anomaly",
+     label:{zh:"車窗倒影",en:"Window reflection"},
+     text:{zh:"車窗倒影裡，車廂是滿的；回頭看，座位空了一半。倒影中的你，正對你搖頭。",en:"In the window, the carriage is full. Turning around, half the seats are empty. Your reflection shakes its head at you."}},
+    {id:"routeMap",x:58,y:28,icon:"🗺",risky:false,cat:"rule",
+     label:{zh:"路線圖",en:"Route map"},
+     text:{zh:"路線圖上的站名全是日期，最後一站寫著明天。圖角小字：「回應廣播者，視同到站。」",en:"Every station on the route map is a date; the terminus is tomorrow. Fine print: 'Responding to the broadcast counts as arrival.' "}}
+  ],
+  deduction:{
+    rule:[
+      {id:"r1",correct:true,text:{zh:"廣播叫到你的名字時回應，就會被視同到站而消失。",en:"Responding when the broadcast calls your name counts as arrival — and you vanish."}},
+      {id:"r2",correct:false,text:{zh:"只要坐對座位號碼，就能安全到站。",en:"Sit in the correct seat number and you will arrive safely."}},
+      {id:"r3",correct:false,text:{zh:"查票員是異常的本體，避開他即可。",en:"The conductor is the anomaly itself; simply avoid him."}}
+    ],
+    evidence:[
+      {id:"e1",correct:true,text:{zh:"路線圖小字寫著「回應廣播者，視同到站」，乘客票根上的名字正被擦掉。",en:"The route map warns that responding counts as arrival, and a passenger's name is being erased from their stub."}},
+      {id:"e2",correct:false,text:{zh:"座位號碼會變成生日，證明列車在讀我的記憶。",en:"The seat number becoming my birthday proves the train reads my memory."}},
+      {id:"e3",correct:false,text:{zh:"倒影中的車廂是滿的，證明乘客都躲在倒影裡。",en:"The full reflected carriage proves the passengers hide in reflections."}}
+    ],
+    action:[
+      {id:"a1",correct:true,text:{zh:"廣播叫名時保持沉默，報站名時起身，帶著無終點車票下車。",en:"Stay silent when called, stand for the station announcement, and leave with the Ticket Without a Terminus."}},
+      {id:"a2",correct:false,text:{zh:"廣播叫名時大聲回應，證明自己還在車上。",en:"Answer loudly when called, to prove you are still aboard."}},
+      {id:"a3",correct:false,text:{zh:"跟著查票員的影子走，他會帶你到終點站。",en:"Follow the conductor's shadow; he will lead you to the terminus."}}
+    ]
+  },
+  actions:[
+    {id:"seal",disorder:0,bonus:0,
+     label:{zh:"沉默到站，帶著無終點車票下車",en:"Ride in silence and step off with the Ticket Without a Terminus"},
+     hint:{zh:"穩妥收尾。",en:"A safe conclusion."},
+     text:{zh:"廣播最後一次叫你的名字，你沒有回應。車門打開，月台的燈一盞盞亮起，票根上的終點站欄位依然空白。",en:"The broadcast calls your name one last time. You do not respond. The doors open onto a lit platform; the destination field stays blank."}},
+    {id:"enter",disorder:34,bonus:18,
+     label:{zh:"走向查票員的影子，看他剪的是什麼票",en:"Approach the conductor's shadow to see what he punches"},
+     hint:{zh:"高風險：失序 +34，但能帶回更多洞察。",en:"High risk: Disorder +34, but far more Insight."},
+     text:{zh:"影子剪的不是車票，是乘客的名字。你在剪票鉗合攏前抽回自己的票根，車廂燈光全部熄滅了一秒。",en:"He punches not tickets, but names. You snatch your stub back before the punch closes; every carriage light dies for one second."}},
+    {id:"leave",disorder:-10,bonus:-8,
+     label:{zh:"下一站立刻下車，不等廣播",en:"Get off at the next station, whatever the broadcast says"},
+     hint:{zh:"失序 −10，但獎勵減少，遺物仍可回收。",en:"Disorder −10, reduced reward; the relic can still be recovered."},
+     text:{zh:"你在廣播開口前跳下車。身後車門關上，無終點車票卻出現在你口袋裡，像一句沒說完的話。",en:"You leap off before the broadcast speaks. The doors close behind you — and the Ticket Without a Terminus is in your pocket, like an unfinished sentence."}}
+  ]
+},
+{
+  id:"hotel",no:"04",relic:"floorKeycard",companion:false,chapter:"chapter1",difficulty:4,minutes:16,trial:"knock",
+  name:{zh:"雨夜旅館",en:"Rainy-Night Hotel"},
+  desc:{zh:"這間旅館只有三層樓。但電梯偶爾會停在四樓，敲門聲也總是從四樓傳來。",en:"This hotel has only three floors. But the elevator sometimes stops at the fourth, and the knocking always comes from there."},
+  intro:{zh:"雨敲著大廳玻璃，櫃台空無一人，鑰匙牆上少了一把鑰匙。樓上傳來敲門聲——一下、兩下，停住了。",en:"Rain hammers the lobby glass. The desk is empty; one key is missing from the wall. Upstairs, knocking — once, twice, then silence."},
+  hotspots:[
+    {id:"floorSign",x:22,y:30,icon:"🪧",risky:false,cat:"observe",
+     label:{zh:"樓層指示牌",en:"Floor directory"},
+     text:{zh:"指示牌寫著 1F 大廳、2F 客房、3F 客房。3F 下方有一行被刮掉的字，刮痕下隱約是「4F」。",en:"The directory reads 1F Lobby, 2F Rooms, 3F Rooms. Beneath 3F, a line has been scratched out — under the scratches, faintly: 4F."}},
+    {id:"knockNote",x:64,y:24,icon:"📄",risky:false,cat:"rule",
+     label:{zh:"門縫的紙條",en:"Note under a door"},
+     text:{zh:"紙條寫道：「敲門聲三下才能開。一 下是雨，兩下是風，三下才是人。四下——不要數。」",en:"The note reads: 'Only open after three knocks. One is rain, two is wind, three is a person. Four — do not count.' "}},
+    {id:"wetFootprints",x:40,y:82,icon:"👣",risky:false,cat:"observe",
+     label:{zh:"濕腳印",en:"Wet footprints"},
+     text:{zh:"濕腳印從電梯口延伸到 404 號房門前，然後消失——像是走進門裡，或從門裡走出來。",en:"Wet footprints run from the elevator to Room 404, then stop — as if someone walked in, or out."}},
+    {id:"rainWindow",x:86,y:36,icon:"🌧",risky:false,cat:"anomaly",
+     label:{zh:"雨夜窗戶",en:"Rainy window"},
+     text:{zh:"窗外雨幕中，有一扇亮著燈的窗戶懸在半空，位置正好是四樓。窗裡有人影在敲玻璃。",en:"In the rain outside, a lit window hangs in mid-air — exactly where a fourth floor would be. A silhouette knocks on its glass."}},
+    {id:"oldPhone",x:12,y:52,icon:"☎",risky:true,cat:"anomaly",
+     label:{zh:"櫃台電話",en:"Desk telephone"},
+     text:{zh:"電話自己響了。你拿起話筒，裡面傳來敲門聲——三下，然後是你的呼吸聲。",en:"The phone rings by itself. You lift the receiver: knocking — three times — then your own breathing."}},
+    {id:"mirrorHall",x:76,y:68,icon:"🪞",risky:false,cat:"rule",
+     label:{zh:"走廊鏡子",en:"Corridor mirror"},
+     text:{zh:"鏡子裡的走廊比現實長一截，盡頭多出一扇門。鏡面小字：「數敲門聲，不要數自己的心跳。」",en:"The mirrored corridor is longer than the real one, with one extra door at its end. Etched small: 'Count the knocks, not your heartbeat.' "}}
+  ],
+  deduction:{
+    rule:[
+      {id:"r1",correct:true,text:{zh:"不存在的四樓會以敲門聲試探，只有第三下才是人敲的門。",en:"The nonexistent fourth floor probes with knocking; only the third knock is human."}},
+      {id:"r2",correct:false,text:{zh:"只要不搭電梯，四樓就不會出現。",en:"Avoid the elevator and the fourth floor will never appear."}},
+      {id:"r3",correct:false,text:{zh:"敲門聲是雨聲，開門確認即可。",en:"The knocking is just rain; open the door and check."}}
+    ],
+    evidence:[
+      {id:"e1",correct:true,text:{zh:"紙條與鏡面小字都警告要數敲門聲，濕腳印止於 404 號房門。",en:"Both the note and the mirror warn to count the knocks, and the wet footprints end at Room 404."}},
+      {id:"e2",correct:false,text:{zh:"樓層牌被刮掉，證明旅館曾經有四樓。",en:"The scratched-out directory proves the hotel once had a fourth floor."}},
+      {id:"e3",correct:false,text:{zh:"電話裡有我的呼吸聲，證明是我在敲門。",en:"My breathing on the phone proves I am the one knocking."}}
+    ],
+    action:[
+      {id:"a1",correct:true,text:{zh:"數敲門聲，第三下時開門，取走四樓房卡並撤離。",en:"Count the knocks, open on the third, take the Fourth-Floor Keycard and withdraw."}},
+      {id:"a2",correct:false,text:{zh:"敲門聲一響就開門，看是誰在外面。",en:"Open at the first knock and see who is outside."}},
+      {id:"a3",correct:false,text:{zh:"搭電梯去四樓，正面查看。",en:"Ride the elevator to the fourth floor and look for yourself."}}
+    ]
+  },
+  actions:[
+    {id:"seal",disorder:0,bonus:0,
+     label:{zh:"第三下開門，取走四樓房卡",en:"Open on the third knock and take the Fourth-Floor Keycard"},
+     hint:{zh:"穩妥收尾。",en:"A safe conclusion."},
+     text:{zh:"第三下敲門聲落下，你打開門。門外沒有人，只有一張房卡放在地毯上，雨聲忽然變小了。",en:"On the third knock, you open the door. No one is there — only a keycard on the carpet, and the rain suddenly softer."}},
+    {id:"enter",disorder:36,bonus:20,
+     label:{zh:"走進四樓的走廊，看盡頭的門",en:"Walk the fourth-floor corridor to the door at its end"},
+     hint:{zh:"高風險：失序 +36，但能帶回更多洞察。",en:"High risk: Disorder +36, but far more Insight."},
+     text:{zh:"四樓走廊的每一扇門都寫著你的名字。你在敲門聲追上你之前退回電梯，房卡在口袋裡發燙。",en:"Every door on the fourth floor bears your name. You retreat to the elevator before the knocking catches you, the keycard hot in your pocket."}},
+    {id:"leave",disorder:-10,bonus:-8,
+     label:{zh:"不開門，從樓梯撤離",en:"Never open the door; leave by the stairs"},
+     hint:{zh:"失序 −10，但獎勵減少，遺物仍可回收。",en:"Disorder −10, reduced reward; the relic can still be recovered."},
+     text:{zh:"你走樓梯下樓，敲門聲在身後數到三，停了。櫃台上多了一張四樓房卡，像是退房的客人留下的。",en:"You take the stairs down. Behind you, the knocking counts to three and stops. A fourth-floor keycard waits on the desk, as if left by a departing guest."}}
+  ]
+},
+{
+  id:"store",no:"05",relic:"shadowReceipt",companion:false,chapter:"chapter1",difficulty:5,minutes:18,trial:"clerkshadow",
+  name:{zh:"深夜便利商店",en:"Late-Night Convenience Store"},
+  desc:{zh:"凌晨三點的便利商店，店員永遠背對著你。他的影子，卻一直看著你。",en:"At 3 a.m., the clerk always has his back to you. His shadow, however, never stops watching."},
+  intro:{zh:"霓虹燈閃爍，冰箱嗡鳴，店員站在收銀台後一動不動。他的影子比本人長得多，鋪滿了整個貨架區。",en:"Neon flickers, fridges hum, the clerk stands motionless behind the register. His shadow is far longer than he is, spread across every aisle."},
+  hotspots:[
+    {id:"clerkShadow",x:78,y:44,icon:"👥",risky:true,cat:"anomaly",
+     label:{zh:"店員的影子",en:"The clerk's shadow"},
+     text:{zh:"你不小心看了影子一眼——影子裡的店員，正緩緩轉頭看你。真正的店員，依然背對著你。",en:"You glance at the shadow — inside it, the clerk is slowly turning to look at you. The real clerk still faces away."}},
+    {id:"priceTags",x:40,y:52,icon:"🏷",risky:false,cat:"rule",
+     label:{zh:"價格牌",en:"Price tags"},
+     text:{zh:"大部分價格牌是白的，少數是紅的。紅牌商品的品名欄，寫的都是「影子」兩個字。",en:"Most price tags are white; a few are red. Every red-tagged item is named simply: 'Shadow.' "}},
+    {id:"cctv",x:16,y:22,icon:"📹",risky:false,cat:"observe",
+     label:{zh:"監視器畫面",en:"CCTV monitor"},
+     text:{zh:"監視器畫面裡，店裡只有你一個人——店員不在畫面裡，但他的影子在，而且正站在你身後。",en:"On the CCTV, you are alone in the store — no clerk. But his shadow is there, standing right behind you."}},
+    {id:"receiptWall",x:62,y:72,icon:"🧾",risky:false,cat:"observe",
+     label:{zh:"收據牆",en:"Receipt wall"},
+     text:{zh:"牆上釘滿舊收據，每一張的總額欄都寫著一個人的名字。最新一張，墨跡未乾，是你的。",en:"Old receipts cover the wall; each total is a person's name. The newest, ink still wet, is yours."}},
+    {id:"storeRules",x:28,y:36,icon:"📋",risky:false,cat:"rule",
+     label:{zh:"店內守則",en:"Store rules"},
+     text:{zh:"守則寫道：「不要看店員的影子。價格牌變成紅色時不要買。結帳時，請確認收據上的名字不是你。」",en:"The rules read: 'Do not look at the clerk's shadow. Do not buy when a price tag turns red. At checkout, make sure the name on the receipt is not yours.' "}},
+    {id:"freezer",x:90,y:72,icon:"🧊",risky:false,cat:"anomaly",
+     label:{zh:"冷凍櫃",en:"Freezer case"},
+     text:{zh:"冷凍櫃裡整齊排著結霜的影子，每一包都標著日期。最上面一包的日期，是明天。",en:"Frosted shadows are stacked neatly in the freezer, each dated. The top one's date is tomorrow."}}
+  ],
+  deduction:{
+    rule:[
+      {id:"r1",correct:true,text:{zh:"店員的影子才是本體，看它或買紅牌商品，影子就會被結帳。",en:"The clerk's shadow is the true body; look at it or buy red-tagged goods, and your shadow gets checked out."}},
+      {id:"r2",correct:false,text:{zh:"只要不結帳，就能安全離開商店。",en:"Simply never check out, and you can leave safely."}},
+      {id:"r3",correct:false,text:{zh:"紅牌是特價，買了反而能抵擋異常。",en:"Red tags are discounts; buying them wards off the anomaly."}}
+    ],
+    evidence:[
+      {id:"e1",correct:true,text:{zh:"監視器裡只有影子沒有店員，紅牌商品品名全是「影子」。",en:"The CCTV shows the shadow but no clerk, and every red-tagged item is named 'Shadow.' "}},
+      {id:"e2",correct:false,text:{zh:"收據牆上有我的名字，證明我已經結帳了。",en:"My name on the receipt wall proves I have already checked out."}},
+      {id:"e3",correct:false,text:{zh:"冷凍櫃裡有影子，證明影子怕冷。",en:"Shadows in the freezer prove shadows fear the cold."}}
+    ],
+    action:[
+      {id:"a1",correct:true,text:{zh:"避開影子視線，只拿白牌商品，確認收據名字後撤離。",en:"Avoid the shadow's gaze, take only white-tagged goods, check the receipt name, and withdraw."}},
+      {id:"a2",correct:false,text:{zh:"直視店員的影子，問他到底是什麼。",en:"Stare into the clerk's shadow and ask what it is."}},
+      {id:"a3",correct:false,text:{zh:"買下所有紅牌商品，把影子一次結清。",en:"Buy every red-tagged item and settle the shadow at once."}}
+    ]
+  },
+  actions:[
+    {id:"seal",disorder:0,bonus:0,
+     label:{zh:"避開影子結帳，帶著影子收據離開",en:"Check out unseen by the shadow and leave with the Shadow Receipt"},
+     hint:{zh:"穩妥收尾。",en:"A safe conclusion."},
+     text:{zh:"你低頭結帳，收據印出的名字不是你。走出店門時，霓虹燈恢復穩定，你的影子乖乖跟在腳邊。",en:"You check out with eyes lowered; the receipt names someone else. Outside, the neon steadies, and your shadow follows obediently at your feet."}},
+    {id:"enter",disorder:38,bonus:22,
+     label:{zh:"走進倉庫，看影子從哪裡來",en:"Enter the stockroom to see where the shadows come from"},
+     hint:{zh:"高風險：失序 +38，但能帶回更多洞察。",en:"High risk: Disorder +38, but far more Insight."},
+     text:{zh:"倉庫裡掛滿了等待上架的影子，每一個都在輕輕晃動。你在自己的影子被掛上去之前退了出來。",en:"The stockroom is hung with shadows awaiting shelving, each swaying gently. You back out before yours joins them."}},
+    {id:"leave",disorder:-10,bonus:-8,
+     label:{zh:"放下商品，直接離開商店",en:"Put everything down and walk out"},
+     hint:{zh:"失序 −10，但獎勵減少，遺物仍可回收。",en:"Disorder −10, reduced reward; the relic can still be recovered."},
+     text:{zh:"你空手走出店門，自動門在身後關上。口袋裡卻多了一張影子收據，總額欄寫著你的名字——被劃掉了。",en:"You walk out empty-handed; the doors sigh shut. In your pocket is a Shadow Receipt, your name in the total column — crossed out."}}
+  ]
+});
+/* --- v0.4 pure judges & helpers --- */
+var SEAT_ORDER=[2,5,0,6];
+function seatStepCorrect(step,seatIndex){return SEAT_ORDER[step]===seatIndex;}
+var SPOT_ROUNDS=[4,7,1];
+function spotDiffTarget(round){return SPOT_ROUNDS[round%SPOT_ROUNDS.length];}
+var SHELF_ITEMS=[
+ {id:"milk",icon:"🥛",red:false,name:{zh:"牛奶",en:"Milk"}},
+ {id:"shadowCola",icon:"🥤",red:true,name:{zh:"影子可樂",en:"Shadow Cola"}},
+ {id:"battery",icon:"🔋",red:false,name:{zh:"電池",en:"Batteries"}},
+ {id:"onigiri",icon:"🍙",red:false,name:{zh:"飯糰",en:"Rice Ball"}},
+ {id:"shadowCandy",icon:"🍬",red:true,name:{zh:"影子糖",en:"Shadow Candy"}},
+ {id:"umbrella",icon:"☂",red:false,name:{zh:"雨傘",en:"Umbrella"}},
+ {id:"shadowMilk",icon:"🍼",red:true,name:{zh:"影子牛奶",en:"Shadow Milk"}},
+ {id:"tissue",icon:"🧻",red:false,name:{zh:"面紙",en:"Tissues"}},
+ {id:"matchbox",icon:"🔥",red:false,name:{zh:"火柴",en:"Matches"}}
+];
+var SHELF_LIST=["milk","battery","onigiri"];
+function shelfItemCorrect(itemId){return SHELF_LIST.indexOf(itemId)>=0;}
+function shelfItemRed(itemId){
+  for(var i=0;i<SHELF_ITEMS.length;i++)if(SHELF_ITEMS[i].id===itemId)return !!SHELF_ITEMS[i].red;
+  return false;
+}
+/* Broadcast trial: kind name|station|other; choice respond|silent|stand */
+var BROADCAST_ROUNDS=[
+ {kind:"other",text:{zh:"📢「林小梅乘客，請至車長室。」",en:"📢 'Passenger Lin Xiaomei, please come to the conductor's room.'"}},
+ {kind:"name",text:{zh:"📢「調查員，調查員，請回應廣播。」",en:"📢 'Investigator, Investigator, please respond to this broadcast.'"}},
+ {kind:"station",text:{zh:"📢「下一站，星夜庭院。請準備下車。」",en:"📢 'Next station: Starlit Courtyard. Please prepare to alight.'"}},
+ {kind:"name",text:{zh:"📢「叫你的名字了——回應我。」",en:"📢 'I am calling your name — answer me.'"}},
+ {kind:"station",text:{zh:"📢「列車即將進站，請起身確認行李。」",en:"📢 'The train is arriving. Please stand and check your luggage.' "}}
+];
+function broadcastCorrect(round,choice){
+  var r=BROADCAST_ROUNDS[round%BROADCAST_ROUNDS.length];
+  if(r.kind==="name")return choice==="silent";
+  if(r.kind==="station")return choice==="stand";
+  return choice==="silent";
+}
+function knockOpenSuccess(count){return count===3;}
+function clerkGrabSuccess(pos){return pos<=25||pos>=75;}
+function requiredClues(save){return save.abilities&&save.abilities.archive?2:3;}
+function zoneCompletion(save,zoneId){
+  var g=save.cleared&&save.cleared[zoneId];
+  if(!g)return 0;
+  return {S:100,A:85,B:70,C:55}[g]||0;
+}
+function endingTitle(save){
+  var cleared=ZONES.filter(function(z){return save.cleared&&save.cleared[z.id];}).length;
+  if(cleared<ZONES.length)return null;
+  var sCount=ZONES.filter(function(z){return save.cleared[z.id]==="S";}).length;
+  var relics=Object.keys(RELICS).filter(function(id){return save.relics[id]&&save.relics[id].obtained;}).length;
+  if(sCount>=3&&relics>=Object.keys(RELICS).length)return "endingWatcher";
+  if(relics>=3)return "endingReturner";
+  return "endingLost";
+}
+/* Every sound-driven state has an equivalent visual ticker cue.
+   Returns {key,kind} where key is a STRINGS key and kind danger|safe|info. */
+function trialTicker(zoneId,state){
+  state=state||{};
+  if(zoneId==="belfry")return state.phase==="toll"
+    ?{key:"tickerBellToll",kind:"danger"}:{key:"tickerBellSafe",kind:"safe"};
+  if(zoneId==="observatory")return shadowCatchSuccess(state.pos||0,state.score)
+    ?{key:"tickerShadowNear",kind:"safe"}:{key:"tickerShadowFar",kind:"info"};
+  if(zoneId==="train"){
+    var kind=BROADCAST_ROUNDS[(state.round||0)%BROADCAST_ROUNDS.length].kind;
+    if(kind==="name")return {key:"tickerBroadcastName",kind:"danger"};
+    if(kind==="station")return {key:"tickerBroadcastStation",kind:"safe"};
+    return {key:"tickerBroadcastOther",kind:"info"};
+  }
+  if(zoneId==="hotel")return state.count===3
+    ?{key:"tickerKnockOpen",kind:"safe"}:{key:"tickerKnock",kind:"info",count:state.count||1};
+  if(zoneId==="store")return clerkGrabSuccess(state.pos||0)
+    ?{key:"tickerShadowClear",kind:"safe"}:{key:"tickerShadowClerk",kind:"danger"};
+  return {key:"tickerDanger",kind:"info"};
+}
+function checkAchievements(save,run,grade){
+  if(!save.achievements)save.achievements={};
+  var fresh=[];
+  function grant(id){if(!save.achievements[id]){save.achievements[id]=Date.now();fresh.push(id);}}
+  if(grade==="S")grant("firstS");
+  if(grade&&run&&run.disorder<=15)grant("lowDisorder");
+  if(save.cleared&&save.cleared.train)grant("chapterOne");
+  var relicCount=Object.keys(RELICS).filter(function(id){return save.relics[id]&&save.relics[id].obtained;}).length;
+  if(relicCount>=Object.keys(RELICS).length)grant("collector");
+  if(ZONES.every(function(z){return save.cleared&&save.cleared[z.id];}))grant("allZones");
+  if(save.companion&&save.companion.bond>=5)grant("bondGuide");
+  return fresh;
+}
+
 function defaultSave(){
   return {version:SAVE_VERSION,lang:"zh",insight:0,runs:0,bestGrade:null,
     tutorialSeen:false,
     relics:{},companion:{obtained:false,bond:0},
     abilities:{},equippedRelic:null,
-    cleared:{},log:[],settledRuns:[],run:null,
+    cleared:{},log:[],settledRuns:[],run:null,achievements:{},
+    settings:{visualCues:true,vibration:true},
     audio:{muted:false,volume:0.7}};
 }
 function migrateSave(raw,legacyRaw){
   var s=defaultSave();
   if(raw&&typeof raw==="object"){
-    if(raw.version===SAVE_VERSION||raw.version===2){
+    if(raw.version===SAVE_VERSION||raw.version===3||raw.version===2){
       for(var k in s){if(raw[k]!==undefined)s[k]=raw[k];}
       s.version=SAVE_VERSION;
       if(!s.audio)s.audio={muted:false,volume:0.7};
+      if(!s.settings)s.settings={visualCues:true,vibration:true};
+      if(s.settings.visualCues===undefined)s.settings.visualCues=true;
+      if(s.settings.vibration===undefined)s.settings.vibration=true;
+      if(!s.achievements)s.achievements={};
+      if(!s.relics)s.relics={};if(!s.abilities)s.abilities={};
+      if(!s.cleared)s.cleared={};if(!Array.isArray(s.log))s.log=[];
+      if(!Array.isArray(s.settledRuns))s.settledRuns=[];
+      if(!s.companion)s.companion={obtained:false,bond:0};
       if(s.run)ensureRunFields(s.run);
       return s;
     }
@@ -742,6 +1258,9 @@ function disorderGain(save,base,opts){
     if(save.companion&&save.companion.obtained)gain*=0.85;
     if(opts.wrongDeduction&&save.equippedRelic==="needle")gain*=0.5;
     if(opts.risky&&save.equippedRelic==="bellcore")gain=0;
+    if(opts.puzzle&&save.equippedRelic==="endlessTicket")gain*=0.5;
+    if(opts.enter&&save.equippedRelic==="shadowReceipt")gain*=0.5;
+    if(opts.trial&&save.abilities&&save.abilities.earplug)gain*=0.5;
   }
   return Math.round(gain);
 }
@@ -760,7 +1279,7 @@ function computeReward(save,zoneId,grade,bonus,forced,retreated,clueCount){
   var first=!save.cleared[zoneId];
   var base=GRADE_REWARD[grade]||16;
   var total=first?base:Math.round(base*0.35);
-  total+=bonus||0;
+  total+=first?(bonus||0):Math.round((bonus||0)*0.35);
   if(forced)total=Math.floor(total/2);
   return Math.max(0,total);
 }
@@ -788,11 +1307,12 @@ function settleRun(save,run,outcome){
       save.companion.bond+=1;
     }
   }
+  var newAchievements=outcome.retreated?[]:checkAchievements(save,run,grade);
   save.log.unshift({type:outcome.forced?"forced":(outcome.retreated?"retreat":"clear"),
     zoneId:run.zoneId,grade:grade,reward:reward,at:Date.now()});
   save.log=save.log.slice(0,40);
   save.run=null;
-  return {duplicate:false,reward:reward,grade:grade,newRelic:newRelic,newCompanion:newCompanion};
+  return {duplicate:false,reward:reward,grade:grade,newRelic:newRelic,newCompanion:newCompanion,newAchievements:newAchievements,ending:endingTitle(save)};
 }
 /*PURE-LOGIC-END*/
 
@@ -809,6 +1329,9 @@ function starField(seed,n,w,h){
 }
 function sceneSVG(zoneId){
   if(zoneId==="belfry")return belfrySVG();
+  if(zoneId==="train")return trainSVG();
+  if(zoneId==="hotel")return hotelSVG();
+  if(zoneId==="store")return storeSVG();
   return observatorySVG();
 }
 function observatorySVG(){
@@ -888,6 +1411,125 @@ function belfrySVG(){
   +'<ellipse cx="180" cy="440" rx="220" ry="24" fill="#7f96c8" opacity=".12"/>'
   +'</svg>';
 }
+function trainSVG(){
+  var straps="",seats="",lights="";
+  for(var i=0;i<7;i++){var x=90+i*104;
+    straps+='<path d="M'+x+' 74 v34" stroke="#8a76c9" stroke-width="3"/><circle cx="'+x+'" cy="122" r="13" fill="none" stroke="#e3c98f" stroke-width="4"/>';
+  }
+  for(var j=0;j<4;j++){var sx=70+j*180;
+    seats+='<g><rect x="'+sx+'" y="330" width="118" height="92" rx="18" fill="#2c2760" stroke="#6d5bb5"/>'
+      +'<rect x="'+(sx+12)+'" y="300" width="94" height="52" rx="16" fill="#3a2f6e" stroke="#8a76c9"/>'
+      +'<circle cx="'+(sx+59)+'" cy="282" r="17" fill="#141733"/><path d="M'+(sx+30)+' 330 q29-30 58 0Z" fill="#141733"/>'
+      +'<rect x="'+(sx+38)+'" y="356" width="42" height="24" rx="6" fill="#f2e7d5"/><text x="'+(sx+59)+'" y="374" text-anchor="middle" font-size="16" fill="#241e52" font-family="serif">'+(j*3+7)+'</text></g>';
+  }
+  for(var k=0;k<9;k++){lights+='<rect class="stream-light" x="'+(k*120)+'" y="'+(150+(k%3)*26)+'" width="64" height="5" rx="2.5" fill="#b9a5ff" opacity=".65"/>';}
+  return '<svg viewBox="0 0 800 500" role="img" aria-label="Midnight Train carriage">'
+  +'<defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1230"/><stop offset="1" stop-color="#05060f"/></linearGradient>'
+  +'<linearGradient id="tcar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2456"/><stop offset="1" stop-color="#12142e"/></linearGradient></defs>'
+  +'<rect width="800" height="500" fill="url(#tsky)"/>'
+  /* windows with streaming light */
+  +'<g><rect x="36" y="118" width="728" height="118" rx="20" fill="#0a0f2a" stroke="#554a96" stroke-width="3"/>'+lights
+  +'<g stroke="#554a96" stroke-width="8"><path d="M218 118 v118 M400 118 v118 M582 118 v118"/></g>'
+  +'<circle cx="676" cy="152" r="20" fill="#f4ead0" opacity=".9"/></g>'
+  +'<rect y="52" width="800" height="448" fill="url(#tcar)" opacity=".92"/>'
+  +'<rect x="36" y="118" width="728" height="118" rx="20" fill="none" stroke="#8a76c9" stroke-width="3"/>'
+  +'<g stroke="#554a96" stroke-width="8"><path d="M218 118 v118 M400 118 v118 M582 118 v118"/></g>'
+  /* announcement board + speaker */
+  +'<rect x="288" y="58" width="224" height="40" rx="10" fill="#0c0f26" stroke="#e3c98f"/>'
+  +'<text x="400" y="85" text-anchor="middle" font-size="19" fill="#ffe9b0" font-family="serif" letter-spacing="3">00:00 · 終點站 —</text>'
+  +'<circle cx="400" cy="34" r="17" fill="#1d1f42" stroke="#e3c98f"/><path d="M392 34 h10 l12-9 v18 l-12-9Z" fill="#e3c98f"/>'
+  +'<path d="M60 74 h680" stroke="#6d5bb5" stroke-width="5"/>'+straps
+  /* aisle + seats + conductor shadow */
+  +'<g class="train-sway">'+seats+'</g>'
+  +'<path d="M356 500 L392 408 h16 L444 500Z" fill="#1d1a42"/>'
+  +'<g opacity=".88"><ellipse cx="716" cy="452" rx="52" ry="12" fill="#000"/>'
+  +'<path d="M716 268 c-26 8-34 44-32 92 l-4 92 h72 l-4-92 c2-48-6-84-32-92Z" fill="#05060f"/>'
+  +'<circle cx="716" cy="246" r="23" fill="#05060f"/><path d="M688 232 h56 l-6-20 h-44Z" fill="#05060f"/>'
+  +'<circle cx="708" cy="248" r="3.4" fill="#e8e2ff"/><circle cx="724" cy="248" r="3.4" fill="#e8e2ff"/>'
+  +'<path d="M690 340 l-34 44 M742 340 l30 40" stroke="#05060f" stroke-width="15" stroke-linecap="round"/></g>'
+  +'<ellipse cx="240" cy="478" rx="300" ry="24" fill="#9a8fd0" opacity=".12"/>'
+  +'</svg>';
+}
+function hotelSVG(){
+  var rain="",doors="";
+  for(var i=0;i<26;i++){var x=30+(i*31)%740,y=20+(i*47)%180;
+    rain+='<line class="rain-line" x1="'+x+'" y1="'+y+'" x2="'+(x-7)+'" y2="'+(y+30)+'" stroke="#8fb7d9" stroke-width="2.2" opacity=".7" style="animation-delay:'+(-i*0.13)+'s"/>';
+  }
+  var labels=["401","402","403","404"];
+  for(var j=0;j<4;j++){var dx=70+j*178,hot=j===3;
+    doors+='<g><rect x="'+dx+'" y="196" width="118" height="238" rx="10" fill="'+(hot?"#2a1430":"#1d1f42")+'" stroke="'+(hot?"#ff9d9d":"#554a96")+'" stroke-width="'+(hot?2.6:1.6)+'"/>'
+      +'<rect x="'+(dx+16)+'" y="222" width="86" height="86" rx="8" fill="none" stroke="#6d5bb5"/>'
+      +'<rect x="'+(dx+16)+'" y="326" width="86" height="86" rx="8" fill="none" stroke="#6d5bb5"/>'
+      +'<rect x="'+(dx+34)+'" y="164" width="50" height="24" rx="6" fill="#0c0f26" stroke="#e3c98f"/>'
+      +'<text x="'+(dx+59)+'" y="182" text-anchor="middle" font-size="16" fill="#ffe9b0" font-family="serif">'+labels[j]+'</text>'
+      +'<circle cx="'+(dx+100)+'" cy="318" r="6" fill="#e3c98f"/>'
+      +(hot?'<path d="M'+(dx+18)+' 434 q41-16 82 0" stroke="#8fb7d9" stroke-width="3" fill="none" opacity=".8"/>':"")
+      +'</g>';
+  }
+  return '<svg viewBox="0 0 800 500" role="img" aria-label="Rainy-Night Hotel corridor">'
+  +'<defs><linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1a42"/><stop offset="1" stop-color="#0b0e24"/></linearGradient>'
+  +'<linearGradient id="hcarpet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1f3a"/><stop offset="1" stop-color="#200d1e"/></linearGradient></defs>'
+  +'<rect width="800" height="500" fill="url(#hwall)"/>'
+  /* rain window strip */
+  +'<rect x="24" y="18" width="752" height="118" rx="14" fill="#0a142e" stroke="#554a96" stroke-width="3"/>'
+  +'<circle cx="700" cy="58" r="24" fill="#f4ead0" opacity=".85"/>'
+  +'<g><rect x="596" y="44" width="58" height="66" rx="6" fill="#f0d9a0" opacity=".92"/><path d="M625 44 v66 M596 77 h58" stroke="#7a6a45" stroke-width="3"/>'
+  +'<circle cx="625" cy="70" r="9" fill="#241e52"/><path d="M610 110 q15-24 30 0Z" fill="#241e52"/></g>'
+  +rain
+  +'<g stroke="#554a96" stroke-width="7"><path d="M212 18 v118 M400 18 v118 M588 18 v118"/></g>'
+  /* wall sconces */
+  +'<g>'+[150,400,650].map(function(x){
+      return '<circle cx="'+x+'" cy="158" r="10" fill="#f0d9a0"/><circle cx="'+x+'" cy="158" r="30" fill="#f0d9a0" opacity=".16"/>';
+    }).join("")+'</g>'
+  +doors
+  /* carpet + wet footprints */
+  +'<rect y="434" width="800" height="66" fill="url(#hcarpet)"/>'
+  +'<path d="M330 500 L386 436 h28 L470 500Z" fill="#5a2444" opacity=".85"/>'
+  +'<g fill="#8fb7d9" opacity=".65"><ellipse cx="420" cy="452" rx="9" ry="14"/><ellipse cx="452" cy="466" rx="9" ry="14"/><ellipse cx="486" cy="452" rx="9" ry="14"/><ellipse cx="520" cy="466" rx="9" ry="14"/><ellipse cx="556" cy="452" rx="9" ry="14"/></g>'
+  +'<ellipse cx="400" cy="486" rx="360" ry="22" fill="#9a8fd0" opacity=".1"/>'
+  +'</svg>';
+}
+function storeSVG(){
+  var shelf="";
+  var goods=["🥛","🍙","🔋","🍬","☂","🧻","🥤","🍜","🧴","🍫","🥚","🍵"];
+  for(var r=0;r<3;r++)for(var c=0;c<4;c++){
+    var x=66+c*104,y=196+r*82,red=(r*4+c)%5===3;
+    shelf+='<g><rect x="'+x+'" y="'+y+'" width="88" height="64" rx="10" fill="#171a38" stroke="#4a4278"/>'
+      +'<text x="'+(x+44)+'" y="'+(y+38)+'" text-anchor="middle" font-size="30">'+goods[r*4+c]+'</text>'
+      +'<rect x="'+(x+22)+'" y="'+(y+46)+'" width="44" height="14" rx="7" fill="'+(red?"#c62f4d":"#f2e7d5")+'"/></g>';
+  }
+  return '<svg viewBox="0 0 800 500" role="img" aria-label="Late-night convenience store">'
+  +'<defs><linearGradient id="swall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14203e"/><stop offset="1" stop-color="#080b1a"/></linearGradient>'
+  +'<linearGradient id="sfridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#4a7aa8"/></linearGradient></defs>'
+  +'<rect width="800" height="500" fill="url(#swall)"/>'
+  /* neon sign */
+  +'<g class="neon-flicker"><rect x="216" y="34" width="368" height="64" rx="18" fill="#0c0f26" stroke="#7fe8d8" stroke-width="3"/>'
+  +'<text x="400" y="77" text-anchor="middle" font-size="34" fill="#a8fff2" font-family="serif" letter-spacing="8">深夜商店</text></g>'
+  +'<circle cx="400" cy="66" r="120" fill="#7fe8d8" opacity=".08"/>'
+  /* shelves */
+  +'<rect x="46" y="176" width="452" height="282" rx="16" fill="#10142e" stroke="#554a96"/>'+shelf
+  /* fridge */
+  +'<g><rect x="690" y="176" width="88" height="282" rx="14" fill="url(#sfridge)" opacity=".88" stroke="#bfe6ff"/>'
+  +'<g fill="#eaf7ff" opacity=".85"><rect x="704" y="206" width="26" height="44" rx="6"/><rect x="738" y="206" width="26" height="44" rx="6"/>'
+  +'<rect x="704" y="286" width="26" height="44" rx="6"/><rect x="738" y="286" width="26" height="44" rx="6"/>'
+  +'<rect x="704" y="366" width="26" height="44" rx="6"/><rect x="738" y="366" width="26" height="44" rx="6"/></g></g>'
+  /* register + clerk (back turned) + sweeping shadow */
+  +'<rect x="520" y="356" width="150" height="102" rx="12" fill="#1d1f42" stroke="#6d5bb5"/>'
+  +'<rect x="552" y="316" width="86" height="52" rx="9" fill="#0c0f26" stroke="#7fe8d8"/>'
+  +'<text x="595" y="349" text-anchor="middle" font-size="17" fill="#a8fff2" font-family="serif">影子已結清</text>'
+  +'<g class="shadow-sweep" opacity=".9"><path d="M612 356 L300 470 L560 492 L648 380Z" fill="#02030a" opacity=".72"/>'
+  +'<circle cx="470" cy="452" r="17" fill="#02030a" opacity=".72"/><circle cx="464" cy="450" r="3" fill="#e8e2ff"/><circle cx="478" cy="450" r="3" fill="#e8e2ff"/></g>'
+  +'<g><circle cx="612" cy="252" r="25" fill="#e8c9a8"/><path d="M586 246 a26 26 0 0 1 52 0 l3 18 h-58Z" fill="#1d1740"/>'
+  +'<path d="M612 278 c-30 6-42 34-40 78 h80 c2-44-10-72-40-78Z" fill="#1e4a4a" stroke="#7fe8d8"/>'
+  +'<path d="M578 316 h68" stroke="#f2e7d5" stroke-width="7"/></g>'
+  /* CCTV */
+  +'<g><rect x="56" y="116" width="104" height="46" rx="9" fill="#0c0f26" stroke="#8fb7d9"/>'
+  +'<circle cx="82" cy="139" r="8" fill="#ff5d73"/><text x="122" y="146" text-anchor="middle" font-size="15" fill="#bfe6ff">REC 03:00</text></g>'
+  +'<rect y="458" width="800" height="42" fill="#0a0d20"/>'
+  +'<ellipse cx="400" cy="480" rx="380" ry="20" fill="#7fe8d8" opacity=".07"/>'
+  +'</svg>';
+}
+
 function investigatorSVG(){
   return '<svg viewBox="0 0 200 280" role="img" aria-label="Investigator">'
   +'<defs><linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3f8a"/><stop offset=".55" stop-color="#2c2760"/><stop offset="1" stop-color="#141733"/></linearGradient>'
@@ -1028,8 +1670,9 @@ function loadSave(){
 var save=loadSave();
 if(save.run)ensureRunFields(save.run);
 var ui={screen:save.run?"scene":"home",tab:"zones",feedback:null,lastResult:null,
-        picks:{},eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false,
-        selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null};
+        picks:{},eliminated:[],whisperUsed:0,showNotebook:false,showTutorial:false,confirmReset:false,
+        selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null,
+        trialRound:0,trialProgress:0,knockCount:1,tickerFlash:null};
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function t(k){return (STRINGS[save.lang]&&STRINGS[save.lang][k])||STRINGS.zh[k]||k;}
 function L(obj){return obj?(obj[save.lang]||obj.zh||""):"";}
@@ -1064,6 +1707,10 @@ function sfx(name){
   else if(name==="success"){tone(659,0.4,"sine",0.1);tone(880,0.5,"sine",0.1,0.14);tone(1174,0.8,"sine",0.09,0.3);}
   else if(name==="knock"){tone(90,0.18,"sine",0.3);tone(90,0.18,"sine",0.3,0.45);}
   else if(name==="bell"){tone(392,1.6,"sine",0.14);tone(587,1.2,"sine",0.06,0.02);}
+  else if(name==="train"){tone(98,0.5,"triangle",0.16);tone(98,0.5,"triangle",0.16,0.62);tone(740,0.35,"sine",0.07,0.2);}
+  else if(name==="rain"){tone(1200,0.08,"sine",0.025);tone(900,0.08,"sine",0.02,0.14);tone(1400,0.08,"sine",0.02,0.28);}
+  else if(name==="register"){tone(1568,0.22,"sine",0.09);tone(2093,0.4,"sine",0.07,0.16);}
+  else if(name==="broadcast"){tone(880,0.28,"sine",0.09);tone(880,0.28,"sine",0.09,0.4);}
   startAmbient();
 }
 function startAmbient(){
@@ -1080,6 +1727,41 @@ function stopAmbient(){
   if(!ambientNodes)return;
   try{ambientNodes.o1.stop();ambientNodes.o2.stop();ambientNodes.lfo.stop();ambientNodes.g.disconnect();}catch(e){}
   ambientNodes=null;
+}
+
+/* ---------- accessibility: visual ticker + vibration (sound is never required) ---------- */
+function buzz(pattern){
+  if(save.settings&&save.settings.vibration&&navigator.vibrate){
+    try{navigator.vibrate(pattern);}catch(e){}
+  }
+}
+function currentTicker(){
+  if(!save.settings||save.settings.visualCues===false)return null;
+  var r=run();
+  if(ui.tickerFlash)return ui.tickerFlash;
+  if(ui.screen==="scene"&&r&&r.phase==="rule"){
+    return trialTicker(r.zoneId,{phase:ui.bellPhase,pos:ui.shadowPos,score:r.deductionScore,
+      round:ui.trialRound,count:ui.knockCount});
+  }
+  return null;
+}
+function tickerText(tk){
+  var txt=t(tk.key);
+  if(tk.count!==undefined)txt=txt.replace("{n}",tk.count);
+  return txt;
+}
+function renderTicker(){
+  var el=document.getElementById("ticker");if(!el)return;
+  var tk=currentTicker();
+  if(!tk){el.className="";el.innerHTML="";return;}
+  var txt=tickerText(tk);
+  el.className="show "+tk.kind;
+  el.innerHTML='<div class="ticker-track"><span>'+esc(txt)+'</span><span aria-hidden="true">'+esc(txt)+'</span></div>';
+}
+function flashTicker(key,kind){
+  ui.tickerFlash={key:key,kind:kind};
+  renderTicker();
+  setTimeout(function(){if(ui.tickerFlash&&ui.tickerFlash.key===key){ui.tickerFlash=null;renderTicker();}},3600);
 }
 
 /* ---------- starfield canvas ---------- */
@@ -1102,7 +1784,7 @@ function statsHTML(){
     +'<div class="stat"><span>'+t("insight")+'</span><b>✦ '+save.insight+'</b></div>'
     +'<div class="stat"><span>'+t("expeditions")+'</span><b>'+save.runs+'</b></div>'
     +'<div class="stat"><span>'+t("bestGrade")+'</span><b>'+(save.bestGrade||t("none"))+'</b></div>'
-    +'<div class="stat"><span>'+t("version")+'</span><b>0.3.0</b></div></div>';
+    +'<div class="stat"><span>'+t("version")+'</span><b>0.4.0</b></div></div>';
 }
 function hudHTML(){
   var r=run(),z=zone();
@@ -1125,7 +1807,7 @@ function hudPillsHTML(){
     +'<span class="hud-pill"><span class="ic">✦</span>'+t("insight")+" "+save.insight+'</span>'
     +'<span class="hud-pill"><span class="ic">◷</span>'+t("expeditions")+" "+save.runs+'</span>'
     +'<span class="hud-pill"><span class="ic">♛</span>'+t("bestGrade")+" "+(save.bestGrade||t("none"))+'</span>'
-    +'<span class="hud-pill"><span class="ic">v</span>0.3.0</span></div>';
+    +'<span class="hud-pill"><span class="ic">v</span>0.4.0</span></div>';
 }
 function coachHTML(){
   if(!ui.guideStep)return "";
@@ -1135,7 +1817,7 @@ function coachHTML(){
 }
 function renderHome(){
   var cont=run()?'<button class="gold-btn" data-action="continue">'+t("continueExpedition")+' →</button>':"";
-  var firstZone=ZONES[0];
+  var firstZone=ZONES.filter(function(z){return zoneUnlocked(save,z.id)&&!save.cleared[z.id];})[0]||ZONES[0];
   return '<section class="courtyard fade-in">'+courtyardSVG()
     +'<div class="court-copy"><div class="eyebrow">'+t("eyebrow")+" · "+t("courtyard")+'</div>'
     +'<h1>'+t("heroTitle")+'<small>NOCTURNE OF THE UNSEEN</small></h1>'
@@ -1149,7 +1831,7 @@ function renderHome(){
     +'</div></section>'
     +coachHTML()
     +'<section class="announce"><div class="eyebrow">📣 '+t("announcement")+'</div>'
-    +'<h3>'+t("eventTitle")+'</h3><p class="muted" style="margin:4px 0">'+t("eventDesc")+'</p>'
+    +'<h3>'+esc(L(firstZone.name))+'</h3><p class="muted" style="margin:4px 0">'+esc(L(firstZone.desc))+'</p>'
     +'<div class="row"><button class="small gold-btn" data-action="enter" data-zone="'+firstZone.id+'">'+t("enterNow")+' →</button>'
     +'<span class="faint">'+t("howTo")+'：'+t("howToBody")+'</span></div></section>'
     +renderZones()
@@ -1177,17 +1859,31 @@ function renderBase(){
   else if(ui.tab==="settings")html+=renderSettings();
   return html+'</div>';
 }
+function zoneCardHTML(z){
+  var unlocked=zoneUnlocked(save,z.id),best=save.cleared[z.id];
+  var dots="●".repeat(z.difficulty||1)+"○".repeat(5-(z.difficulty||1));
+  return '<article class="card'+(unlocked?"":" locked")+'"><div class="art">'+sceneSVG(z.id)+'</div>'
+    +'<div class="eyebrow">'+t("zoneNo")+" "+z.no+(z.chapter==="prologue"?" · "+t("tutorialZone"):"")+'</div><h3>'+esc(L(z.name))+'</h3><p>'+esc(L(z.desc))+'</p>'
+    +'<div class="zone-meta"><span class="pill">'+t("difficulty")+' <span class="diff-dots">'+dots+'</span></span>'
+    +'<span class="pill">◷ '+t("estTime")+" "+(z.minutes||10)+" "+t("minutes")+'</span>'
+    +'<span class="pill gold">◇ '+t("rewardRelic")+"："+esc(L(RELICS[z.relic].name))+" "+RELICS[z.relic].rarity+'</span></div>'
+    +'<div class="faint">'+t("completion")+" "+zoneCompletion(save,z.id)+'%</div>'
+    +'<div class="progress-line"><div style="width:'+zoneCompletion(save,z.id)+'%"></div></div>'
+    +(best?'<span class="pill ok">'+t("cleared")+" · "+t("bestClear")+" "+best+'</span><p class="faint">'+t("replayNote")+'</p>':"")
+    +(unlocked
+      ?'<button class="primary" data-action="enter" data-zone="'+z.id+'">'+t("enterZone")+' →</button>'
+      :'<span class="pill danger">🔒 '+t("lockedZone")+'</span><p class="faint">'+t("unlockHint")+'</p>')
+    +'</article>';
+}
 function renderZones(){
-  return '<div class="grid">'+ZONES.map(function(z){
-    var unlocked=zoneUnlocked(save,z.id),best=save.cleared[z.id];
-    return '<article class="card'+(unlocked?"":" locked")+'"><div class="art">'+sceneSVG(z.id)+'</div>'
-      +'<div class="eyebrow">'+t("zoneNo")+" "+z.no+'</div><h3>'+esc(L(z.name))+'</h3><p>'+esc(L(z.desc))+'</p>'
-      +(best?'<span class="pill ok">'+t("cleared")+" · "+t("bestClear")+" "+best+'</span><p class="faint">'+t("replayNote")+'</p>':"")
-      +(unlocked
-        ?'<button class="primary" data-action="enter" data-zone="'+z.id+'">'+t("enterZone")+' →</button>'
-        :'<span class="pill danger">🔒 '+t("lockedZone")+'</span><p class="faint">'+t("unlockHint")+'</p>')
-      +'</article>';
-  }).join("")+'</div>';
+  var prologue=ZONES.filter(function(z){return z.chapter==="prologue";});
+  var chapter1=ZONES.filter(function(z){return z.chapter!=="prologue";});
+  return '<div class="chapter-head"><h2>✦ '+t("chapterPrologue")+'</h2></div>'
+    +'<div class="grid">'+prologue.map(zoneCardHTML).join("")+'</div>'
+    +'<div class="chapter-head"><h2>🌙 '+t("chapterOne")+'</h2></div>'
+    +'<div class="grid">'+chapter1.map(zoneCardHTML).join("")
+    +'<article class="card locked"><div class="eyebrow">'+t("chapterPreview")+'</div><h3>📚 '+t("previewZoneName")+'</h3><p>'+t("previewZoneDesc")+'</p>'
+    +'<span class="pill danger">🔒 '+t("lockedZone")+'</span></article></div>';
 }
 function renderRelics(){
   var ids=Object.keys(RELICS).filter(function(id){return save.relics[id]&&save.relics[id].obtained;});
@@ -1223,10 +1919,19 @@ function renderResearch(){
     }).join("")+'</div>';
 }
 function renderLog(){
-  if(!save.log.length)return '<div class="empty">'+t("logEmpty")+'</div>';
+  var ending=endingTitle(save);
+  var ach='<div class="chapter-head"><h2>🏆 '+t("achievements")+'</h2></div><div class="ach-grid">'
+    +Object.keys(ACHIEVEMENTS).map(function(id){
+      var a=ACHIEVEMENTS[id],got=save.achievements&&save.achievements[id];
+      return '<article class="ach-card'+(got?"":" locked")+'"><div class="ach-icon">'+a.icon+'</div><h3 style="margin:4px 0">'+esc(L(a.name))+'</h3>'
+        +'<p class="muted" style="margin:2px 0">'+esc(L(a.desc))+'</p>'
+        +'<span class="pill '+(got?"ok":"")+'">'+(got?t("achievementUnlocked"):t("achLocked"))+'</span></article>';
+    }).join("")+'</div>'
+    +(ending?'<div class="feedback ok">🌌 <b>'+t("endingTitle")+"："+t(ending)+'</b><br>'+t(ending+"Desc")+'</div>':"");
+  if(!save.log.length)return ach+'<div class="empty">'+t("logEmpty")+'</div>';
   var labels={clear:t("logClear"),retreat:t("logRetreat"),forced:t("logForced"),
               unlock:t("logUnlock"),appraise:t("logAppraise"),companion:t("logCompanion"),migrate:"—"};
-  return '<div class="panel">'+save.log.map(function(e){
+  return ach+'<div class="panel">'+save.log.map(function(e){
     var z=e.zoneId?zoneById(e.zoneId):null;
     var when=new Date(e.at).toLocaleString(save.lang==="zh"?"zh-TW":"en-US");
     return '<div class="log-entry"><b>'+esc(labels[e.type]||e.type)+'</b>'
@@ -1238,6 +1943,10 @@ function renderSettings(){
   return '<div class="panel"><h2>'+t("settings")+'</h2>'
     +'<p><label>'+t("volume")+' <input type="range" id="volRange" min="0" max="100" value="'+Math.round(save.audio.volume*100)+'" aria-label="'+t("volume")+'"></label> '
     +'<button class="small" data-action="mute" aria-pressed="'+save.audio.muted+'">'+(save.audio.muted?t("soundOff"):t("soundOn"))+'</button></p>'
+    +'<div class="toggle-row"><div><b>📢 '+t("settingsVisual")+'</b><div class="faint">'+t("settingsVisualDesc")+'</div></div>'
+    +'<button class="small '+(save.settings.visualCues?"primary":"")+'" data-action="toggle-visual" aria-pressed="'+!!save.settings.visualCues+'">'+(save.settings.visualCues?t("on"):t("off"))+'</button></div>'
+    +'<div class="toggle-row"><div><b>📳 '+t("settingsVibration")+'</b><div class="faint">'+t("settingsVibrationDesc")+'</div></div>'
+    +'<button class="small '+(save.settings.vibration?"primary":"")+'" data-action="toggle-vibration" aria-pressed="'+!!save.settings.vibration+'">'+(save.settings.vibration?t("on"):t("off"))+'</button></div>'
     +'<p class="faint">'+t("saveNote")+'</p><p class="faint">'+t("version")+'</p>'
     +(ui.confirmReset
       ?'<div class="feedback bad">'+t("resetWarn")+'<div class="row" style="margin-top:10px"><button class="danger-btn" data-action="reset-confirm">'+t("resetConfirm")+'</button><button data-action="reset-cancel">'+t("cancel")+'</button></div></div>'
@@ -1285,7 +1994,7 @@ function renderScene(){
   }).join("");
   var objects=zoneObjects(z.id).map(function(o){
     var done=objectDone(o);
-    var lit=(o.id==="lamp"||o.id==="shrinelamp")&&r.flags.lampLit;
+    var lit=done&&(o.flag==="lampLit"||o.flag==="gateOpen"||o.flag==="doorSealed"||o.flag==="backDoorOpen"||o.flag==="registerOpen");
     var icon=o.id==="cabinet"&&done?"🔓":done?"✓":o.icon;
     return '<button class="scene-object'+(done?" done":"")+(lit?" lit":"")+(guideObj===o.id?" guide-target":"")+'" '
       +'style="left:'+o.x+'%;top:'+o.y+'%" data-action="object" data-object="'+o.id+'" '
@@ -1297,8 +2006,8 @@ function renderScene(){
     body=coachHTML()+'<p class="narrative">'+esc(L(z.intro))+'</p>'+feedbackHTML()
       +(hint?'<p><span class="pill gold">✦ '+t("echoHint")+'</span></p>':"")
       +inventoryHTML()
-      +'<div class="row"><button class="primary" data-action="to-deduce" '+(r.clues.length>=3?"":"disabled")+'>'+t("deduce")+' →</button>'
-      +(r.clues.length<3?'<span class="faint">'+t("needClues")+"（"+r.clues.length+" / 3）</span>":"")
+      +'<div class="row"><button class="primary" data-action="to-deduce" '+(r.clues.length>=requiredClues(save)?"":"disabled")+'>'+t("deduce")+' →</button>'
+      +(r.clues.length<requiredClues(save)?'<span class="faint">'+t("needClues")+"（"+r.clues.length+" / "+requiredClues(save)+"）</span>":"")
       +'<span class="pill gold">'+t("mechanisms")+" "+r.puzzlesSolved.length+'</span>'
       +'<button data-action="notebook">📓 '+t("notebook")+"（"+r.clues.length+"）</button>"
       +'<button class="ghost" data-action="retreat">'+t("retreat")+'</button></div>';
@@ -1314,7 +2023,7 @@ function renderScene(){
     +'<div class="vertical-title" aria-hidden="true">'+esc(L(z.name))+'</div>'
     +'<button class="ghost small" data-action="notebook">📓 '+t("notebook")+'</button></div>'
     +hudHTML()
-    +'<div class="scene-wrap">'+sceneSVG(z.id)+'<div class="scene-vignette"></div>'
+    +'<div class="scene-wrap'+(currentTicker()&&currentTicker().kind==="danger"?" ticker-danger":currentTicker()&&currentTicker().kind==="safe"?" ticker-safe":"")+'">'+sceneSVG(z.id)+'<div class="scene-vignette"></div>'
     +'<div class="scene-cast"><div class="portrait">'+investigatorSVG()+'</div>'
     +(save.companion.obtained?'<div class="portrait guide">'+guideSVG()+'</div>':"")
     +'</div>'+hotspots+objects+'</div>'
@@ -1323,14 +2032,14 @@ function renderScene(){
 function renderRuleTrial(){
   var r=run(),z=zone();
   var inner="";
-  if(z.id==="observatory"){
+  if(z.trial==="shadow"){
     var half=r.deductionScore===3?9:6;
     inner='<p class="narrative">'+t("shadowDesc")+'</p>'
       +'<div class="shadow-track"><div class="door-glow">🚪</div>'
       +'<div class="shadow-zone" style="left:'+(50-half)+'%;width:'+(half*2)+'%"></div>'
       +'<div class="shadow-figure" id="shadowFigure" style="left:'+ui.shadowPos+'%">👤</div></div>'
       +'<div class="row"><button class="gold-btn" data-action="rule-catch">✦ '+t("shadowCatch")+'</button></div>';
-  }else{
+  }else if(z.trial==="bell"){
     var stones="";
     for(var i=0;i<4;i++)stones+='<div class="stone'+(i<ui.bellSteps?" done":"")+'">'+(i<ui.bellSteps?"✓":"◯")+'</div>';
     inner='<p class="narrative">'+t("bellDesc")+'</p>'
@@ -1339,6 +2048,29 @@ function renderRuleTrial(){
       +'<div class="faint" style="text-align:center">'+t("stepProgress")+" "+ui.bellSteps+" / 4</div>"
       +'<div class="stones">'+stones+'</div>'
       +'<div class="row" style="justify-content:center"><button class="gold-btn" data-action="rule-step">👣 '+t("bellStep")+'</button></div>';
+  }else if(z.trial==="broadcast"){
+    var round=BROADCAST_ROUNDS[ui.trialRound%BROADCAST_ROUNDS.length];
+    inner='<p class="narrative">'+t("broadcastDesc")+'</p>'
+      +'<div class="faint" style="text-align:center">'+t("trialRound")+" "+(ui.trialRound+1)+" / "+BROADCAST_ROUNDS.length+'</div>'
+      +'<div class="broadcast-box" id="broadcastBox">'+esc(L(round.text))+'</div>'
+      +'<div class="row" style="justify-content:center">'
+      +'<button class="gold-btn" data-action="trial-respond">📢 '+t("respondBtn")+'</button>'
+      +'<button class="primary" data-action="trial-silent">🤫 '+t("silentBtn")+'</button>'
+      +'<button data-action="trial-stand">🧍 '+t("standBtn")+'</button></div>';
+  }else if(z.trial==="knock"){
+    var dots="";
+    for(var d=1;d<=4;d++)dots+='<div class="knock-dot'+(d<=ui.knockCount?" on":"")+'">'+d+'</div>';
+    inner='<p class="narrative">'+t("knockDesc")+'</p>'
+      +'<div class="bell-banner'+(ui.knockCount===3?"":" tolling")+'" id="knockBanner">🚪 '+t("knockCountLabel")+"："+ui.knockCount+'</div>'
+      +'<div class="knock-door" id="knockDots">'+dots+'</div>'
+      +'<div class="row" style="justify-content:center"><button class="gold-btn" data-action="trial-open-door">🚪 '+t("openDoorBtn")+'</button></div>';
+  }else if(z.trial==="clerkshadow"){
+    inner='<p class="narrative">'+t("clerkDesc")+'</p>'
+      +'<div class="shadow-track"><div class="shadow-zone" style="left:0;width:25%"></div>'
+      +'<div class="shadow-zone" style="left:75%;width:25%"></div>'
+      +'<div class="shadow-figure" id="shadowFigure" style="left:'+ui.shadowPos+'%">👥</div></div>'
+      +'<div class="faint" style="text-align:center">'+t("grabProgress")+" "+ui.trialProgress+" / 3</div>"
+      +'<div class="row" style="justify-content:center"><button class="gold-btn" data-action="trial-grab">🛒 '+t("grabBtn")+'</button></div>';
   }
   return '<div class="eyebrow">✦ '+t("ruleTrial")+'</div><h2>'+t("ruleTrial")+" · "+esc(L(z.name))+'</h2>'
     +feedbackHTML()+inner
@@ -1347,8 +2079,8 @@ function renderRuleTrial(){
 }
 function renderPuzzle(){
   var pz=ui.puzzle;if(!pz)return "";
-  var title=pz.type==="star"?t("starPuzzle"):pz.type==="rings"?t("ringPuzzle"):t("runePuzzle");
-  var desc=pz.type==="star"?t("starDesc"):pz.type==="rings"?t("ringDesc"):t("runeDesc");
+  var title=pz.type==="star"?t("starPuzzle"):pz.type==="rings"?t("ringPuzzle"):pz.type==="seats"?t("seatPuzzle"):pz.type==="spotdiff"?t("spotPuzzle"):pz.type==="shelf"?t("shelfPuzzle"):t("runePuzzle");
+  var desc=pz.type==="star"?t("starDesc"):pz.type==="rings"?t("ringDesc"):pz.type==="seats"?t("seatDesc"):pz.type==="spotdiff"?t("spotDesc"):pz.type==="shelf"?t("shelfDesc"):t("runeDesc");
   var body="";
   if(pz.type==="star"){
     var pos=[[16,34],[36,16],[56,36],[76,16],[88,52],[64,74]];
@@ -1371,6 +2103,32 @@ function renderPuzzle(){
       return '<button class="rune-card'+(flipped?" flipped":"")+(matched?" matched":"")+'" data-action="puzzle-rune" data-card="'+i+'" aria-label="Rune card '+(i+1)+'">'
         +(flipped?sym:"❀")+'</button>';
     }).join("")+'</div>';
+  }
+  else if(pz.type==="seats"){
+    body='<p class="faint">'+SEAT_ORDER.map(function(n){return n+1;}).join(" → ")+'</p><div class="seat-grid">'
+      +[0,1,2,3,4,5,6,7].map(function(i){
+        var lit=pz.step>SEAT_ORDER.indexOf(i)&&SEAT_ORDER.indexOf(i)>=0;
+        return '<button class="seat-btn'+(lit?" lit":"")+'" data-action="puzzle-seat" data-seat="'+i+'" aria-label="Seat '+(i+1)+'">💺 '+(i+1)+'</button>';
+      }).join("")+'</div>';
+  }else if(pz.type==="spotdiff"){
+    var icons=["🖼","🪟","🕯","📚","🪑","🛏","🧳","☎","🪞"];
+    var oddIcons=["🖼","🪟","🕯","📚","🪑","🛏","🧳","☎","🚪"];
+    body='<p class="faint">'+t("trialRound")+" "+(pz.round+1)+' / 3</p><div class="spot-grid">'
+      +icons.map(function(icon,i){
+        var isOdd=i===spotDiffTarget(pz.round);
+        return '<button class="spot-btn" data-action="puzzle-spot" data-spot="'+i+'" aria-label="Spot '+(i+1)+'">'
+          +(isOdd?oddIcons[i]:icon)+'</button>';
+      }).join("")+'</div>';
+  }else if(pz.type==="shelf"){
+    body='<p class="faint">📝 '+SHELF_LIST.map(function(id){
+        var it=SHELF_ITEMS.filter(function(x){return x.id===id;})[0];return esc(L(it.name));
+      }).join("、")+'</p><div class="shelf-grid">'
+      +SHELF_ITEMS.map(function(it){
+        var taken=pz.taken.indexOf(it.id)>=0;
+        return '<button class="shelf-btn'+(taken?" taken":"")+'" data-action="puzzle-shelf" data-shelf="'+it.id+'" aria-label="'+esc(L(it.name))+'">'
+          +(taken?"✓":it.icon)+'<small>'+esc(L(it.name))+'</small>'
+          +'<span class="price'+(it.red?" red":"")+'">'+(it.red?"●":"○")+'</span></button>';
+      }).join("")+'</div>';
   }
   return '<div class="modal-backdrop"><div class="modal panel puzzle-modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'
     +'<div class="eyebrow">⚙ '+t("puzzle")+'</div><h2 style="margin:4px 0">'+title+'</h2>'
@@ -1408,13 +2166,13 @@ function slotHTML(slot,title){
   var z=zone();
   return '<div class="slot"><h3>'+title+'</h3><div class="choices">'
     +z.deduction[slot].map(function(o){
-      var eliminated=ui.eliminated===o.id;
+      var eliminated=Array.isArray(ui.eliminated)?ui.eliminated.indexOf(o.id)>=0:ui.eliminated===o.id;
       return '<button data-action="pick" data-slot="'+slot+'" data-option="'+o.id+'" aria-pressed="'+(ui.picks[slot]===o.id)+'" '+(eliminated?"disabled":"")+'>'
         +esc(L(o.text))+(eliminated?'<small>✧ '+t("guideWhisperUsed")+'</small>':"")+'</button>';
     }).join("")+'</div></div>';
 }
 function renderDeduce(){
-  var canWhisper=save.companion.obtained&&!ui.whisperUsed;
+  var canWhisper=save.companion.obtained&&ui.whisperUsed<whisperLimit();
   return '<h2>'+t("deduceTitle")+'</h2><p class="muted">'+t("deduceDesc")+'</p>'+feedbackHTML()
     +slotHTML("rule",t("slotRule"))+slotHTML("evidence",t("slotEvidence"))+slotHTML("action",t("slotAction"))
     +'<div class="row"><button class="primary" data-action="submit-deduction">'+t("submitDeduction")+'</button>'
@@ -1452,6 +2210,10 @@ function renderSettle(){
     +'</div>'
     +(res.newRelic?'<div class="feedback ok">◇ <b>'+t("newRelic")+"："+esc(L(RELICS[z.relic].name))+'</b><br>'+t("relicGot")+'</div>':"")
     +(res.newCompanion?'<div class="feedback ok">✧ <b>'+t("newCompanion")+"："+esc(L(COMPANION.name))+'</b><br>'+t("companionJoined")+'</div>':"")
+    +((res.newAchievements||[]).map(function(id){
+        return '<div class="feedback ok">🏆 <b>'+t("newAchievement")+"："+esc(L(ACHIEVEMENTS[id].name))+'</b></div>';
+      }).join(""))
+    +(res.ending?'<div class="feedback ok">🌌 <b>'+t("endingTitle")+"："+t(res.ending)+'</b><br>'+t(res.ending+"Desc")+'</div>':"")
     +'<div class="row"><button class="primary" data-action="base">'+t("toBase")+'</button>'
     +(nextZone?'<button class="gold-btn" data-action="enter" data-zone="'+nextZone.id+'">'+t("nextZone")+"："+esc(L(nextZone.name))+' →</button>':"")
     +(z?'<button data-action="enter" data-zone="'+z.id+'">'+t("again")+'</button>':"")
@@ -1497,6 +2259,7 @@ function render(){
   document.getElementById("overlay").innerHTML=
     (ui.showTutorial?renderTutorial():"")+(ui.puzzle?renderPuzzle():"")+(ui.showNotebook?renderNotebook():"");
   renderBottomNav();
+  renderTicker();
   syncTrialTimer();
   var vol=document.getElementById("volRange");
   if(vol)vol.addEventListener("input",function(){
@@ -1513,10 +2276,10 @@ function startRun(zoneId){
   save.run=ensureRunFields({id:"run-"+Date.now()+"-"+Math.floor(Math.random()*1e6),zoneId:zoneId,
     phase:"explore",clues:[],disorder:0,deductionScore:null,startedAt:Date.now(),
     items:[],flags:{},puzzlesSolved:[],puzzleBonus:0});
-  ui.picks={};ui.eliminated=null;ui.whisperUsed=false;ui.feedback=null;ui.screen="scene";
-  ui.selectedItem=null;ui.puzzle=null;ui.bellSteps=0;
+  ui.picks={};ui.eliminated=[];ui.whisperUsed=0;ui.feedback=null;ui.screen="scene";
+  ui.selectedItem=null;ui.puzzle=null;ui.bellSteps=0;ui.trialRound=0;ui.trialProgress=0;ui.knockCount=1;ui.tickerFlash=null;
   if(ui.guideStep===1)ui.guideStep=2;
-  persist();sfx(zoneId==="belfry"?"bell":"knock");render();window.scrollTo(0,0);
+  persist();sfx(zoneId==="belfry"?"bell":zoneId==="train"?"train":zoneId==="hotel"?"rain":zoneId==="store"?"register":"knock");render();window.scrollTo(0,0);
 }
 function addDisorder(base,opts){
   var r=run();if(!r)return 0;
@@ -1530,7 +2293,7 @@ function finishRun(outcome,narrative){
   var res=settleRun(save,r,outcome);
   ui.lastResult={zoneId:r.zoneId,grade:res.grade,reward:res.reward,puzzleBonus:outcome.retreated?0:(r.puzzleBonus||0),
     newRelic:res.newRelic,newCompanion:res.newCompanion,
-    forced:!!outcome.forced,retreated:!!outcome.retreated,
+    forced:!!outcome.forced,retreated:!!outcome.retreated,newAchievements:res.newAchievements||[],ending:res.ending||null,
     firstClear:firstClear,narrative:narrative||""};
   ui.screen="settle";ui.feedback=null;ui.showNotebook=false;ui.puzzle=null;ui.selectedItem=null;stopTrialTimer();
   persist();
@@ -1560,7 +2323,7 @@ function examine(hotspotId){
   setFeedback(h.risky?"warn":"ok",
     '<div class="clue"><div class="cat">'+catLabel+" · "+esc(L(h.label))+(h.risky?" · "+t("riskySpot"):"")+'</div>'+esc(L(h.text))+'</div>'
     +'<span class="pill '+(gain>0?"danger":"ok")+'">'+t("disorderUp")+gain+'</span>');
-  persist();sfx(h.risky?"danger":"clue");
+  persist();sfx(h.risky?"danger":"clue");flashTicker(h.risky?"tickerDanger":"tickerClue",h.risky?"danger":"info");if(h.risky)buzz([60,40,60]);
   if(checkForced())return;
   render();
 }
@@ -1575,25 +2338,28 @@ function submitDeduction(){
   if(score===3){gain=addDisorder(-8,{});setFeedback("ok","✦ "+t("deductionCorrect"));}
   else if(score===2){gain=addDisorder(12,{});setFeedback("warn",t("deductionPartial")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
   else{gain=addDisorder(28,{wrongDeduction:true});setFeedback("bad",t("deductionWrong")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
-  r.phase="rule";ui.bellSteps=0;ui.shadowPos=0;ui.shadowDir=1;persist();
+  r.phase="rule";ui.bellSteps=0;ui.shadowPos=0;ui.shadowDir=1;ui.trialRound=0;ui.trialProgress=0;ui.knockCount=1;persist();
   sfx(score===3?"success":"danger");
   if(checkForced())return;
   render();
 }
+function whisperLimit(){return save.companion.bond>=5?2:1;}
 function whisper(){
-  var z=zone();if(!z||ui.whisperUsed||!save.companion.obtained)return;
+  var z=zone();if(!z||ui.whisperUsed>=whisperLimit()||!save.companion.obtained)return;
+  if(!Array.isArray(ui.eliminated))ui.eliminated=ui.eliminated?[ui.eliminated]:[];
   var slots=["rule","evidence","action"];
   for(var i=0;i<slots.length;i++){
-    var wrong=z.deduction[slots[i]].filter(function(o){return !o.correct&&ui.picks[slots[i]]!==o.id;});
-    if(wrong.length){ui.eliminated=wrong[0].id;break;}
+    var wrong=z.deduction[slots[i]].filter(function(o){
+      return !o.correct&&ui.picks[slots[i]]!==o.id&&ui.eliminated.indexOf(o.id)<0;});
+    if(wrong.length){ui.eliminated.push(wrong[0].id);break;}
   }
-  ui.whisperUsed=true;sfx("clue");render();
+  ui.whisperUsed++;sfx("clue");render();
 }
 function chooseAction(choiceId){
   var r=run(),z=zone();if(!r)return;
   var a=null;z.actions.forEach(function(x){if(x.id===choiceId)a=x;});
   if(!a)return;
-  addDisorder(a.disorder,{});
+  addDisorder(a.disorder,{enter:a.id==="enter"});
   var totalBonus=a.bonus+(r.puzzleBonus||0);
   if(r.disorder>=100){finishRun({forced:true,bonus:totalBonus,actionId:a.id},t("forcedBody"));return;}
   finishRun({bonus:totalBonus,actionId:a.id},L(a.text));
@@ -1631,6 +2397,11 @@ function interactObject(objectId){
     }
     var res=useItemResult(z.id,obj.id,ui.selectedItem,r.flags);
     if(!res.ok){
+      if(save.equippedRelic==="floorKeycard"&&!r.flags.keycardShieldUsed){
+        r.flags.keycardShieldUsed=true;
+        setFeedback("warn","🪪 "+t("keycardShield"));
+        persist();sfx("clue");render();return;
+      }
       var gain=addDisorder(3,{});
       setFeedback("bad",t("wrongUse")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
       persist();sfx("danger");
@@ -1659,6 +2430,9 @@ function openPuzzle(type){
   if(type==="star")ui.puzzle={type:"star",step:0};
   else if(type==="rings")ui.puzzle={type:"rings",angles:RING_START.slice()};
   else if(type==="rune")ui.puzzle={type:"rune",deck:runeDeck(Date.now()%100000),flipped:[],matched:[],lock:false};
+  else if(type==="seats")ui.puzzle={type:"seats",step:0};
+  else if(type==="spotdiff")ui.puzzle={type:"spotdiff",round:0};
+  else if(type==="shelf")ui.puzzle={type:"shelf",taken:[]};
   sfx("click");render();
 }
 function solvePuzzle(type){
@@ -1667,11 +2441,12 @@ function solvePuzzle(type){
     r.puzzlesSolved.push(type);r.puzzleBonus=(r.puzzleBonus||0)+6;
   }
   ui.puzzle=null;
-  setFeedback("ok","⚙ <b>"+t("puzzleSolved")+"</b> "+t("puzzleBonus")+" ✦ +6");
+  setFeedback("ok","⚙ <b>"+t("puzzleSolved")+"</b> "+t("puzzleBonus")+" ✦ +6");flashTicker("tickerSuccess","safe");
   persist();sfx("success");render();
 }
 function puzzlePenalty(base){
-  var gain=addDisorder(base,{});
+  var gain=addDisorder(base,{puzzle:true});
+  buzz([70,40,70]);flashTicker("tickerDanger","danger");
   setFeedback("bad",t("puzzleWrong")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
   persist();sfx("danger");
   if(checkForced()){ui.puzzle=null;return true;}
@@ -1717,6 +2492,34 @@ function puzzleRune(cardIndex){
     },750);
   }
 }
+function puzzleSeat(seatIndex){
+  var pz=ui.puzzle;if(!pz||pz.type!=="seats")return;
+  if(seatStepCorrect(pz.step,seatIndex)){
+    pz.step++;ui.feedback=null;sfx("clue");
+    if(pz.step>=SEAT_ORDER.length){solvePuzzle("seats");return;}
+    render();
+  }else{
+    pz.step=0;
+    if(!puzzlePenalty(5))render();
+  }
+}
+function puzzleSpot(spotIndex){
+  var pz=ui.puzzle;if(!pz||pz.type!=="spotdiff")return;
+  if(spotIndex===spotDiffTarget(pz.round)){
+    pz.round++;ui.feedback=null;sfx("clue");
+    if(pz.round>=3){solvePuzzle("spotdiff");return;}
+    render();
+  }else if(!puzzlePenalty(5))render();
+}
+function puzzleShelf(itemId){
+  var pz=ui.puzzle;if(!pz||pz.type!=="shelf")return;
+  if(pz.taken.indexOf(itemId)>=0)return;
+  if(shelfItemCorrect(itemId)&&!shelfItemRed(itemId)){
+    pz.taken.push(itemId);ui.feedback=null;sfx("register");
+    if(pz.taken.length>=SHELF_LIST.length){solvePuzzle("shelf");return;}
+    render();
+  }else if(!puzzlePenalty(shelfItemRed(itemId)?8:4))render();
+}
 /* rule-trial timers: shadow sweep + bell cycle, updated in place (no re-render) */
 function stopTrialTimer(){
   if(ui.trialTimer){clearInterval(ui.trialTimer);ui.trialTimer=null;}
@@ -1729,13 +2532,17 @@ function syncTrialTimer(){
   ui.trialTimer=setInterval(function(){
     var rr=run();
     if(!rr||rr.phase!=="rule"||ui.screen!=="scene"){stopTrialTimer();return;}
-    if(rr.zoneId==="observatory"){
+    var z=zoneById(rr.zoneId);
+    if(z.trial==="shadow"||z.trial==="clerkshadow"){
+      var wasSafe=z.trial==="shadow"?shadowCatchSuccess(ui.shadowPos,rr.deductionScore):clerkGrabSuccess(ui.shadowPos);
       ui.shadowPos+=ui.shadowDir*2.6;
       if(ui.shadowPos>=100){ui.shadowPos=100;ui.shadowDir=-1;}
       if(ui.shadowPos<=0){ui.shadowPos=0;ui.shadowDir=1;}
       var el=document.getElementById("shadowFigure");
       if(el)el.style.left=ui.shadowPos+"%";
-    }else{
+      var isSafe=z.trial==="shadow"?shadowCatchSuccess(ui.shadowPos,rr.deductionScore):clerkGrabSuccess(ui.shadowPos);
+      if(isSafe!==wasSafe){renderTicker();if(!isSafe)buzz(50);}
+    }else if(z.trial==="bell"){
       var phase=(Date.now()%3000)<1100?"toll":"safe";
       if(phase!==ui.bellPhase){
         ui.bellPhase=phase;
@@ -1744,7 +2551,23 @@ function syncTrialTimer(){
           banner.className="bell-banner"+(phase==="toll"?" tolling":"");
           banner.textContent=phase==="toll"?t("bellTolling"):t("bellSafe");
         }
-        if(phase==="toll")sfx("bell");
+        renderTicker();
+        if(phase==="toll"){sfx("bell");buzz([90,50,90]);}
+      }
+    }else if(z.trial==="knock"){
+      var count=Math.floor((Date.now()%3600)/900)+1;
+      if(count!==ui.knockCount){
+        ui.knockCount=count;
+        var kb=document.getElementById("knockBanner");
+        if(kb){
+          kb.className="bell-banner"+(count===3?"":" tolling");
+          kb.textContent="🚪 "+t("knockCountLabel")+"："+count;
+        }
+        var dots=document.getElementById("knockDots");
+        if(dots)dots.innerHTML=[1,2,3,4].map(function(d){
+          return '<div class="knock-dot'+(d<=count?" on":"")+'">'+d+'</div>';}).join("");
+        renderTicker();
+        sfx("knock");buzz(count===3?[60,40,60,40,120]:60);
       }
     }
   },50);
@@ -1759,7 +2582,7 @@ function trialSuccess(){
 function ruleCatch(){
   var r=run();if(!r||r.phase!=="rule")return;
   if(shadowCatchSuccess(ui.shadowPos,r.deductionScore)){trialSuccess();return;}
-  var gain=addDisorder(10,{});
+  var gain=addDisorder(10,{trial:true});buzz([80,40,80]);
   setFeedback("bad",t("trialFail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
   persist();sfx("danger");
   if(checkForced())return;
@@ -1773,11 +2596,46 @@ function ruleStep(){
     render();
   }else{
     ui.bellSteps=0;
-    var gain=addDisorder(12,{});
+    var gain=addDisorder(12,{trial:true});buzz([80,40,80]);
     setFeedback("bad",t("trialFail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
     persist();sfx("danger");
     if(checkForced())return;
     render();
+  }
+}
+
+function trialFailPenalty(base){
+  var gain=addDisorder(base,{trial:true});buzz([80,40,80]);flashTicker("tickerDanger","danger");
+  setFeedback("bad",t("trialFail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
+  persist();sfx("danger");
+  if(checkForced())return true;
+  render();return false;
+}
+function trialBroadcast(choice){
+  var r=run();if(!r||r.phase!=="rule")return;
+  if(broadcastCorrect(ui.trialRound,choice)){
+    ui.trialRound++;ui.feedback=null;sfx("broadcast");
+    if(ui.trialRound>=BROADCAST_ROUNDS.length){trialSuccess();return;}
+    render();
+  }else{
+    ui.trialRound=0;
+    trialFailPenalty(12);
+  }
+}
+function trialOpenDoor(){
+  var r=run();if(!r||r.phase!=="rule")return;
+  if(knockOpenSuccess(ui.knockCount)){trialSuccess();return;}
+  trialFailPenalty(12);
+}
+function trialGrab(){
+  var r=run();if(!r||r.phase!=="rule")return;
+  if(clerkGrabSuccess(ui.shadowPos)){
+    ui.trialProgress++;ui.feedback=null;sfx("register");
+    if(ui.trialProgress>=3){trialSuccess();return;}
+    render();
+  }else{
+    ui.trialProgress=0;
+    trialFailPenalty(12);
   }
 }
 
@@ -1797,7 +2655,7 @@ document.addEventListener("click",function(ev){
     case "notebook":ui.showNotebook=true;render();break;
     case "close-notebook":ui.showNotebook=false;render();break;
     case "to-deduce":
-      if(run()&&run().clues.length>=3){run().phase="deduce";ui.feedback=null;persist();render();}
+      if(run()&&run().clues.length>=requiredClues(save)){run().phase="deduce";ui.feedback=null;persist();render();}
       break;
     case "back-explore":if(run()){run().phase="explore";persist();render();}break;
     case "pick":ui.picks[el.getAttribute("data-slot")]=el.getAttribute("data-option");render();break;
@@ -1812,6 +2670,20 @@ document.addEventListener("click",function(ev){
     case "puzzle-rune":puzzleRune(Number(el.getAttribute("data-card")));break;
     case "puzzle-close":ui.puzzle=null;ui.feedback=null;render();break;
     case "rule-catch":ruleCatch();break;
+    case "puzzle-seat":puzzleSeat(Number(el.getAttribute("data-seat")));break;
+    case "puzzle-spot":puzzleSpot(Number(el.getAttribute("data-spot")));break;
+    case "puzzle-shelf":puzzleShelf(el.getAttribute("data-shelf"));break;
+    case "trial-respond":trialBroadcast("respond");break;
+    case "trial-silent":trialBroadcast("silent");break;
+    case "trial-stand":trialBroadcast("stand");break;
+    case "trial-open-door":trialOpenDoor();break;
+    case "trial-grab":trialGrab();break;
+    case "toggle-visual":
+      save.settings.visualCues=!save.settings.visualCues;persist();render();break;
+    case "toggle-vibration":
+      save.settings.vibration=!save.settings.vibration;persist();
+      if(save.settings.vibration)buzz(60);
+      render();break;
     case "rule-step":ruleStep();break;
     case "guide-skip":ui.guideStep=0;render();break;
     case "nav-home":ui.screen="home";ui.feedback=null;render();window.scrollTo(0,0);break;
@@ -1848,8 +2720,9 @@ document.addEventListener("click",function(ev){
       save=defaultSave();save.lang=lang;save.tutorialSeen=true;
       stopTrialTimer();
       ui={screen:"home",tab:"zones",feedback:null,lastResult:null,picks:{},
-          eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false,
-          selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null};
+          eliminated:[],whisperUsed:0,showNotebook:false,showTutorial:false,confirmReset:false,
+          selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null,
+          trialRound:0,trialProgress:0,knockCount:1,tickerFlash:null};
       persist();render();window.scrollTo(0,0);break;}
     case "tutorial-ok":
       save.tutorialSeen=true;ui.showTutorial=false;ui.guideStep=1;ui.screen="home";persist();render();break;
@@ -1871,7 +2744,8 @@ window.__notu={getSave:function(){return save;},startRun:startRun,examine:examin
   submitDeduction:submitDeduction,chooseAction:chooseAction,ui:ui,
   interactObject:interactObject,selectItem:selectItem,openPuzzle:openPuzzle,
   puzzleStar:puzzleStar,puzzleRing:puzzleRing,puzzleRingCheck:puzzleRingCheck,puzzleRune:puzzleRune,
-  ruleCatch:ruleCatch,ruleStep:ruleStep,
+  ruleCatch:ruleCatch,ruleStep:ruleStep,puzzleSeat:puzzleSeat,puzzleSpot:puzzleSpot,puzzleShelf:puzzleShelf,
+  trialBroadcast:trialBroadcast,trialOpenDoor:trialOpenDoor,trialGrab:trialGrab,
   setPicks:function(p){ui.picks=p;}};
 persist();
 if(!save.tutorialSeen)ui.showTutorial=true;
