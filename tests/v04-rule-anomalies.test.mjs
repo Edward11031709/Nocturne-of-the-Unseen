@@ -146,8 +146,8 @@ test("v3 save migrates to v4 keeping progress, relics, research, settings defaul
   v3.cleared = { observatory: "S", belfry: "A" };
   v3.run = { id: "run-v3", zoneId: "belfry", phase: "explore", clues: ["rope"], disorder: 10, items: ["matches"], flags: {}, puzzlesSolved: [], puzzleBonus: 6 };
   const m = api.migrateSave(JSON.parse(JSON.stringify(v3)), null);
-  assert.equal(m.version, 4);
-  assert.equal(api.SAVE_VERSION, 4);
+  assert.equal(m.version, 5);
+  assert.equal(api.SAVE_VERSION, 5);
   assert.equal(m.insight, 123);
   assert.equal(m.relics.needle.appraised, true);
   assert.equal(m.companion.bond, 4);
@@ -202,7 +202,7 @@ test("achievements and ending titles", () => {
 test("v0.4 self-contained, version shown, scene art for new zones", () => {
   assert.ok(!/src\s*=\s*"https?:/i.test(html));
   assert.ok(!/href\s*=\s*"https?:/i.test(html));
-  assert.ok(html.includes("0.4.0"));
+  assert.ok(html.includes("0.5.0"));
   for (const fn of ["trainSVG", "hotelSVG", "storeSVG", "chapter-head", "ach-grid", "stream-light", "rain-line", "neon-flicker"]) {
     assert.ok(html.includes(fn), `marker ${fn}`);
   }
