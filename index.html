@@ -436,6 +436,124 @@ h1,h2{font-family:var(--serif)}
   .obtain-icon{width:112px;height:112px}
 }
 
+
+/* ===== v0.6.0 mobile-game shell, rule puzzle, IP series ===== */
+header{padding:8px 4%;position:sticky;top:0;z-index:45}
+.brand{font-size:17px}.brand small{font-size:8px}
+main{max-width:1180px;padding:16px 16px 118px}
+.footer{padding:10px;font-size:11px;opacity:.75}
+.fade-in{animation:pagein .38s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pagein{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+button{transition:transform .14s,border-color .14s,box-shadow .14s,filter .14s}
+button:active:not(:disabled){transform:scale(.96)}
+.modal-backdrop,.drawer-backdrop{backdrop-filter:blur(10px)}
+.modal,.drawer{border:1.5px solid #e3c98f88;border-radius:24px;box-shadow:0 30px 80px #000d}
+.courtyard{min-height:min(78vh,720px);border-radius:28px}
+.court-copy{padding:20px;max-width:620px}
+.court-copy h1{font-size:clamp(30px,5vw,52px)}
+.court-chars{animation:breathe 4.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.012)}}
+.sparkles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sparkles i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9b0;box-shadow:0 0 12px #e3c98f;animation:sparklefloat 5s ease-in-out infinite}
+@keyframes sparklefloat{0%,100%{transform:translateY(12px);opacity:.25}50%{transform:translateY(-22px);opacity:1}}
+.resource-bar{position:relative;z-index:4;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+.avatar-frame{display:flex;align-items:center;gap:9px;padding:5px 13px 5px 5px;border-radius:99px;background:#080a1ccc;border:1.5px solid #e3c98f88;backdrop-filter:blur(8px)}
+.avatar-face{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 50% 30%,#4a5fc0,#171a38 74%);border:2px solid #ffe9b0}
+.resource-pill{display:inline-flex;gap:6px;align-items:center;padding:7px 13px;border-radius:99px;background:#080a1cb8;border:1px solid #b9a5ff66;font-weight:800;backdrop-filter:blur(8px)}
+.resource-pill svg{width:20px;height:20px}
+.side-rail{position:absolute;right:14px;top:92px;z-index:6;display:flex;flex-direction:column;gap:10px}
+.side-btn{position:relative;width:62px;min-height:62px;border-radius:20px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;background:linear-gradient(160deg,#2c2760dd,#10142ee6);border:1.5px solid #e3c98f77;backdrop-filter:blur(8px)}
+.side-btn .sic{font-size:24px;line-height:1}
+.home-marquee{position:relative;z-index:4;overflow:hidden;border-radius:99px;border:1px solid #e3c98f66;background:#080a1cb8;padding:7px 0;margin:12px 0;max-width:560px}
+.home-marquee span{display:inline-block;white-space:nowrap;padding-left:100%;animation:homemarquee 18s linear infinite;color:#ffe9b0;font-weight:700}
+@keyframes homemarquee{to{transform:translateX(-100%)}}
+.depart-orb{position:absolute;right:22px;bottom:24px;z-index:7;width:118px;height:118px;min-height:118px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-family:var(--serif);font-size:25px;font-weight:900;color:#2a1d02;
+  background:radial-gradient(circle at 50% 28%,#fff3cf,#e3c98f 48%,#9a7434 82%);border:3px solid #ffe9b0;
+  box-shadow:0 18px 44px #000c,0 0 42px #e3c98f77,inset 0 0 0 5px #fff3cf55;animation:departpulse 2.4s ease-in-out infinite}
+.depart-orb small{font-family:var(--sans);font-size:11px;letter-spacing:.24em}
+@keyframes departpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.mascot{display:inline-flex;align-items:center;gap:9px;padding:7px 13px 7px 7px;border-radius:99px;background:#10142ed9;border:1px solid #ffe9b088;font-size:13px}
+.mascot-face{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 32%,#fff3cf,#e3c98f 58%,#8a6fd6);box-shadow:0 0 20px #e3c98f88;animation:floaty 3s ease-in-out infinite}
+.mascot-face svg{width:30px;height:30px}
+.bottom-nav{gap:1px;padding:7px 9px;border-radius:26px}
+.bottom-nav button{min-width:58px}
+.nav-depart{width:72px;height:72px;min-height:72px;margin:-30px 4px 0;border-radius:50%!important;color:#2a1d02!important;
+  background:radial-gradient(circle at 50% 28%,#fff3cf,#e3c98f 52%,#9a7434)!important;border:3px solid #ffe9b0!important;
+  box-shadow:0 14px 34px #000c,0 0 34px #e3c98f66!important;font-weight:900}
+.nav-depart .nic{font-size:25px!important}
+.chapter-map{position:relative;display:flex;align-items:center;gap:0;margin:8px 4px 14px;padding:12px 8px;overflow-x:auto}
+.map-node{position:relative;z-index:2;flex:none;width:52px;height:52px;min-height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#171a38;border:2px solid #6d5f9e}
+.map-node.done{border-color:#ffe9b0;background:radial-gradient(circle,#fff3cf,#b3924f);color:#2a1d02}
+.map-node.locked{opacity:.45}
+.map-line{flex:1 0 34px;height:3px;background:repeating-linear-gradient(90deg,#e3c98f 0 7px,transparent 7px 13px);opacity:.75}
+.zone-rail{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.zone-rail .zone-card{flex:0 0 min(340px,86vw);scroll-snap-align:start}
+.zone-card{overflow:hidden;padding:0!important}
+.zone-card .zone-art{margin:0;border:0;border-radius:0}
+.zone-card .zone-art img{height:190px}
+.zone-card .zc-body{padding:16px 18px 18px}
+.series-badge{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;border:1px solid;font-size:12px;font-weight:800;background:#080a1c99}
+.card-code{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:#cfd6ff}
+.series-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}
+.series-tabs button{flex:none;border-radius:99px;padding:8px 15px;min-height:42px}
+.series-tabs button[aria-selected="true"]{background:var(--gold-foil);color:#2a1d02;border-color:#ffe9b0;font-weight:900}
+.set-banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:18px;border:1.5px solid #e3c98f88;background:linear-gradient(120deg,#33255ecc,#10142ee6);margin:12px 0}
+.dialogue{display:flex;gap:11px;align-items:flex-end;margin:12px 0}
+.dialogue .d-face{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:25px;background:radial-gradient(circle at 50% 30%,#4a5fc0,#171a38 76%);border:2px solid #e3c98f88}
+.dialogue .d-bubble{position:relative;background:#f4eedd;color:#241e52;border-radius:18px 18px 18px 5px;padding:10px 15px;font-weight:700;box-shadow:0 10px 26px #0008}
+.dialogue .d-name{font-size:11px;letter-spacing:.16em;color:#8f6f35}
+.scene-wrap.distort{animation:distort .55s ease-in-out 3;filter:hue-rotate(-18deg) saturate(1.35)}
+@keyframes distort{0%,100%{transform:translate(0) skewX(0)}25%{transform:translate(-5px,2px) skewX(-1.2deg)}75%{transform:translate(5px,-2px) skewX(1.2deg)}}
+.rule-stage{position:relative;border-radius:20px;overflow:hidden;border:1.5px solid #e3c98f77;min-height:210px;margin:14px 0;background:#0a0d24}
+.rule-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.rule-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05060dcc,transparent 58%)}
+.replay-glyph{position:absolute;z-index:3;left:50%;top:42%;transform:translate(-50%,-50%);font-size:74px;filter:drop-shadow(0 0 26px #ffe9b0);animation:replayfloat 2.6s ease-in-out infinite}
+@keyframes replayfloat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-58%) scale(1.08)}}
+.replay-caption{position:absolute;z-index:4;left:16px;right:16px;bottom:13px;text-align:center;font-family:var(--serif);font-size:19px;color:#ffe9b0;text-shadow:0 2px 14px #000}
+.rule-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.rule-slot{min-height:118px;border:2px dashed #e3c98f88;border-radius:18px;padding:12px;background:#10142eb8;text-align:left;display:flex;flex-direction:column;gap:7px}
+.rule-slot.filled{border-style:solid;background:linear-gradient(160deg,#33255e,#141733);box-shadow:0 0 24px #e3c98f33}
+.rule-slot .slot-name{font-size:12px;letter-spacing:.22em;color:#ffe9b0}
+.rule-slot .slot-empty{color:var(--faint);font-size:13px}
+.fragment-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px;margin:12px 0}
+.fragment-card{text-align:left;min-height:86px;border-radius:16px;padding:13px 15px;line-height:1.55;background:linear-gradient(155deg,#f4eedd,#d9c9a3);color:#241e52;border:1.5px solid #e3c98f;box-shadow:0 12px 28px #0008;cursor:grab}
+.fragment-card small{display:block;color:#6d5a33;font-weight:800;letter-spacing:.14em}
+.fragment-card.selected{outline:3px solid #ffe9b0;transform:translateY(-4px) rotate(-1deg)}
+.fragment-card.used{opacity:.42;filter:grayscale(.5)}
+.clue-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px;margin:12px 0}
+.clue-card{min-height:128px;text-align:left;border-radius:16px;padding:13px;background:linear-gradient(160deg,#232a5e,#10142e);border:1.5px solid #6d5f9e}
+.clue-card .clue-icon{font-size:32px;display:block}
+.clue-card small{color:#cfd6ff}
+.action-stage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.scene-action{min-height:150px;border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+.scene-action .a-icon{font-size:44px;filter:drop-shadow(0 8px 18px #000)}
+.scene-action small{color:var(--muted)}
+.companion-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:14px 0}
+.companion-card{position:relative;text-align:center;padding:20px 14px;border-radius:20px;border:1.5px solid #554a96;background:linear-gradient(165deg,#1d2452,#0c0f26)}
+.companion-card.active{border-color:#ffe9b0;box-shadow:0 0 30px #e3c98f44}
+.companion-card.locked{opacity:.58}
+.companion-face{width:96px;height:96px;margin:6px auto;border-radius:50%;display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 32%,#3a4a9e,#10142e 76%);border:2px solid #e3c98f88}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.archive-card{padding:16px;border-radius:16px;border:1px solid #e3c98f66;background:linear-gradient(155deg,#2a2348,#10142e)}
+.archive-card.locked{opacity:.52}
+.tutorial-steps{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.tutorial-steps div{width:86px;text-align:center;font-size:13px}
+.tutorial-steps span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 6px;border-radius:50%;font-size:30px;background:radial-gradient(circle,#3a4a9e,#141733);border:2px solid #e3c98f}
+@media(max-width:760px){
+  main{padding:10px 10px 112px}
+  .courtyard{min-height:calc(100svh - 150px)}
+  .court-copy{padding:16px;max-width:78%}
+  .court-chars{width:96%}
+  .side-rail{top:78px;right:8px}.side-btn{width:54px;min-height:56px}
+  .depart-orb{width:104px;height:104px;min-height:104px;right:14px;bottom:18px;font-size:22px}
+  .rule-slots{grid-template-columns:1fr}
+  .action-stage{grid-template-columns:1fr}
+  .scene-action{min-height:104px}
+  .bottom-nav button{min-width:50px;padding:6px 7px}
+  .nav-depart{width:66px;height:66px;min-height:66px}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
@@ -445,7 +563,7 @@ h1,h2{font-family:var(--serif)}
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="petals" aria-hidden="true"></div>
-<div id="loading" aria-hidden="true"><div class="load-logo">幽玄星夜</div><div class="load-sub">NOCTURNE OF THE UNSEEN</div><div class="load-bar"><div id="loadFill"></div></div><div class="load-tip" id="loadTip"></div></div>
+<div id="loading" aria-hidden="true"><div style="font-size:54px;filter:drop-shadow(0 0 24px #e3c98f)">✦</div><div class="load-logo">幽玄星夜</div><div class="load-sub">NOCTURNE OF THE UNSEEN</div><div class="load-bar"><div id="loadFill"></div></div><div class="load-tip" id="loadTip"></div></div>
 <div class="fog" aria-hidden="true"></div>
 <header>
   <div class="brand">幽玄星夜<small>NOCTURNE OF THE UNSEEN</small></div>
@@ -465,7 +583,7 @@ h1,h2{font-family:var(--serif)}
 /* Pure game data + rules. No DOM access in this block so tests can load it directly. */
 var SAVE_KEY="notu-save-v2";
 var LEGACY_KEY="notu-proto";
-var SAVE_VERSION=5;
+var SAVE_VERSION=6;
 
 var STRINGS={
 zh:{
@@ -518,7 +636,7 @@ zh:{
   abilityEcho:"回聲視域",abilityEchoDesc:"進入領域時，自動標亮一個尚未調查的調查點。",
   abilityCalm:"靜心訓練",abilityCalmDesc:"所有失序增加量減少 25%。",
   logClear:"完成領域",logRetreat:"撤離領域",logForced:"失序爆發被迫撤離",logUnlock:"解鎖研究",logAppraise:"鑑定遺物",logCompanion:"與夥伴契約",
-  version:"版本 0.5.0 · 星雲收藏與養成",
+  version:"版本 0.6.0 · 星夜系列",
   courtyard:"星夜庭院",announcement:"異常速報",eventTitle:"午夜觀測站異常再啟",
   eventDesc:"圓頂之下星圖錯位，影子比本體慢了三秒。拾取道具、解開機關，親自驗證規則。",
   enterNow:"立即前往",navHome:"庭院",navZones:"領域",navRelics:"遺物",navCompanion:"夥伴",navResearch:"研究",navMore:"紀錄",
@@ -590,7 +708,7 @@ en:{
   abilityEcho:"Echo Sight",abilityEchoDesc:"On entering a zone, one unexamined investigation point is highlighted.",
   abilityCalm:"Stillmind Training",abilityCalmDesc:"All Disorder gains are reduced by 25%.",
   logClear:"Cleared zone",logRetreat:"Retreated from zone",logForced:"Forced out by Disorder",logUnlock:"Unlocked research",logAppraise:"Appraised relic",logCompanion:"Contracted a companion",
-  version:"Version 0.5.0 · Nebula Collection & Growth",
+  version:"Version 0.6.0 · Starlit Series",
   courtyard:"Starlit Courtyard",announcement:"ANOMALY BULLETIN",eventTitle:"The Observatory Anomaly Rekindles",
   eventDesc:"Beneath the dome the star chart slips, and shadows lag three seconds behind. Take items, solve mechanisms, test the rule yourself.",
   enterNow:"Go Now",navHome:"Courtyard",navZones:"Zones",navRelics:"Relics",navCompanion:"Companion",navResearch:"Research",navMore:"Log",
@@ -1370,7 +1488,7 @@ function defaultSave(){
   return {version:SAVE_VERSION,lang:"zh",insight:0,runs:0,bestGrade:null,
     tutorialSeen:false,
     player:{level:1,exp:0},materials:{},
-    relics:{},companion:{obtained:false,bond:0,level:0,exp:0},
+    relics:{},companion:{obtained:false,bond:0,level:0,exp:0},companions:{},activeCompanion:"guide",archiveSeen:{},
     abilities:{},equippedRelic:null,
     cleared:{},log:[],settledRuns:[],run:null,achievements:{},
     commissions:{date:null,items:[]},login:{lastDate:null,streak:0,claimedDate:null},
@@ -1381,7 +1499,7 @@ function defaultSave(){
 function migrateSave(raw,legacyRaw){
   var s=defaultSave();
   if(raw&&typeof raw==="object"){
-    if(raw.version===SAVE_VERSION||raw.version===4||raw.version===3||raw.version===2){
+    if(raw.version===SAVE_VERSION||raw.version===5||raw.version===4||raw.version===3||raw.version===2){
       for(var k in s){if(raw[k]!==undefined)s[k]=raw[k];}
       s.version=SAVE_VERSION;
       if(!s.audio)s.audio={muted:false,volume:0.7};
@@ -1437,6 +1555,14 @@ function disorderGain(save,base,opts){
     if(opts.puzzle&&save.equippedRelic==="endlessTicket")gain*=half;
     if(opts.enter&&save.equippedRelic==="shadowReceipt")gain*=half;
     if(opts.trial&&save.abilities&&save.abilities.earplug)gain*=0.5;
+    var activeId=save.activeCompanion||"guide";
+    var activeState=save.companions&&save.companions[activeId];
+    if(activeState&&activeState.obtained){
+      if(activeId==="ticketCat"&&opts.puzzle)gain*=0.7;
+      if(activeId==="mistFox"&&opts.trial)gain*=0.7;
+      if(activeId==="storeShadow"&&opts.enter)gain*=0.8;
+    }
+    gain*=seriesSetBonus(save).multiplier;
   }
   return Math.round(gain);
 }
@@ -1500,9 +1626,20 @@ function settleRun(save,run,outcome){
     var prev=save.cleared[run.zoneId];
     if(!prev||GRADE_RANK[grade]>GRADE_RANK[prev])save.cleared[run.zoneId]=grade;
     if(!save.bestGrade||GRADE_RANK[grade]>GRADE_RANK[save.bestGrade])save.bestGrade=grade;
-    if(zone.companion&&!save.companion.obtained&&(run.deductionScore===3||outcome.actionId==="enter")){
-      save.companion={obtained:true,bond:1,level:1,exp:0};newCompanion=true;
-      rewards.unshift({kind:"companion",id:"guide",isNew:true});
+    var zoneCompanionId=zone.companionId||(zone.companion?"guide":null);
+    if(zoneCompanionId&&(run.deductionScore>=2||outcome.actionId==="enter")){
+      var obtainedNow=obtainCompanion(save,zoneCompanionId);
+      if(obtainedNow){
+        newCompanion=true;
+        rewards.unshift({kind:"companion",id:zoneCompanionId,isNew:true});
+      }
+    }
+    var activeState=save.companions&&save.companions[save.activeCompanion||"guide"];
+    if(activeState&&activeState.obtained){
+      activeState.bond=(activeState.bond||0)+1;
+      companionLevelUps=gainExpInto(activeState,Math.round(expGain*0.8));
+      if((save.activeCompanion||"guide")==="guide")save.companion=activeState;
+      rewards.push({kind:"companionExp",amount:Math.round(expGain*0.8)});
     }else if(save.companion.obtained){
       save.companion.bond+=1;
       companionLevelUps=gainExpInto(save.companion,Math.round(expGain*0.8));
@@ -1522,6 +1659,13 @@ function settleRun(save,run,outcome){
     newAchievements:newAchievements,ending:endingTitle(save)};
 }
 /* ===== v0.5.0 collection & growth (pure logic) ===== */
+
+/* v0.6 research rule: a relic is a new verb, not just a number. */
+RELICS.needle.verb={zh:"照出慢一拍的影子",en:"Reveal shadows that lag a beat"};
+RELICS.bellcore.verb={zh:"把鐘聲看成波紋",en:"See bell tones as ripples"};
+RELICS.endlessTicket.verb={zh:"聽懂不存在的廣播",en:"Hear broadcasts that do not exist"};
+RELICS.floorKeycard.verb={zh:"敲出牆後的回音",en:"Knock echoes out of walls"};
+RELICS.shadowReceipt.verb={zh:"看見影子的購買紀錄",en:"Read what shadows have bought"};
 var MATERIALS={
   stardust:{rarity:"R",nameKey:"matStardust",descKey:"matStardustDesc",srcKey:"srcObservatory"},
   mistCrystal:{rarity:"SR",nameKey:"matMistCrystal",descKey:"matMistCrystalDesc",srcKey:"srcBelfry"},
@@ -1561,6 +1705,8 @@ function ensureGrowth(save){
   if(!save.commissions)save.commissions={date:null,items:[]};
   if(!save.login)save.login={lastDate:null,streak:0,claimedDate:null};
   if(!save.daily)save.daily={date:null,clears:0,puzzles:0,craft:0,clues:0};
+  ensureCompanions(save);
+  if(!save.archiveSeen)save.archiveSeen={};
   return save;
 }
 function equippedEnhance(save){
@@ -1602,6 +1748,11 @@ function investigationPower(save){
     if(r&&r.obtained)power+=(RELICS[id].rarity==="SSR"?60:40)+(r.enhance||0)*15;
   });
   power+=Object.keys(save.abilities||{}).filter(function(id){return save.abilities[id];}).length*20;
+  if(save.companions)Object.keys(save.companions).forEach(function(id){
+    var c=save.companions[id];
+    if(c&&c.obtained&&id!=="guide")power+=(c.level||1)*8+(c.bond||0)*3;
+  });
+  power+=seriesSetBonus(save).power;
   return power;
 }
 function recommendedPower(zone){return 40+(zone.difficulty||1)*70;}
@@ -1701,6 +1852,242 @@ function collectionRate(save){
     +Object.keys(MATERIALS).filter(function(id){return (save.materials[id]||0)>0;}).length;
   return {got:got,total:total,pct:total?Math.round(got/total*100):0};
 }
+
+/* ===== v0.6.0 IP series, companions, rule puzzle (pure logic) ===== */
+var SERIES={
+  starwatch:{icon:"✦",color:"#7aa2ff",totem:"☾✦",
+    name:{zh:"星夜觀測系列",en:"Starwatch Series"},
+    tagline:{zh:"鐘塔與星圖",en:"Clock tower & star charts"}},
+  train:{icon:"🚂",color:"#54d8c2",totem:"🎫☾",
+    name:{zh:"午夜列車系列",en:"Midnight Train Series"},
+    tagline:{zh:"不要回應廣播",en:"Never answer the broadcast"}},
+  hotel:{icon:"🌧",color:"#ff8fb8",totem:"🚪☾",
+    name:{zh:"雨夜旅館系列",en:"Rainy Hotel Series"},
+    tagline:{zh:"第三下才開門",en:"Open on the third knock"}},
+  store:{icon:"🏪",color:"#8fe388",totem:"👥☾",
+    name:{zh:"深夜商店系列",en:"Late-Night Store Series"},
+    tagline:{zh:"紅牌不要買",en:"Never buy red tags"}}
+};
+var RELIC_SERIES={needle:["starwatch","NT-001"],bellcore:["starwatch","NT-002"],
+  endlessTicket:["train","NT-101"],floorKeycard:["hotel","NT-201"],shadowReceipt:["store","NT-301"]};
+Object.keys(RELIC_SERIES).forEach(function(id){
+  if(RELICS[id]){RELICS[id].series=RELIC_SERIES[id][0];RELICS[id].code=RELIC_SERIES[id][1];}
+});
+var MATERIAL_SERIES={stardust:["starwatch","NT-M001"],mistCrystal:["starwatch","NT-M002"],
+  oldTicket:["train","NT-M101"],moonShard:["hotel","NT-M201"],shadowInk:["store","NT-M301"],
+  starCore:["starwatch","NT-M003"]};
+Object.keys(MATERIAL_SERIES).forEach(function(id){
+  if(MATERIALS[id]){MATERIALS[id].series=MATERIAL_SERIES[id][0];MATERIALS[id].code=MATERIAL_SERIES[id][1];}
+});
+var COMPANIONS={
+  guide:{id:"guide",icon:"✧",rarity:"SSR",series:"starwatch",code:"NT-C001",color:"#b9a5ff",
+    name:{zh:"無聲引路者",en:"The Silent Guide"},
+    personality:{zh:"不說話，只搖頭。",en:"Silent. Shakes its head."},
+    desc:{zh:"提燈的影子，陪你看懂規則。",en:"A lantern-bearing shadow who reads rules with you."},
+    effect:{zh:"規則拼圖可低語排除碎片；失序 −15%。",en:"Whispers to remove a wrong fragment; Disorder −15%."},
+    source:{zh:"午夜觀測站",en:"Midnight Observatory"}},
+  ticketCat:{id:"ticketCat",icon:"🐈‍⬛",rarity:"SR",series:"train",code:"NT-C101",color:"#54d8c2",
+    name:{zh:"票根貓・阿剪",en:"Stub the Ticket Cat"},
+    personality:{zh:"愛睡行李架，討厭廣播。",en:"Sleeps on luggage racks. Hates broadcasts."},
+    desc:{zh:"尾巴捲著舊票根的黑貓。",en:"A black cat with an old stub curled in its tail."},
+    effect:{zh:"同行時，機關錯誤失序 −30%。",en:"Mechanism-mistake Disorder −30%."},
+    source:{zh:"午夜列車",en:"Midnight Train"}},
+  mistFox:{id:"mistFox",icon:"🦊",rarity:"SR",series:"hotel",code:"NT-C201",color:"#ff8fb8",
+    name:{zh:"霧鈴狐・小滿",en:"Xiaoman the Mist Fox"},
+    personality:{zh:"聽得見不存在的敲門。",en:"Hears knocks that do not exist."},
+    desc:{zh:"頸間霧鈴只在危險時響。",en:"Its mist bell rings only near danger."},
+    effect:{zh:"同行時，規則試煉失敗失序 −30%。",en:"Rule-Trial failure Disorder −30%."},
+    source:{zh:"雨夜旅館",en:"Rainy-Night Hotel"}},
+  storeShadow:{id:"storeShadow",icon:"👤",rarity:"SR",series:"store",code:"NT-C301",color:"#8fe388",
+    name:{zh:"夜班小影",en:"Little Shadow, Night Shift"},
+    personality:{zh:"準時打卡，從不看鏡子。",en:"Always on time. Never checks mirrors."},
+    desc:{zh:"便利商店最小的夜班店員。",en:"The store's smallest night-shift clerk."},
+    effect:{zh:"同行時，深入行動失序 −20%。",en:"High-risk 'enter' Disorder −20%."},
+    source:{zh:"深夜便利商店",en:"Late-Night Convenience Store"}}
+};
+var MASCOT={id:"hoshimochi",icon:"✦",code:"NT-MASCOT-001",series:"starwatch",
+  name:{zh:"星糰",en:"Hoshimochi"},
+  line:{zh:"星屑糰子，負責發光。",en:"A stardust mochi. It glows."}};
+ZONES.forEach(function(z){
+  z.series=z.id==="train"?"train":z.id==="hotel"?"hotel":z.id==="store"?"store":"starwatch";
+  z.companionId=z.id==="observatory"?"guide":z.id==="train"?"ticketCat":z.id==="hotel"?"mistFox":z.id==="store"?"storeShadow":null;
+});
+function ensureCompanions(save){
+  if(!save.companions||typeof save.companions!=="object")save.companions={};
+  Object.keys(COMPANIONS).forEach(function(id){
+    if(!save.companions[id])save.companions[id]={obtained:false,bond:0,level:0,exp:0};
+    var c=save.companions[id];
+    if(typeof c.bond!=="number")c.bond=0;
+    if(typeof c.level!=="number")c.level=c.obtained?1:0;
+    if(typeof c.exp!=="number")c.exp=0;
+  });
+  if(save.companion&&save.companion.obtained&&!save.companions.guide.obtained){
+    save.companions.guide={obtained:true,bond:save.companion.bond||1,
+      level:save.companion.level||1,exp:save.companion.exp||0};
+  }
+  if(save.companions.guide.obtained)save.companion=save.companions.guide;
+  if(!save.activeCompanion||!COMPANIONS[save.activeCompanion])save.activeCompanion="guide";
+  return save.companions;
+}
+function obtainCompanion(save,id){
+  ensureCompanions(save);
+  if(!COMPANIONS[id]||save.companions[id].obtained)return false;
+  save.companions[id]={obtained:true,bond:1,level:1,exp:0};
+  if(id==="guide")save.companion=save.companions.guide;
+  if(!save.companions[save.activeCompanion]||!save.companions[save.activeCompanion].obtained)
+    save.activeCompanion=id;
+  return true;
+}
+function seriesItems(seriesId){
+  var items=[];
+  Object.keys(RELICS).forEach(function(id){if(RELICS[id].series===seriesId)items.push({kind:"relic",id:id,code:RELICS[id].code});});
+  Object.keys(MATERIALS).forEach(function(id){if(MATERIALS[id].series===seriesId)items.push({kind:"material",id:id,code:MATERIALS[id].code});});
+  Object.keys(COMPANIONS).forEach(function(id){if(COMPANIONS[id].series===seriesId)items.push({kind:"companion",id:id,code:COMPANIONS[id].code});});
+  return items;
+}
+function seriesProgress(save,seriesId){
+  ensureGrowth(save);
+  var items=seriesItems(seriesId);
+  var got=items.filter(function(it){
+    if(it.kind==="relic")return !!(save.relics[it.id]&&save.relics[it.id].obtained);
+    if(it.kind==="material")return (save.materials[it.id]||0)>0;
+    return !!(save.companions[it.id]&&save.companions[it.id].obtained);
+  }).length;
+  return {got:got,total:items.length,pct:items.length?Math.round(got/items.length*100):0,
+    complete:items.length>0&&got===items.length};
+}
+function seriesSetBonus(save){
+  if(!save||!save.equippedRelic||!RELICS[save.equippedRelic])
+    return {multiplier:1,power:0,seriesId:null,got:0,total:0,complete:false};
+  var seriesId=RELICS[save.equippedRelic].series;
+  var prog=seriesProgress(save,seriesId);
+  if(prog.complete)return {multiplier:0.9,power:80,seriesId:seriesId,got:prog.got,total:prog.total,complete:true};
+  if(prog.got>=2)return {multiplier:0.95,power:35,seriesId:seriesId,got:prog.got,total:prog.total,complete:false};
+  return {multiplier:1,power:0,seriesId:seriesId,got:prog.got,total:prog.total,complete:false};
+}
+var RULE_PUZZLE_SLOTS=["rule","evidence","action"];
+function rulePuzzleReplay(zoneId,score){
+  var kinds={observatory:"shadow-rewind",belfry:"bell-wave",train:"broadcast-text",
+    hotel:"knock-echo",store:"shadow-sweep"};
+  return {kind:kinds[zoneId]||"anomaly-echo",score:score||0,
+    state:score===3?"revealed":score===2?"unstable":"distorted"};
+}
+var DIALOGUE={
+  observatory:{enter:{zh:"影子慢了三秒。跟上。",en:"Shadows lag three seconds. Keep up."},
+    clue:{zh:"記下它，別盯著看。",en:"Note it. Don't stare."},
+    rule:{zh:"把碎片拼回去。",en:"Put the fragments back."},
+    fail:{zh:"退後！它看見你了。",en:"Back! It saw you."}},
+  belfry:{enter:{zh:"鐘聲先到，人後到。",en:"The toll arrives before the strike."},
+    clue:{zh:"數心跳，別數拍子。",en:"Count heartbeats, not beats."},
+    rule:{zh:"霧裡有東西在重演。",en:"Something replays in the mist."},
+    fail:{zh:"別動——我拉你回來。",en:"Freeze — I'll pull you back."}},
+  train:{enter:{zh:"廣播叫名，不要回頭。",en:"If called, don't turn around."},
+    clue:{zh:"票根在變，快記下。",en:"The stub is changing. Note it."},
+    rule:{zh:"車廂在重演那一站。",en:"The carriage replays that stop."},
+    fail:{zh:"低頭！查票員來了。",en:"Head down! Conductor coming."}},
+  hotel:{enter:{zh:"先數敲門，再開門。",en:"Count knocks before opening."},
+    clue:{zh:"腳印停在 404。",en:"Footprints stop at 404."},
+    rule:{zh:"走廊在重演雨夜。",en:"The hall replays the rainy night."},
+    fail:{zh:"關門！那不是人敲的。",en:"Shut it! That wasn't human."}},
+  store:{enter:{zh:"紅牌的，別碰。",en:"Red tags: don't touch."},
+    clue:{zh:"監視器裡只有影子。",en:"Only a shadow on CCTV."},
+    rule:{zh:"影子在重演夜班。",en:"The shadow replays its shift."},
+    fail:{zh:"別看它，跟我走。",en:"Don't look. Follow me."}}
+};
+function dialogueLine(zoneId,moment){
+  var d=DIALOGUE[zoneId]||DIALOGUE.observatory;
+  return d[moment]||d.enter;
+}
+var ARCHIVE_FRAGMENTS={
+  observatory:{code:"NT-A001",title:{zh:"值班紀錄・殘頁",en:"Duty Log Fragment"},
+    text:{zh:"最後一欄寫著來訪者的名字，墨水還沒乾。",en:"The last entry bears the visitor's name. The ink is still wet."}},
+  belfry:{code:"NT-A002",title:{zh:"聖歌譜・註記",en:"Hymn Marginalia"},
+    text:{zh:"「鐘聲先於敲擊時，數心跳。」",en:"'When the toll precedes the strike, count heartbeats.'"}},
+  train:{code:"NT-A101",title:{zh:"路線圖小字",en:"Route Map Fine Print"},
+    text:{zh:"「回應廣播者，視同到站。」",en:"'Responding to the broadcast counts as arrival.'"}},
+  hotel:{code:"NT-A201",title:{zh:"櫃台紙條",en:"Front-Desk Note"},
+    text:{zh:"「聽見敲門，先數，再開。」",en:"'When knocking comes, count first. Then open.'"}},
+  store:{code:"NT-A301",title:{zh:"夜班守則",en:"Night-Shift Rules"},
+    text:{zh:"「價格變紅時，不要結帳。」",en:"'When prices turn red, do not check out.'"}}
+};
+function archiveUnlocked(save,zoneId){return !!(save&&save.cleared&&save.cleared[zoneId]);}
+Object.assign(STRINGS.zh,{
+  heroDesc:"調查異常，拼回規則，帶回遺物。",
+  howToBody:"點物件、拿道具、拼規則。就這樣。",
+  tutorialBody:"點燈、拿道具、出發。30 秒上手。",
+  tutorialOk:"出發！",baseDesc:"選領域，帶回遺物。",
+  eventDesc:"影子慢了三秒。去看看。",
+  deduceTitle:"規則拼圖",deduceDesc:"把碎片拖進槽裡，看場景重演。",
+  slotRule:"規則",slotEvidence:"證據",slotAction:"行動",
+  submitDeduction:"重演規則",pickAll:"先把三塊碎片放好。",
+  deductionCorrect:"規則顯形了。",deductionPartial:"差一點，場景晃了一下。",
+  deductionWrong:"場景扭曲——它注意到你了。",
+  actionTitle:"現在怎麼做？",actionDesc:"直接選一個行動。",
+  forcedBody:"結界把你拉回來了。獎勵減半。",
+  retreatBody:"你退回庭院。線索還在。",
+  commissionsDesc:"每天 3 個，領材料與洞察。",
+  settingsVisualDesc:"聲音事件都有跑馬燈提醒。",
+  settingsVibrationDesc:"危險時震動提醒。",
+  saveNote:"存檔 v6，保存在此瀏覽器。舊存檔自動遷移。",
+  version:"版本 0.6.0 · 星夜系列",
+  depart:"出發",continueShort:"繼續",announcementTicker:"異常速報：星夜庭院開放調查 · 每日委託已刷新 · 靜音也能玩",
+  series:"系列",allSeries:"全部",setBonus:"套裝效果",setComplete:"系列集齊！",
+  seriesProgress:"系列進度",companionRoster:"夥伴陣容",activeCompanion:"同行中",
+  setActive:"設為同行",mascotLine:"星糰：發光中，別迷路喔。",tryNow:"立即試用",newVerb:"新動詞",distortionNear:"異變最強烈的是",
+  archive:"檔案碎片",archiveLocked:"通關後解鎖",rulePuzzle:"規則拼圖",
+  rulePuzzleHint:"點碎片，再點槽位；也可拖曳。",
+  replay:"場景重演",fragment:"碎片",placeFragment:"放這裡",clearSlot:"清空",
+  sceneAction:"場景行動",partnerHint:"夥伴提示",obtainSeries:"系列進度",
+  swipeHint:"左右滑動選領域",chapterMap:"章節地圖",personality:"個性",
+  companionSkill:"協同技能",lockedCompanion:"尚未契約",clueCard:"線索卡",
+  tapClue:"點卡片看短句",distortion:"異常扭曲",partnerRescue:"夥伴拉你退開！",
+  homeEvent:"今日異常",dailyShort:"委託",loginShort:"登入",codexShort:"圖鑑",
+  achievementsShort:"成就",guideWhisper:"低語排除",guideWhisperUsed:"已低語",
+  notebookTitle:"線索卡牆",notebookEmpty:"還沒有線索卡。點場景發光處。",
+  notebook:"線索卡",deduce:"拼規則",phaseDeduce:"規則拼圖",phaseAction:"行動",
+  researchDesc:"解鎖新探索方式。",companionEmpty:"尚未契約。去領域裡遇見牠們。",
+  relicEmpty:"還沒有遺物。完成探索帶回來。",
+  logEmpty:"還沒有紀錄。先出發一次吧。"
+});
+Object.assign(STRINGS.en,{
+  heroDesc:"Investigate anomalies. Piece rules back together. Bring relics home.",
+  howToBody:"Tap objects. Use items. Piece the rule together.",
+  tutorialBody:"Light the lamp, take an item, head out. 30 seconds.",
+  tutorialOk:"Let's go!",baseDesc:"Pick a zone. Bring relics home.",
+  eventDesc:"Shadows lag three seconds. Go see.",
+  deduceTitle:"Rule Puzzle",deduceDesc:"Drop fragments into slots. Watch the scene replay.",
+  slotRule:"Rule",slotEvidence:"Evidence",slotAction:"Action",
+  submitDeduction:"Replay the Rule",pickAll:"Place all three fragments first.",
+  deductionCorrect:"The rule stands revealed.",deductionPartial:"Close — the scene shudders.",
+  deductionWrong:"The scene distorts. It noticed you.",
+  actionTitle:"What now?",actionDesc:"Pick an action in the scene.",
+  forcedBody:"The ward dragged you back. Rewards halved.",
+  retreatBody:"You return to the courtyard. Clues kept.",
+  commissionsDesc:"Three a day. Materials and Insight.",
+  settingsVisualDesc:"Every sound event gets a ticker cue.",
+  settingsVibrationDesc:"Vibrates on danger.",
+  saveNote:"Save v6, stored in this browser. Old saves migrate automatically.",
+  version:"Version 0.6.0 · Starlit Series",
+  depart:"Depart",continueShort:"Continue",announcementTicker:"Bulletin: courtyard open · daily commissions refreshed · fully playable muted",
+  series:"Series",allSeries:"All",setBonus:"Set bonus",setComplete:"Series complete!",
+  seriesProgress:"Series progress",companionRoster:"Companion Roster",activeCompanion:"Active",
+  setActive:"Set active",mascotLine:"Hoshimochi: glowing. Don't get lost.",tryNow:"Try it now",newVerb:"New verb",distortionNear:"The distortion is strongest at",
+  archive:"Archive Fragments",archiveLocked:"Clear the zone to unlock",rulePuzzle:"Rule Puzzle",
+  rulePuzzleHint:"Tap a fragment, then a slot — or drag it.",
+  replay:"Scene Replay",fragment:"Fragment",placeFragment:"Drop here",clearSlot:"Clear",
+  sceneAction:"Scene Action",partnerHint:"Partner hint",obtainSeries:"Series progress",
+  swipeHint:"Swipe to choose a zone",chapterMap:"Chapter Map",personality:"Personality",
+  companionSkill:"Support skill",lockedCompanion:"Not contracted yet",clueCard:"Clue Card",
+  tapClue:"Tap a card for its line",distortion:"Anomaly distortion",partnerRescue:"Your partner pulls you back!",
+  homeEvent:"Today's Anomaly",dailyShort:"Quests",loginShort:"Login",codexShort:"Codex",
+  achievementsShort:"Feats",guideWhisper:"Whisper",guideWhisperUsed:"Whispered",
+  notebookTitle:"Clue Card Wall",notebookEmpty:"No clue cards yet. Tap glowing spots.",
+  notebook:"Clue Cards",deduce:"Piece the Rule",phaseDeduce:"Rule Puzzle",phaseAction:"Action",
+  researchDesc:"Unlock new ways to explore.",companionEmpty:"No contracts yet. Meet them in the zones.",
+  relicEmpty:"No relics yet. Clear a zone and bring one home.",
+  logEmpty:"No log yet. Head out once first."
+});
+
 /*PURE-LOGIC-END*/
 
 /* v0.5.0 original AI-generated art, embedded for itch.io self-containment.
@@ -2065,7 +2452,7 @@ var save=loadSave();
 if(save.run)ensureRunFields(save.run);
 var ui={screen:save.run?"scene":"home",tab:"zones",feedback:null,lastResult:null,
         picks:{},eliminated:[],whisperUsed:0,showNotebook:false,showTutorial:false,confirmReset:false,
-        selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null,
+        selectedItem:null,puzzle:null,guideStep:0,codexSeries:"all",selectedFragment:null,openClue:null,distort:false,replayScore:null,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null,
         trialRound:0,trialProgress:0,knockCount:1,tickerFlash:null,obtainQueue:[]};
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function t(k){return (STRINGS[save.lang]&&STRINGS[save.lang][k])||STRINGS.zh[k]||k;}
@@ -2186,6 +2573,10 @@ var ICON_PATHS={
   moonShard:'<path d="M64 12 a38 38 0 1 0 24 52 A30 30 0 0 1 64 12Z" fill="#f2e7c9"/><path d="M72 20 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z" fill="#e3c98f"/>',
   shadowInk:'<path d="M38 34 h24 l6 44 a8 8 0 0 1-8 9 H40 a8 8 0 0 1-8-9Z" fill="#1d1740" stroke="#b9a5ff" stroke-width="3"/><rect x="42" y="18" width="16" height="16" rx="3" fill="#e3c98f"/><ellipse cx="50" cy="66" rx="13" ry="9" fill="#6d5bb5"/>',
   starCore:'<circle cx="50" cy="50" r="17" fill="#ffe9b0"/><circle cx="50" cy="50" r="27" fill="none" stroke="#e3c98f" stroke-width="3" stroke-dasharray="6 7"/><path d="M50 6 v14 M50 80 v14 M6 50 h14 M80 50 h14" stroke="#e3c98f" stroke-width="4" stroke-linecap="round"/>',
+  ticketCat:'<circle cx="50" cy="56" r="30" fill="#182038" stroke="#54d8c2" stroke-width="3"/><path d="M28 38 L22 14 L44 28 M72 38 L78 14 L56 28" fill="#182038" stroke="#54d8c2" stroke-width="3"/><circle cx="39" cy="54" r="4" fill="#ffe9b0"/><circle cx="61" cy="54" r="4" fill="#ffe9b0"/><path d="M44 68 q6 5 12 0" stroke="#54d8c2" stroke-width="3" fill="none"/>',
+  mistFox:'<path d="M24 18 L42 34 Q50 28 58 34 L76 18 L70 52 Q64 82 50 90 Q36 82 30 52Z" fill="#f2a7c3"/><path d="M36 58 Q50 70 64 58 L50 90Z" fill="#fff3f7"/><circle cx="39" cy="48" r="4" fill="#241e52"/><circle cx="61" cy="48" r="4" fill="#241e52"/><circle cx="50" cy="84" r="7" fill="#e3c98f"/>',
+  storeShadow:'<ellipse cx="50" cy="88" rx="30" ry="7" fill="#05060d"/><path d="M50 10 a20 20 0 1 1 0 40 a20 20 0 0 1 0-40Z" fill="#20264a"/><path d="M24 92 q6-38 26-42 q20 4 26 42Z" fill="#141733" stroke="#8fe388" stroke-width="3"/><circle cx="42" cy="30" r="3" fill="#d8ffe9"/><circle cx="58" cy="30" r="3" fill="#d8ffe9"/>',
+  hoshimochi:'<circle cx="50" cy="54" r="34" fill="#fff3cf"/><circle cx="38" cy="50" r="4" fill="#241e52"/><circle cx="62" cy="50" r="4" fill="#241e52"/><path d="M42 64 q8 7 16 0" stroke="#8f6f35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 4 l4 14 14 4 -14 4 -4 14 -4-14 -14-4 14-4Z" fill="#e3c98f"/>',
   guide:'<path d="M50 10 a17 17 0 1 1 0 34 a17 17 0 0 1 0-34Z" fill="#cfc2ff"/><path d="M28 92 q4-34 22-38 q18 4 22 38Z" fill="#3a2f6e"/><rect x="66" y="52" width="15" height="20" rx="4" fill="#e3c98f"/><circle cx="73" cy="62" r="5" fill="#fff3cf"/>',
   insight:'<path d="M50 8 l9 33 33 9 -33 9 -9 33 -9-33 -33-9 33-9Z" fill="#e3c98f"/>',
   exp:'<path d="M50 88 V34 M50 34 q-20 2-26-18 q20-2 26 12 q6-14 26-12 q-6 20-26 18Z" fill="#9fe8c0"/>'
@@ -2195,13 +2586,37 @@ function iconSVG(id){
 }
 function rarityStars(rarity){return rarity==="SSR"?"★★★★★":rarity==="SR"?"★★★★":"★★★";}
 
+
+function mascotHTML(){
+  return '<span class="mascot"><span class="mascot-face">'+iconSVG("hoshimochi")+'</span>'
+    +'<span><b>'+esc(L(MASCOT.name))+'</b> · '+t("mascotLine")+'</span></span>';
+}
+function seriesBadgeHTML(seriesId,code){
+  var sr=SERIES[seriesId];if(!sr)return "";
+  return '<span class="series-badge" style="color:'+sr.color+';border-color:'+sr.color+'">'
+    +sr.icon+" "+esc(L(sr.name))+(code?' <span class="card-code">'+code+'</span>':"")+'</span>';
+}
+function dialogueHTML(zoneId,moment){
+  var active=COMPANIONS[save.activeCompanion||"guide"]||COMPANION;
+  var state=save.companions&&save.companions[active.id];
+  var face=state&&state.obtained?active.icon:"✦";
+  var name=state&&state.obtained?L(active.name):L(MASCOT.name);
+  return '<div class="dialogue"><div class="d-face" aria-hidden="true">'+face+'</div>'
+    +'<div class="d-bubble"><div class="d-name">'+esc(name)+'</div>'+esc(L(dialogueLine(zoneId,moment)))+'</div></div>';
+}
+function sparklesHTML(){
+  var out='<div class="sparkles" aria-hidden="true">';
+  for(var i=0;i<22;i++)out+='<i style="left:'+((i*43)%96)+'%;top:'+((i*29)%82)+'%;animation-delay:-'+(i%7)+'s"></i>';
+  return out+'</div>';
+}
+
 /* ---------- shared fragments ---------- */
 function statsHTML(){
   return '<div class="stats">'
     +'<div class="stat"><span>'+t("insight")+'</span><b>✦ '+save.insight+'</b></div>'
     +'<div class="stat"><span>'+t("expeditions")+'</span><b>'+save.runs+'</b></div>'
     +'<div class="stat"><span>'+t("bestGrade")+'</span><b>'+(save.bestGrade||t("none"))+'</b></div>'
-    +'<div class="stat"><span>'+t("version")+'</span><b>0.5.0</b></div></div>';
+    +'<div class="stat"><span>'+t("version")+'</span><b>0.6.0</b></div></div>';
 }
 function hudHTML(){
   var r=run(),z=zone();
@@ -2233,7 +2648,7 @@ function hudPillsHTML(){
     +'<span class="hud-pill"><span class="ic">✦</span>'+t("insight")+" "+save.insight+'</span>'
     +'<span class="hud-pill"><span class="ic">◷</span>'+t("expeditions")+" "+save.runs+'</span>'
     +'<span class="hud-pill"><span class="ic">♛</span>'+t("bestGrade")+" "+(save.bestGrade||t("none"))+'</span>'
-    +'<span class="hud-pill"><span class="ic">v</span>0.5.0</span></div>';
+    +'<span class="hud-pill"><span class="ic">v</span>0.6.0</span></div>';
 }
 function loginBannerHTML(){
   var st=loginStatus(save,null);
@@ -2267,27 +2682,38 @@ function coachHTML(){
     +'<button class="small ghost" data-action="guide-skip">'+t("skipGuide")+'</button></div>';
 }
 function renderHome(){
-  var cont=run()?'<button class="gold-btn" data-action="continue">'+t("continueExpedition")+' →</button>':"";
-  var firstZone=ZONES.filter(function(z){return zoneUnlocked(save,z.id)&&!save.cleared[z.id];})[0]||ZONES[0];
-  return '<section class="courtyard fade-in"><img class="home-bg" src="'+ART.home+'" alt="">'
-    +'<div class="court-copy"><div class="eyebrow">'+t("eyebrow")+" · "+t("courtyard")+'</div>'
+  var nextZone=run()?zone():(ZONES.filter(function(z){return zoneUnlocked(save,z.id)&&!save.cleared[z.id];})[0]||ZONES[0]);
+  var login=loginStatus(save,null);
+  var commissionReady=save.commissions.items.some(function(x){
+    return !x.claimed&&commissionProgress(save,x.id,null)>=commissionDef(x.id).target;});
+  var unappraised=Object.keys(save.relics).some(function(id){return save.relics[id].obtained&&!save.relics[id].appraised;});
+  function side(action,tab,icon,label,dot){
+    return '<button class="side-btn" data-action="'+action+'"'+(tab?' data-tab="'+tab+'"':"")+' aria-label="'+esc(label)+'">'
+      +'<span class="sic">'+icon+'</span>'+label+(dot?'<span class="red-dot"></span>':"")+'</button>';
+  }
+  return '<section class="courtyard fade-in"><img class="home-bg" src="'+ART.home+'" alt="">'+sparklesHTML()
+    +'<div class="court-copy"><div class="resource-bar">'
+    +'<span class="avatar-frame"><span class="avatar-face">🏮</span><span><b>Lv.'+save.player.level+'</b><br><small>'+t("investigatorLevel")+'</small></span></span>'
+    +'<span class="resource-pill">'+iconSVG("insight")+" "+save.insight+'</span>'
+    +'<span class="resource-pill">'+iconSVG("stardust")+" "+(save.materials.stardust||0)+'</span>'
+    +'<span class="resource-pill">⚔ '+investigationPower(save)+'</span></div>'
+    +'<div class="eyebrow">'+t("eyebrow")+'</div>'
     +'<h1>'+t("heroTitle")+'<small>NOCTURNE OF THE UNSEEN</small></h1>'
-    +hudPillsHTML()
     +'<p class="muted" style="text-shadow:0 2px 10px #000">'+t("heroDesc")+'</p>'
-    +'<div class="row"><button class="gold-btn'+(ui.guideStep===1?" guide-ring":"")+'" data-action="enter" data-zone="'+firstZone.id+'">'
-    +t("enterNow")+"："+esc(L(firstZone.name))+' →</button>'+cont
-    +'<button class="primary" data-action="base">'+t("enterBase")+'</button></div></div>'
-    +'<div class="court-chars"><img src="'+ART.chars+'" alt=""></div></section>'
-    +loginBannerHTML()+coachHTML()
-    +'<section class="announce"><div class="eyebrow">📣 '+t("announcement")+'</div>'
-    +'<h3>'+esc(L(firstZone.name))+'</h3><p class="muted" style="margin:4px 0">'+esc(L(firstZone.desc))+'</p>'
-    +'<div class="row"><button class="small gold-btn" data-action="enter" data-zone="'+firstZone.id+'">'+t("enterNow")+' →</button>'
-    +'<span class="faint">'+t("howTo")+'：'+t("howToBody")+'</span></div></section>'
-    +commissionsHTML(true)
-    +renderZones()
-    +'<section class="grid" style="margin-top:14px">'+t("features").map(function(f,i){
-        return '<article class="card"><div class="eyebrow">✦ 0'+(i+1)+'</div><h3>'+esc(f)+'</h3><p>'+esc(t("featuresDesc")[i])+'</p></article>';
-      }).join("")+'</section>';
+    +'<div class="home-marquee" aria-label="'+esc(t("announcement"))+'"><span>📣 '+t("announcementTicker")+'</span></div>'
+    +mascotHTML()
+    +'<div style="margin-top:14px">'+levelBarHTML()+'</div></div>'
+    +'<div class="court-chars"><img src="'+ART.chars+'" alt=""></div>'
+    +'<div class="side-rail">'
+    +side(login.claimable?"claim-login":"nav-tab",login.claimable?null:"commissions","🎁",t("loginShort"),login.claimable)
+    +side("nav-tab","commissions","📜",t("dailyShort"),commissionReady)
+    +side("nav-tab","relics","📖",t("codexShort"),unappraised)
+    +side("nav-tab","log","🏆",t("achievementsShort"),false)
+    +'</div>'
+    +'<button class="depart-orb'+(ui.guideStep===1?" guide-ring":"")+'" data-action="'+(run()?"continue":"enter")+'"'
+    +(run()?"":' data-zone="'+nextZone.id+'"')+' aria-label="'+esc(t("depart")+"："+L(nextZone.name))+'">'
+    +'<small>'+esc(L(nextZone.name))+'</small>'+(run()?t("continueShort"):t("depart"))+'<small>✦ ✦ ✦</small></button>'
+    +'</section>'+coachHTML()+feedbackHTML();
 }
 function tabBtn(id,label){
   return '<button data-action="tab" data-tab="'+id+'" aria-selected="'+(ui.tab===id)+'">'+label+'</button>';
@@ -2295,7 +2721,7 @@ function tabBtn(id,label){
 function renderBase(){
   var html='<div class="fade-in"><div class="eyebrow">'+t("base")+'</div>'
     +'<div class="companion-hero"><img src="'+ART.home+'" alt=""><div class="ch-copy">'
-    +'<h1 style="margin:4px 0">'+t("base")+'</h1><p class="muted">'+t("baseDesc")+'</p>'+hudPillsHTML()+'</div></div>'
+    +'<h1 style="margin:4px 0">'+t("base")+'</h1>'+hudPillsHTML()+'</div></div>'
     +'<div class="tabs" role="tablist">'
     +tabBtn("zones",t("tabZones"))+tabBtn("relics",t("tabCodex"))+tabBtn("companion",t("tabCompanion"))
     +tabBtn("commissions",t("tabCommissions"))+tabBtn("research",t("tabResearch"))+tabBtn("log",t("tabLog"))+tabBtn("settings",t("tabSettings"))
@@ -2312,33 +2738,36 @@ function renderBase(){
 function zoneCardHTML(z){
   var unlocked=zoneUnlocked(save,z.id),best=save.cleared[z.id];
   var dots="●".repeat(z.difficulty||1)+"○".repeat(5-(z.difficulty||1));
-  var drops=materialDrops(save,z.id,"A",false,false).map(function(d){
-    return t(MATERIALS[d.id].nameKey)+' ×'+d.amount;}).join(' · ');
-  return '<article class="card'+(unlocked?"":" locked")+'"><div class="zone-art tint-'+z.id+'"><img src="'+ART.city+'" alt="">'
-    +'<span class="za-name">'+esc(L(z.name))+'</span></div>'
-    +'<div class="eyebrow">'+t("zoneNo")+" "+z.no+(z.chapter==="prologue"?" · "+t("tutorialZone"):"")+'</div><h3>'+esc(L(z.name))+'</h3><p>'+esc(L(z.desc))+'</p>'
+  return '<article class="card zone-card'+(unlocked?"":" locked")+'"><div class="zone-art tint-'+z.id+'"><img src="'+ART.city+'" alt="">'
+    +'<span class="za-name">'+esc(L(z.name))+'</span></div><div class="zc-body">'
+    +seriesBadgeHTML(z.series,"NT-Z"+z.no)
+    +'<h3>'+esc(L(z.name))+'</h3><p>'+esc(L(SERIES[z.series].tagline))+'</p>'
     +'<div class="zone-meta"><span class="pill">'+t("difficulty")+' <span class="diff-dots">'+dots+'</span></span>'
-    +'<span class="pill">◷ '+t("estTime")+" "+(z.minutes||10)+" "+t("minutes")+'</span>'
-    +'<span class="pill gold">◇ '+t("rewardRelic")+"："+esc(L(RELICS[z.relic].name))+" "+RELICS[z.relic].rarity+'</span>'
-    +'<span class="pill">⚔ '+t("recommendedPower")+' '+recommendedPower(z)+'</span>'
-    +'<span class="pill">🎁 '+t("materialDrops")+'：'+drops+'</span></div>'
-    +'<div class="faint">'+t("completion")+" "+zoneCompletion(save,z.id)+'%</div>'
+    +'<span class="pill">◷ '+(z.minutes||10)+" "+t("minutes")+'</span>'
+    +'<span class="pill gold">◇ '+esc(L(RELICS[z.relic].name))+" "+RELICS[z.relic].rarity+'</span>'
+    +'<span class="pill">⚔ '+recommendedPower(z)+'</span></div>'
     +'<div class="progress-line"><div style="width:'+zoneCompletion(save,z.id)+'%"></div></div>'
-    +(best?'<span class="pill ok">'+t("cleared")+" · "+t("bestClear")+" "+best+'</span><p class="faint">'+t("replayNote")+'</p>':"")
+    +(best?'<span class="pill ok">'+t("cleared")+" · "+best+'</span> ':"")
     +(unlocked
-      ?'<button class="primary" data-action="enter" data-zone="'+z.id+'">'+t("enterZone")+' →</button>'
-      :'<span class="pill danger">🔒 '+t("lockedZone")+'</span><p class="faint">'+t("unlockHint")+'</p>')
-    +'</article>';
+      ?'<button class="primary" data-action="enter" data-zone="'+z.id+'">'+t("depart")+' →</button>'
+      :'<span class="pill danger">🔒 '+t("lockedZone")+'</span>')
+    +'</div></article>';
+}
+function chapterMapHTML(){
+  return '<div class="chapter-map" aria-label="'+esc(t("chapterMap"))+'">'+ZONES.map(function(z,i){
+    var done=!!save.cleared[z.id],unlocked=zoneUnlocked(save,z.id);
+    return (i?'<span class="map-line"></span>':"")
+      +'<button class="map-node'+(done?" done":unlocked?"":" locked")+'" data-action="enter" data-zone="'+z.id+'" '
+      +(unlocked?"":"disabled")+' aria-label="'+esc(L(z.name))+'">'+(done?"✓":SERIES[z.series].icon)+'</button>';
+  }).join("")+'</div>';
 }
 function renderZones(){
-  var prologue=ZONES.filter(function(z){return z.chapter==="prologue";});
-  var chapter1=ZONES.filter(function(z){return z.chapter!=="prologue";});
-  return '<div class="chapter-head"><h2>✦ '+t("chapterPrologue")+'</h2></div>'
-    +'<div class="grid">'+prologue.map(zoneCardHTML).join("")+'</div>'
-    +'<div class="chapter-head"><h2>🌙 '+t("chapterOne")+'</h2></div>'
-    +'<div class="grid">'+chapter1.map(zoneCardHTML).join("")
-    +'<article class="card locked"><div class="eyebrow">'+t("chapterPreview")+'</div><h3>📚 '+t("previewZoneName")+'</h3><p>'+t("previewZoneDesc")+'</p>'
-    +'<span class="pill danger">🔒 '+t("lockedZone")+'</span></article></div>';
+  return '<div class="chapter-head"><h2>🗺 '+t("chapterMap")+'</h2><span class="faint">'+t("swipeHint")+'</span></div>'
+    +chapterMapHTML()
+    +'<div class="zone-rail">'+ZONES.map(zoneCardHTML).join("")
+    +'<article class="card zone-card locked"><div class="zc-body"><div class="eyebrow">'+t("chapterPreview")+'</div>'
+    +'<h3>📚 '+t("previewZoneName")+'</h3><p>'+esc(L(SERIES.starwatch.tagline))+'</p>'
+    +'<span class="pill danger">🔒 '+t("lockedZone")+'</span></div></article></div>';
 }
 function materialChipsHTML(){
   return '<div class="mat-row">'+Object.keys(MATERIALS).map(function(id){
@@ -2347,7 +2776,8 @@ function materialChipsHTML(){
 }
 function renderRelics(){
   var rate=collectionRate(save);
-  var relicCards=Object.keys(RELICS).map(function(id){
+  var seriesFilter=ui.codexSeries||"all";
+  var relicCards=Object.keys(RELICS).filter(function(id){return seriesFilter==="all"||RELICS[id].series===seriesFilter;}).map(function(id){
     var r=RELICS[id],st=save.relics[id],owned=!!(st&&st.obtained),equipped=save.equippedRelic===id;
     var enh=owned?(st.enhance||0):0,cost=owned?enhanceCost(id,enh):null;
     var costTxt=cost?'✦ '+cost.insight+Object.keys(cost.materials).map(function(mid){
@@ -2356,10 +2786,11 @@ function renderRelics(){
       +'<span class="rarity '+r.rarity+'">'+r.rarity+'</span>'
       +(enh?'<span class="enhance-plus">+'+enh+'</span>':"")
       +'<div class="codex-icon">'+iconSVG(id)+'</div>'
+      +seriesBadgeHTML(r.series,r.code)
       +'<div class="stars">'+rarityStars(r.rarity)+'</div>'
       +'<h3 style="margin:4px 0">'+(owned?esc(L(r.name)):"？？？")+'</h3>'
       +(owned
-        ?'<p class="muted" style="font-size:14px">'+esc(L(r.desc))+'</p>'
+        ?'<p class="muted" style="font-size:14px">'+esc(L(r.desc))+'</p><div class="pill gold">✦ '+t("newVerb")+'：'+esc(L(r.verb))+'</div>'
           +'<p class="faint">'+t("relicSource")+"："+esc(L(r.source))
           +((st.copies||0)?' · '+t("copies")+' ×'+st.copies:"")+'</p>'
           +(st.appraised
@@ -2374,18 +2805,31 @@ function renderRelics(){
         :'<p class="faint">'+t("notObtained")+'<br>'+t("obtainFrom")+"："+esc(L(r.source))+'</p>')
       +'</article>';
   }).join("");
-  var matCards=Object.keys(MATERIALS).map(function(id){
+  var matCards=Object.keys(MATERIALS).filter(function(id){return seriesFilter==="all"||MATERIALS[id].series===seriesFilter;}).map(function(id){
     var m=MATERIALS[id],count=save.materials[id]||0;
     return '<article class="codex-card rarity-'+m.rarity.toLowerCase()+(count?"":" locked")+'">'
       +'<span class="rarity '+m.rarity+'">'+m.rarity+'</span>'
       +'<div class="codex-icon">'+iconSVG(id)+'</div>'
+      +seriesBadgeHTML(m.series,m.code)
       +'<div class="stars">'+rarityStars(m.rarity)+'</div>'
       +'<h3 style="margin:4px 0">'+t(m.nameKey)+'</h3>'
       +'<p class="muted" style="font-size:14px">'+t(m.descKey)+'</p>'
       +'<p class="faint">'+t("obtainFrom")+'：'+t(m.srcKey)+'</p>'
       +'<span class="pill '+(count?"gold":"")+'">'+t("ownedCount")+' ×'+count+'</span></article>';
   }).join("");
-  return '<div class="chapter-head"><h2>📖 '+t("codex")+'</h2></div>'
+  var bonus=seriesSetBonus(save);
+  var seriesTabs='<div class="series-tabs" role="tablist" aria-label="'+esc(t("series"))+'">'
+    +'<button data-action="series-filter" data-series="all" aria-selected="'+(seriesFilter==="all")+'">'+t("allSeries")+'</button>'
+    +Object.keys(SERIES).map(function(sid){
+      var prog=seriesProgress(save,sid);
+      return '<button data-action="series-filter" data-series="'+sid+'" aria-selected="'+(seriesFilter===sid)+'">'
+        +SERIES[sid].icon+" "+esc(L(SERIES[sid].name))+" "+prog.got+"/"+prog.total+'</button>';
+    }).join("")+'</div>';
+  var setBanner=bonus.seriesId?'<div class="set-banner">'+seriesBadgeHTML(bonus.seriesId)
+    +'<b>'+(bonus.complete?t("setComplete"):t("setBonus"))+'</b><span class="pill gold">'+t("seriesProgress")+" "+bonus.got+"/"+bonus.total+'</span>'
+    +'<span class="faint">'+t("disorderShield")+" −"+Math.round((1-bonus.multiplier)*100)+'% · ⚔ +'+bonus.power+'</span></div>':"";
+  return '<div class="chapter-head"><h2>📖 '+t("codex")+'</h2>'+mascotHTML()+'</div>'
+    +seriesTabs+setBanner
     +'<div class="faint">'+t("collectionRate")+' '+rate.got+' / '+rate.total+'（'+rate.pct+'%）</div>'
     +'<div class="progress-line"><div style="width:'+rate.pct+'%"></div></div>'
     +materialChipsHTML()
@@ -2393,27 +2837,31 @@ function renderRelics(){
     +'<div class="chapter-head"><h2>✦ '+t("codexMaterials")+'</h2></div><div class="codex-grid">'+matCards+'</div>';
 }
 function renderCompanion(){
-  if(!save.companion.obtained)
-    return '<div class="companion-hero"><img src="'+ART.chars+'" alt=""><div class="ch-copy"><h2>'+t("tabCompanion")+'</h2><p class="muted">'+t("companionEmpty")+'</p></div></div>';
-  var c=save.companion,need=expForLevel(c.level),pct=need?Math.min(100,Math.round(c.exp/need*100)):100;
-  var shield=Math.round((1-Math.max(0.7,0.85-Math.min(0.1,(c.level-1)*0.005)-Math.min(0.05,c.bond*0.005)))*100);
+  ensureCompanions(save);
+  var cards=Object.keys(COMPANIONS).map(function(id){
+    var def=COMPANIONS[id],c=save.companions[id],owned=!!c.obtained,active=save.activeCompanion===id;
+    var need=owned?expForLevel(c.level):0,pct=need?Math.min(100,Math.round(c.exp/need*100)):100;
+    return '<article class="companion-card rarity-'+def.rarity.toLowerCase()+(owned?"":" locked")+(active?" active":"")+'">'
+      +'<span class="rarity '+def.rarity+'">'+def.rarity+'</span>'
+      +'<div class="companion-face" style="border-color:'+def.color+'">'+(owned?def.icon:"？")+'</div>'
+      +seriesBadgeHTML(def.series,def.code)
+      +'<div class="stars">'+rarityStars(def.rarity)+'</div>'
+      +'<h3 style="margin:4px 0">'+(owned?esc(L(def.name)):"？？？")+'</h3>'
+      +(owned
+        ?'<p class="muted" style="margin:2px 0">'+esc(L(def.personality))+'</p>'
+          +'<div class="faint">Lv.'+c.level+" · "+t("bond")+" "+c.bond+'</div>'
+          +'<div class="progress-line"><div style="width:'+pct+'%"></div></div>'
+          +'<p style="font-size:14px"><b>'+t("companionSkill")+'：</b>'+esc(L(def.effect))+'</p>'
+          +(active?'<span class="pill gold">✦ '+t("activeCompanion")+'</span>'
+            :'<button class="small primary" data-action="companion-active" data-companion="'+id+'">'+t("setActive")+'</button>')
+        :'<p class="faint">'+t("lockedCompanion")+'<br>'+t("obtainFrom")+"："+esc(L(def.source))+'</p>')
+      +'</article>';
+  }).join("");
   return '<div class="companion-hero"><img src="'+ART.chars+'" alt="">'
-    +'<span class="rarity SSR" style="z-index:3">SSR</span>'
-    +'<div class="ch-copy"><div class="eyebrow">'+COMPANION.icon+" "+t("tabCompanion")+'</div>'
-    +'<h2 style="margin:4px 0;font-size:32px">'+esc(L(COMPANION.name))+'</h2>'
-    +'<div class="stars">★★★★★</div></div></div>'
-    +'<div class="panel"><p class="muted">'+esc(L(COMPANION.desc))+'</p>'
-    +'<div class="level-wrap"><div class="level-badge"><div><small>LV.</small><br><b>'+c.level+'</b></div></div>'
-    +'<div style="flex:1 1 200px"><div class="faint">'+t("companionLevel")+' Lv.'+c.level
-    +(need?' · '+t("exp")+' '+c.exp+' / '+need:' · MAX')+'</div>'
-    +'<div class="exp-bar"><div style="width:'+pct+'%"></div></div></div></div>'
-    +'<div class="stat-grid">'
-    +'<div class="stat-box"><b>'+c.bond+'</b><span>'+t("bond")+'</span></div>'
-    +'<div class="stat-box"><b>'+Math.min(5,1+Math.floor(c.bond/2))+'</b><span>'+t("bondTier")+'</span></div>'
-    +'<div class="stat-box"><b>'+whisperLimit()+'</b><span>'+t("whisperCount")+'</span></div>'
-    +'<div class="stat-box"><b>−'+shield+'%</b><span>'+t("disorderShield")+'</span></div>'
-    +'<div class="stat-box"><b>'+investigationPower(save)+'</b><span>'+t("power")+'</span></div>'
-    +'</div><p><b>'+t("companionEffect")+'：</b>'+esc(L(COMPANION.effect))+'</p></div>';
+    +'<div class="ch-copy"><div class="eyebrow">✧ '+t("companionRoster")+'</div>'
+    +'<h2 style="margin:4px 0;font-size:32px">'+esc(L(COMPANIONS[save.activeCompanion].name))+'</h2>'
+    +mascotHTML()+'</div></div>'
+    +'<div class="companion-wall">'+cards+'</div>';
 }
 function renderResearch(){
   return '<p class="muted">'+t("researchDesc")+'</p><div class="grid">'
@@ -2436,10 +2884,17 @@ function renderLog(){
         +'<span class="pill '+(got?"ok":"")+'">'+(got?t("achievementUnlocked"):t("achLocked"))+'</span></article>';
     }).join("")+'</div>'
     +(ending?'<div class="feedback ok">🌌 <b>'+t("endingTitle")+"："+t(ending)+'</b><br>'+t(ending+"Desc")+'</div>':"");
-  if(!save.log.length)return ach+'<div class="empty">'+t("logEmpty")+'</div>';
+  var archive='<div class="chapter-head"><h2>🗂 '+t("archive")+'</h2></div><div class="archive-grid">'
+    +ZONES.map(function(z){
+      var frag=ARCHIVE_FRAGMENTS[z.id],open=archiveUnlocked(save,z.id);
+      return '<article class="archive-card'+(open?"":" locked")+'">'+seriesBadgeHTML(z.series,frag.code)
+        +'<h3 style="margin:8px 0 4px">'+(open?esc(L(frag.title)):"？？？")+'</h3>'
+        +'<p class="muted" style="margin:0">'+(open?esc(L(frag.text)):t("archiveLocked"))+'</p></article>';
+    }).join("")+'</div>';
+  if(!save.log.length)return ach+archive+'<div class="empty">'+t("logEmpty")+'</div>';
   var labels={clear:t("logClear"),retreat:t("logRetreat"),forced:t("logForced"),
               unlock:t("logUnlock"),appraise:t("logAppraise"),companion:t("logCompanion"),migrate:"—"};
-  return ach+'<div class="panel">'+save.log.map(function(e){
+  return ach+archive+'<div class="panel">'+save.log.map(function(e){
     var z=e.zoneId?zoneById(e.zoneId):null;
     var when=new Date(e.at).toLocaleString(save.lang==="zh"?"zh-TW":"en-US");
     return '<div class="log-entry"><b>'+esc(labels[e.type]||e.type)+'</b>'
@@ -2511,7 +2966,7 @@ function renderScene(){
   }).join("");
   var body="";
   if(r.phase==="explore"){
-    body=coachHTML()+'<p class="narrative">'+esc(L(z.intro))+'</p>'+feedbackHTML()
+    body=coachHTML()+dialogueHTML(z.id,"enter")+feedbackHTML()
       +(hint?'<p><span class="pill gold">✦ '+t("echoHint")+'</span></p>':"")
       +inventoryHTML()
       +'<div class="row"><button class="primary" data-action="to-deduce" '+(r.clues.length>=requiredClues(save)?"":"disabled")+'>'+t("deduce")+' →</button>'
@@ -2531,7 +2986,7 @@ function renderScene(){
     +'<div class="vertical-title" aria-hidden="true">'+esc(L(z.name))+'</div>'
     +'<button class="ghost small" data-action="notebook">📓 '+t("notebook")+'</button></div>'
     +hudHTML()
-    +'<div class="scene-wrap'+(currentTicker()&&currentTicker().kind==="danger"?" ticker-danger":currentTicker()&&currentTicker().kind==="safe"?" ticker-safe":"")+'">'+sceneSVG(z.id)+'<div class="scene-vignette"></div>'
+    +'<div class="scene-wrap'+(ui.distort?" distort":"")+(currentTicker()&&currentTicker().kind==="danger"?" ticker-danger":currentTicker()&&currentTicker().kind==="safe"?" ticker-safe":"")+'">'+sceneSVG(z.id)+'<div class="scene-vignette"></div>'
     +'<div class="scene-cast"><div class="portrait">'+investigatorSVG()+'</div>'
     +(save.companion.obtained?'<div class="portrait guide">'+guideSVG()+'</div>':"")
     +'</div>'+hotspots+objects+'</div>'
@@ -2656,9 +3111,9 @@ function renderBottomNav(){
   nav.innerHTML=
     item("nav-home",null,"🏮",t("navHome"),false,ui.screen==="home")
     +item("nav-tab","zones","🌀",t("navZones"),!!run(),ui.screen==="base"&&ui.tab==="zones")
+    +'<button class="nav-depart" data-action="nav-depart" aria-label="'+esc(t("depart"))+'"><span class="nic">✦</span>'+t("depart")+'</button>'
     +item("nav-tab","relics","◇",t("navRelics"),unappraised,ui.screen==="base"&&ui.tab==="relics")
     +item("nav-tab","companion","✧",t("navCompanion"),false,ui.screen==="base"&&ui.tab==="companion")
-    +item("nav-tab","research","✦",t("navResearch"),canResearch,ui.screen==="base"&&ui.tab==="research")
     +item("nav-tab","commissions","📜",t("tabCommissions"),
       loginStatus(save,null).claimable||save.commissions.items.some(function(x){
         return !x.claimed&&commissionProgress(save,x.id,null)>=commissionDef(x.id).target;}),
@@ -2673,20 +3128,39 @@ function initPetals(){
   }
   box.innerHTML=html;
 }
-function slotHTML(slot,title){
-  var z=zone();
-  return '<div class="slot"><h3>'+title+'</h3><div class="choices">'
-    +z.deduction[slot].map(function(o){
-      var eliminated=Array.isArray(ui.eliminated)?ui.eliminated.indexOf(o.id)>=0:ui.eliminated===o.id;
-      return '<button data-action="pick" data-slot="'+slot+'" data-option="'+o.id+'" aria-pressed="'+(ui.picks[slot]===o.id)+'" '+(eliminated?"disabled":"")+'>'
-        +esc(L(o.text))+(eliminated?'<small>✧ '+t("guideWhisperUsed")+'</small>':"")+'</button>';
-    }).join("")+'</div></div>';
+function fragmentCardHTML(slot,o){
+  var eliminated=Array.isArray(ui.eliminated)?ui.eliminated.indexOf(o.id)>=0:ui.eliminated===o.id;
+  var usedSlot=RULE_PUZZLE_SLOTS.filter(function(x){return ui.picks[x]===o.id;})[0];
+  var selected=ui.selectedFragment&&ui.selectedFragment.slot===slot&&ui.selectedFragment.id===o.id;
+  return '<button class="fragment-card'+(selected?" selected":"")+(usedSlot?" used":"")+'" draggable="'+(!eliminated)+'" '
+    +'data-action="fragment" data-slot="'+slot+'" data-option="'+o.id+'" aria-pressed="'+!!selected+'" '+(eliminated?"disabled":"")+'>'
+    +'<small>'+esc(t(slot==="rule"?"slotRule":slot==="evidence"?"slotEvidence":"slotAction"))+" · "+t("fragment")+'</small>'
+    +esc(L(o.text))+(eliminated?'<small>✧ '+t("guideWhisperUsed")+'</small>':"")+'</button>';
 }
 function renderDeduce(){
+  var z=zone();
   var canWhisper=save.companion.obtained&&ui.whisperUsed<whisperLimit();
-  return '<h2>'+t("deduceTitle")+'</h2><p class="muted">'+t("deduceDesc")+'</p>'+feedbackHTML()
-    +slotHTML("rule",t("slotRule"))+slotHTML("evidence",t("slotEvidence"))+slotHTML("action",t("slotAction"))
-    +'<div class="row"><button class="primary" data-action="submit-deduction">'+t("submitDeduction")+'</button>'
+  var replay=rulePuzzleReplay(z.id,ui.replayScore);
+  var glyph=z.id==="observatory"?"👤":z.id==="belfry"?"🔔":z.id==="train"?"📢":z.id==="hotel"?"🚪":"👥";
+  var slots=RULE_PUZZLE_SLOTS.map(function(slot){
+    var picked=z.deduction[slot].filter(function(o){return o.id===ui.picks[slot];})[0];
+    return '<button class="rule-slot'+(picked?" filled":"")+'" data-action="slot-place" data-slot="'+slot+'" '
+      +'aria-label="'+esc(t(slot==="rule"?"slotRule":slot==="evidence"?"slotEvidence":"slotAction"))+'">'
+      +'<span class="slot-name">'+esc(t(slot==="rule"?"slotRule":slot==="evidence"?"slotEvidence":"slotAction"))+'</span>'
+      +(picked?'<span>'+esc(L(picked.text))+'</span>':'<span class="slot-empty">＋ '+t("placeFragment")+'</span>')
+      +'</button>';
+  }).join("");
+  var fragments=RULE_PUZZLE_SLOTS.map(function(slot){
+    return z.deduction[slot].map(function(o){return fragmentCardHTML(slot,o);}).join("");
+  }).join("");
+  return '<div class="eyebrow">🧩 '+t("rulePuzzle")+'</div><h2 style="margin:4px 0">'+esc(L(z.name))+'</h2>'
+    +dialogueHTML(z.id,"rule")+feedbackHTML()
+    +'<div class="rule-stage"><img src="'+ART.city+'" alt=""><div class="replay-glyph" aria-hidden="true">'+glyph+'</div>'
+    +'<div class="replay-caption">✦ '+t("replay")+" · "+esc(L(dialogueLine(z.id,"rule")))+'</div></div>'
+    +'<p class="faint">'+t("rulePuzzleHint")+'</p>'
+    +'<div class="rule-slots">'+slots+'</div>'
+    +'<div class="fragment-wall">'+fragments+'</div>'
+    +'<div class="row"><button class="gold-btn" data-action="submit-deduction">✦ '+t("submitDeduction")+'</button>'
     +(save.companion.obtained
       ?'<button data-action="whisper" '+(canWhisper?"":"disabled")+'>✧ '+(canWhisper?t("guideWhisper"):t("guideWhisperUsed"))+'</button>':"")
     +'<button data-action="notebook">📓 '+t("notebook")+'</button>'
@@ -2695,9 +3169,13 @@ function renderDeduce(){
 }
 function renderAction(){
   var z=zone();
-  return '<h2>'+t("actionTitle")+'</h2><p class="muted">'+t("actionDesc")+'</p>'+feedbackHTML()
-    +'<div class="choices">'+z.actions.map(function(a){
-      return '<button data-action="choose-action" data-choice="'+a.id+'">'+esc(L(a.label))+'<small>'+esc(L(a.hint))+'</small></button>';
+  var icons={seal:"🔒",enter:"🌀",leave:"🌙"};
+  return '<div class="eyebrow">✦ '+t("sceneAction")+'</div><h2 style="margin:4px 0">'+t("actionTitle")+'</h2>'
+    +dialogueHTML(z.id,"clue")+feedbackHTML()
+    +'<div class="action-stage">'+z.actions.map(function(a){
+      return '<button class="scene-action" data-action="choose-action" data-choice="'+a.id+'">'
+        +'<span class="a-icon">'+(icons[a.id]||"✦")+'</span><b>'+esc(L(a.label))+'</b>'
+        +'<small>'+esc(L(a.hint))+'</small></button>';
     }).join("")+'</div>'
     +'<div class="row"><button data-action="notebook">📓 '+t("notebook")+'</button>'
     +'<button class="ghost" data-action="retreat">'+t("retreat")+'</button></div>';
@@ -2723,7 +3201,7 @@ function renderSettle(){
     +(res.rewards||[]).map(rewardRowHTML).join("")+'</div>'
     +(res.duplicateRelic?'<div class="feedback ok">◇ '+t("duplicateRelic")+'</div>':"")
     +(res.newRelic?'<div class="feedback ok">◇ <b>'+t("newRelic")+"："+esc(L(RELICS[z.relic].name))+'</b><br>'+t("relicGot")+'</div>':"")
-    +(res.newCompanion?'<div class="feedback ok">✧ <b>'+t("newCompanion")+"："+esc(L(COMPANION.name))+'</b><br>'+t("companionJoined")+'</div>':"")
+    +(res.newCompanion?'<div class="feedback ok">✧ <b>'+t("newCompanion")+'</b></div>':"")
     +((res.newAchievements||[]).map(function(id){
         return '<div class="feedback ok">🏆 <b>'+t("newAchievement")+"："+esc(L(ACHIEVEMENTS[id].name))+'</b></div>';
       }).join(""))
@@ -2753,8 +3231,14 @@ function renderObtain(){
     var r=RELICS[rw.id];rarity=r.rarity;icon=iconSVG(rw.id);name=L(r.name);
     desc=rw.isNew?L(r.desc):t("duplicateRelic")+"："+t(MATERIALS[rw.converted.id].nameKey)+" ×"+rw.converted.amount;
   }else if(rw.kind==="companion"){
-    rarity="SSR";icon='<img src="'+ART.chars+'" alt="">';name=L(COMPANION.name);desc=t("companionJoined");
+    var cdef=COMPANIONS[rw.id]||COMPANION;
+    rarity=cdef.rarity||"SSR";
+    icon=rw.id==="guide"?'<img src="'+ART.chars+'" alt="">':iconSVG(rw.id);
+    name=L(cdef.name);desc=L(cdef.personality);
   }else return "";
+  var seriesId=rw.kind==="relic"?RELICS[rw.id].series:(COMPANIONS[rw.id]||{}).series;
+  var code=rw.kind==="relic"?RELICS[rw.id].code:(COMPANIONS[rw.id]||{}).code;
+  var prog=seriesId?seriesProgress(save,seriesId):null;
   return '<div class="obtain-backdrop" data-action="obtain-next" role="dialog" aria-modal="true" aria-label="'+t("obtainTitle")+'">'
     +'<div class="obtain-rays"></div>'
     +'<div class="obtain-card rarity-'+rarity.toLowerCase()+'">'
@@ -2765,7 +3249,11 @@ function renderObtain(){
     +'<div class="stars">'+rarityStars(rarity)+'</div>'
     +'<div class="obtain-name">'+esc(name)+'</div>'
     +'<p class="muted">'+esc(desc)+'</p>'
-    +'<button class="gold-btn" data-action="obtain-next">'+t("tapContinue")+' →</button>'
+    +(seriesId?'<div>'+seriesBadgeHTML(seriesId,code)+'</div><p class="faint">'+t("obtainSeries")+" "+prog.got+"/"+prog.total+'</p>':"")
+    +(rw.kind==="relic"&&rw.isNew?'<div class="pill gold">✦ '+t("newVerb")+'：'+esc(L(RELICS[rw.id].verb))+'</div>':"")
+    +mascotHTML()
+    +'<div class="row" style="justify-content:center"><button class="gold-btn" data-action="obtain-next">'+t("tapContinue")+' →</button>'
+    +'<button data-action="obtain-try">✦ '+t("tryNow")+'</button></div>'
     +'</div></div>';
 }
 function animateCountups(){
@@ -2782,27 +3270,30 @@ function animateCountups(){
 }
 function renderNotebook(){
   var r=run(),z=zone();
-  var cats=[["observe",t("clueCatObserve")],["rule",t("clueCatRule")],["anomaly",t("clueCatAnomaly")]];
   var body="";
-  if(!r||!r.clues.length)body='<p class="muted">'+t("notebookEmpty")+'</p>';
+  if(!r||!r.clues.length)body='<p class="muted">'+t("notebookEmpty")+'</p>'+mascotHTML();
   else{
-    body=cats.map(function(c){
-      var items=z.hotspots.filter(function(h){return h.cat===c[0]&&r.clues.indexOf(h.id)>=0;});
-      if(!items.length)return "";
-      return '<h3 class="eyebrow" style="margin-top:18px">'+c[1]+'</h3>'+items.map(function(h){
-        return '<div class="clue"><div class="cat">'+esc(L(h.label))+'</div>'+esc(L(h.text))+'</div>';
-      }).join("");
-    }).join("");
+    body='<p class="faint">'+t("tapClue")+'</p><div class="clue-wall">'
+      +z.hotspots.filter(function(h){return r.clues.indexOf(h.id)>=0;}).map(function(h){
+        var open=ui.openClue===h.id;
+        return '<button class="clue-card" data-action="clue-open" data-clue="'+h.id+'" aria-expanded="'+open+'">'
+          +'<span class="clue-icon">'+h.icon+'</span><b>'+esc(L(h.label))+'</b>'
+          +(open?'<br><small>'+esc(L(h.text))+'</small>':'<br><small>'+t("clueCard")+'</small>')
+          +'</button>';
+      }).join("")+'</div>';
   }
   return '<div class="drawer-backdrop" data-action="close-notebook"><aside class="drawer" role="dialog" aria-label="'+t("notebookTitle")+'" onclick="event.stopPropagation()">'
     +'<div class="spread"><h2 style="margin:0">📓 '+t("notebookTitle")+'</h2><button class="small" data-action="close-notebook">'+t("close")+'</button></div>'
     +body+'</aside></div>';
 }
 function renderTutorial(){
-  return '<div class="modal-backdrop"><div class="modal panel" role="dialog" aria-modal="true" aria-label="'+t("tutorialTitle")+'">'
-    +'<div class="eyebrow">'+t("eyebrow")+'</div><h2>'+t("tutorialTitle")+'</h2>'
-    +'<p class="narrative">'+t("tutorialBody")+'</p>'
-    +'<button class="primary" data-action="tutorial-ok">'+t("tutorialOk")+'</button></div></div>';
+  return '<div class="modal-backdrop"><div class="modal panel" role="dialog" aria-modal="true" aria-label="'+t("tutorialTitle")+'" style="text-align:center">'
+    +'<div class="mascot-face" style="width:76px;height:76px;margin:auto">'+iconSVG("hoshimochi")+'</div>'
+    +'<h2>'+t("tutorialTitle")+'</h2><p class="narrative">'+t("tutorialBody")+'</p>'
+    +'<div class="tutorial-steps"><div><span>🏮</span>'+t("guideUse")+'</div>'
+    +'<div><span>🎒</span>'+t("guidePickup")+'</div><div><span>✦</span>'+t("depart")+'</div></div>'
+    +'<div class="row" style="justify-content:center"><button class="gold-btn" data-action="tutorial-ok">'+t("tutorialOk")+'</button>'
+    +'<button class="ghost" data-action="tutorial-skip">'+t("skipGuide")+'</button></div></div></div>';
 }
 function render(){
   document.documentElement.lang=save.lang==="zh"?"zh-Hant":"en";
@@ -2886,8 +3377,10 @@ function examine(hotspotId){
   var base=h.risky?14:5;
   var gain=addDisorder(base,{risky:h.risky});
   var catLabel=h.cat==="observe"?t("clueCatObserve"):h.cat==="rule"?t("clueCatRule"):t("clueCatAnomaly");
+  ui.openClue=h.id;
   setFeedback(h.risky?"warn":"ok",
-    '<div class="clue"><div class="cat">'+catLabel+" · "+esc(L(h.label))+(h.risky?" · "+t("riskySpot"):"")+'</div>'+esc(L(h.text))+'</div>'
+    '<div class="clue"><div class="cat">'+h.icon+" "+catLabel+" · "+esc(L(h.label))+'</div>'+esc(L(h.text))+'</div>'
+    +dialogueHTML(z.id,"clue")
     +'<span class="pill '+(gain>0?"danger":"ok")+'">'+t("disorderUp")+gain+'</span>');
   persist();sfx(h.risky?"danger":"clue");flashTicker(h.risky?"tickerDanger":"tickerClue",h.risky?"danger":"info");if(h.risky)buzz([60,40,60]);
   if(checkForced())return;
@@ -2899,12 +3392,24 @@ function submitDeduction(){
     setFeedback("warn",t("pickAll"));render();return;
   }
   var score=scoreDeduction(z,ui.picks);
-  r.deductionScore=score;
+  r.deductionScore=score;ui.replayScore=score;ui.distort=score<3;
   var gain=0;
   if(score===3){gain=addDisorder(-8,{});setFeedback("ok","✦ "+t("deductionCorrect"));}
-  else if(score===2){gain=addDisorder(12,{});setFeedback("warn",t("deductionPartial")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
-  else{gain=addDisorder(28,{wrongDeduction:true});setFeedback("bad",t("deductionWrong")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
-  r.phase="rule";ui.bellSteps=0;ui.shadowPos=0;ui.shadowDir=1;ui.trialRound=0;ui.trialProgress=0;ui.knockCount=1;persist();
+  else if(score===2){gain=addDisorder(12,{});
+    var nearSlot=RULE_PUZZLE_SLOTS.filter(function(slot){
+      return z.deduction[slot].filter(function(o){return o.id===ui.picks[slot]&&o.correct;}).length===0;})[0];
+    var nearName=nearSlot?t(nearSlot==="rule"?"slotRule":nearSlot==="evidence"?"slotEvidence":"slotAction"):"";
+    setFeedback("warn","⚠ "+t("distortion")+" · "+t("deductionPartial")
+      +(nearName?' <span class="pill danger">'+t("distortionNear")+"「"+esc(nearName)+"」</span>":"")
+      +dialogueHTML(z.id,"fail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
+  else{gain=addDisorder(28,{wrongDeduction:true});buzz([90,50,90]);
+    var wrongSlot=RULE_PUZZLE_SLOTS.filter(function(slot){
+      return z.deduction[slot].filter(function(o){return o.id===ui.picks[slot]&&o.correct;}).length===0;})[0];
+    var slotName=wrongSlot?t(wrongSlot==="rule"?"slotRule":wrongSlot==="evidence"?"slotEvidence":"slotAction"):"";
+    setFeedback("bad","⚠ "+t("distortion")+" · "+t("deductionWrong")
+      +(slotName?' <span class="pill danger">'+t("distortionNear")+"「"+esc(slotName)+"」</span>":"")
+      +dialogueHTML(z.id,"fail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
+  r.phase="rule";ui.selectedFragment=null;ui.bellSteps=0;ui.shadowPos=0;ui.shadowDir=1;ui.trialRound=0;ui.trialProgress=0;ui.knockCount=1;persist();
   sfx(score===3?"success":"danger");
   if(checkForced())return;
   render();
@@ -3139,6 +3644,7 @@ function syncTrialTimer(){
   },50);
 }
 function trialSuccess(){
+  ui.distort=false;
   var r=run();if(!r)return;
   r.puzzleBonus=(r.puzzleBonus||0)+8;
   r.phase="action";stopTrialTimer();
@@ -3171,6 +3677,7 @@ function ruleStep(){
 }
 
 function trialFailPenalty(base){
+  ui.distort=true;
   var gain=addDisorder(base,{trial:true});buzz([80,40,80]);flashTicker("tickerDanger","danger");
   setFeedback("bad",t("trialFail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
   persist();sfx("danger");
@@ -3252,6 +3759,36 @@ document.addEventListener("click",function(ev){
       render();break;
     case "rule-step":ruleStep();break;
     case "guide-skip":ui.guideStep=0;render();break;
+    case "nav-depart":
+      if(run()){ui.screen="scene";render();}
+      else{
+        var nz=ZONES.filter(function(z){return zoneUnlocked(save,z.id)&&!save.cleared[z.id];})[0]||ZONES[0];
+        startRun(nz.id);
+      }
+      window.scrollTo(0,0);break;
+    case "series-filter":ui.codexSeries=el.getAttribute("data-series");render();break;
+    case "companion-active":{
+      var cid=el.getAttribute("data-companion");
+      if(save.companions&&save.companions[cid]&&save.companions[cid].obtained){
+        save.activeCompanion=cid;persist();sfx("success");
+      }
+      render();break;}
+    case "fragment":
+      ui.selectedFragment={slot:el.getAttribute("data-slot"),id:el.getAttribute("data-option")};
+      render();break;
+    case "slot-place":{
+      var slot=el.getAttribute("data-slot");
+      if(ui.selectedFragment&&ui.selectedFragment.slot===slot){
+        ui.picks[slot]=ui.selectedFragment.id;ui.selectedFragment=null;ui.distort=false;sfx("clue");
+      }else if(ui.picks[slot]){
+        delete ui.picks[slot];sfx("click");
+      }
+      render();break;}
+    case "clue-open":
+      ui.openClue=ui.openClue===el.getAttribute("data-clue")?null:el.getAttribute("data-clue");
+      render();break;
+    case "tutorial-skip":
+      save.tutorialSeen=true;ui.showTutorial=false;ui.guideStep=0;ui.screen="home";persist();render();break;
     case "nav-home":ui.screen="home";ui.feedback=null;render();window.scrollTo(0,0);break;
     case "nav-tab":ui.screen="base";ui.tab=el.getAttribute("data-tab");ui.feedback=null;ui.confirmReset=false;render();window.scrollTo(0,0);break;
     case "retreat":finishRun({retreated:true},t("retreatBody"));break;
@@ -3280,6 +3817,8 @@ document.addEventListener("click",function(ev){
       var lres=claimLogin(save,null);
       if(lres.ok){setFeedback("ok","🎁 <b>"+t("loginReward")+"</b> · "+t("loginStreak").replace("{n}",lres.streak));buzz([60,40,120]);sfx("success");}
       persist();render();break;}
+    case "obtain-try":
+      ui.obtainQueue=[];ui.screen="base";ui.tab="zones";render();window.scrollTo(0,0);break;
     case "obtain-next":
       if(ui.obtainQueue&&ui.obtainQueue.length)ui.obtainQueue.shift();
       sfx("clue");render();break;
@@ -3305,11 +3844,30 @@ document.addEventListener("click",function(ev){
       stopTrialTimer();
       ui={screen:"home",tab:"zones",feedback:null,lastResult:null,picks:{},
           eliminated:[],whisperUsed:0,showNotebook:false,showTutorial:false,confirmReset:false,
-          selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null,
+          selectedItem:null,puzzle:null,guideStep:0,codexSeries:"all",selectedFragment:null,openClue:null,distort:false,replayScore:null,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null,
           trialRound:0,trialProgress:0,knockCount:1,tickerFlash:null,obtainQueue:[]};
       persist();render();window.scrollTo(0,0);break;}
     case "tutorial-ok":
-      save.tutorialSeen=true;ui.showTutorial=false;ui.guideStep=1;ui.screen="home";persist();render();break;
+      save.tutorialSeen=true;ui.showTutorial=false;ui.guideStep=1;persist();startRun("observatory");break;
+  }
+});
+document.addEventListener("dragstart",function(ev){
+  var el=ev.target.closest&&ev.target.closest("[data-action='fragment']");
+  if(!el)return;
+  ui.selectedFragment={slot:el.getAttribute("data-slot"),id:el.getAttribute("data-option")};
+  if(ev.dataTransfer)ev.dataTransfer.setData("text/plain",ui.selectedFragment.slot+":"+ui.selectedFragment.id);
+});
+document.addEventListener("dragover",function(ev){
+  var el=ev.target.closest&&ev.target.closest("[data-action='slot-place']");
+  if(el)ev.preventDefault();
+});
+document.addEventListener("drop",function(ev){
+  var el=ev.target.closest&&ev.target.closest("[data-action='slot-place']");
+  if(!el)return;
+  ev.preventDefault();
+  var slot=el.getAttribute("data-slot");
+  if(ui.selectedFragment&&ui.selectedFragment.slot===slot){
+    ui.picks[slot]=ui.selectedFragment.id;ui.selectedFragment=null;ui.distort=false;sfx("clue");render();
   }
 });
 document.getElementById("langBtn").addEventListener("click",function(){
@@ -3331,7 +3889,7 @@ window.__notu={getSave:function(){return save;},startRun:startRun,examine:examin
   ruleCatch:ruleCatch,ruleStep:ruleStep,puzzleSeat:puzzleSeat,puzzleSpot:puzzleSpot,puzzleShelf:puzzleShelf,
   trialBroadcast:trialBroadcast,trialOpenDoor:trialOpenDoor,trialGrab:trialGrab,
   enhanceRelic:enhanceRelic,claimCommission:claimCommission,claimLogin:claimLogin,
-  investigationPower:investigationPower,render:render,
+  investigationPower:investigationPower,render:render,seriesProgress:seriesProgress,seriesSetBonus:seriesSetBonus,obtainCompanion:obtainCompanion,
   setPicks:function(p){ui.picks=p;}};
 ensureGrowth(save);ensureDaily(save,null);
 persist();

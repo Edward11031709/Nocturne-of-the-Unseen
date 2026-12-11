@@ -38,7 +38,7 @@ test("embedded original art: 3 data URIs, total under 600KB, no external assets"
   assert.ok(html.includes("obtain-card") && html.includes("renderObtain"), "obtain ceremony");
   assert.ok(html.includes("codex-grid") && html.includes("iconSVG"), "codex icons");
   assert.ok(html.includes('id="loading"'), "loading screen");
-  assert.ok(html.includes("0.5.0"));
+  assert.ok(html.includes("0.6.0"));
 });
 
 test("level curve and exp gain with cap", () => {
@@ -64,8 +64,8 @@ test("v4 save migrates to v5 with growth fields, progress preserved", () => {
   v4.companion = { obtained: true, bond: 4 };
   v4.equippedRelic = "needle";
   const m = api.migrateSave(JSON.parse(JSON.stringify(v4)), null);
-  assert.equal(m.version, 5);
-  assert.equal(api.SAVE_VERSION, 5);
+  assert.equal(m.version, 6);
+  assert.equal(api.SAVE_VERSION, 6);
   assert.equal(m.insight, 88);
   assert.equal(m.cleared.observatory, "S");
   assert.equal(m.relics.needle.enhance, 0);
