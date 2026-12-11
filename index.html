@@ -142,6 +142,135 @@ input[type="range"]{accent-color:var(--violet);width:180px;min-height:44px}
   .portrait-row{flex-direction:column;align-items:flex-start}
   .brand{font-size:17px}
 }
+
+/* ===== v0.3.0 mobile-game presentation: washi, gold foil, clouds & waves ===== */
+:root{--gold-foil:linear-gradient(120deg,#8f6f35,#e3c98f 38%,#fff3cf 50%,#e3c98f 62%,#8f6f35);
+  --washi:repeating-linear-gradient(0deg,#ffffff05 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,#ffffff04 0 2px,transparent 2px 6px)}
+body{background:
+  radial-gradient(1000px 500px at 15% -8%,#33255e 0%,transparent 55%),
+  radial-gradient(900px 480px at 92% 2%,#173a56 0%,transparent 50%),
+  radial-gradient(760px 620px at 50% 118%,#2a1c4e 0%,transparent 60%),
+  linear-gradient(180deg,#10142e,#070912 42%,#05060d)}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-4vh;width:13px;height:11px;opacity:.75;
+  background:radial-gradient(circle at 30% 30%,#ffd9e6,#f2a7c3 70%,#d97ba3);
+  border-radius:90% 4px 90% 4px;animation:petalfall linear infinite}
+@keyframes petalfall{0%{transform:translate3d(0,-4vh,0) rotate(0)}50%{transform:translate3d(4vw,52vh,0) rotate(210deg)}100%{transform:translate3d(-2vw,108vh,0) rotate(420deg)}}
+header{background:linear-gradient(180deg,#141033e8,#0a0c1acc);border-bottom:1px solid #e3c98f55;box-shadow:0 6px 24px #0008}
+.brand{background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+main{padding-bottom:118px}
+.panel,.card{position:relative;background:var(--washi),linear-gradient(155deg,#1b1f42f2,#0d1128f5);
+  border:1px solid #e3c98f4d;border-radius:18px;box-shadow:0 16px 44px #0009,inset 0 0 0 1px #ffffff10}
+.panel::before,.card::before{content:"";position:absolute;inset:5px;border:1px solid #e3c98f26;border-radius:13px;pointer-events:none}
+button{border-radius:14px;background:var(--washi),linear-gradient(160deg,#23204d,#141733);border-color:#6d5f9e;
+  box-shadow:0 4px 14px #0007,inset 0 1px 0 #ffffff22}
+button:active:not(:disabled){transform:translateY(2px) scale(.98);box-shadow:0 1px 6px #0009}
+.primary{background:linear-gradient(120deg,#8a6fd6,#4e4a80 60%,#3a2f6e);border-color:#c9b3ff}
+.gold-btn{background:var(--gold-foil);border-color:#ffe9b0;color:#2a1d02}
+.eyebrow{color:#e8cf96}
+h1,h2{font-family:var(--serif)}
+.vertical-title{writing-mode:vertical-rl;letter-spacing:.5em;font-family:var(--serif);color:#e8cf96;
+  border-left:1px solid #e3c98f55;padding-left:10px;font-size:15px}
+/* courtyard home */
+.courtyard{position:relative;border:1px solid #e3c98f66;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px #000b;min-height:430px;background:#0b0e24}
+.courtyard>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.court-cast{position:absolute;right:4%;bottom:0;display:flex;align-items:flex-end;z-index:2;pointer-events:none}
+.court-cast .portrait{width:clamp(150px,30vw,240px);filter:drop-shadow(0 14px 28px #000c)}
+.court-cast .portrait.guide{width:clamp(104px,20vw,164px);margin-left:-34px}
+.court-copy{position:relative;z-index:3;padding:26px;max-width:560px}
+.court-copy h1{font-size:clamp(32px,5.4vw,54px);margin:8px 0;text-shadow:0 4px 22px #000}
+.court-copy h1 small{display:block;color:var(--violet);font-size:13px;letter-spacing:.34em;margin-top:12px;font-family:var(--sans)}
+.hud-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.hud-pill{display:inline-flex;gap:6px;align-items:center;background:#0a0c1acc;border:1px solid #e3c98f66;
+  border-radius:99px;padding:5px 14px 5px 8px;font-weight:700}
+.hud-pill .ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold-foil);color:#2a1d02;font-size:13px}
+.announce{margin:16px 0;border:1px solid #e3c98f88;border-radius:18px;padding:16px 18px;position:relative;overflow:hidden;
+  background:var(--washi),linear-gradient(120deg,#2c2154,#141a3d 60%,#0e2a3d);box-shadow:0 14px 36px #0009}
+.announce::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,#e3c98f33,transparent 70%)}
+.announce h3{margin:4px 0;font-family:var(--serif);font-size:20px}
+/* bottom navigation (mobile-game style) */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;
+  display:flex;gap:2px;padding:7px;border-radius:22px;background:#100e2ae8;border:1px solid #e3c98f66;
+  box-shadow:0 18px 44px #000c;backdrop-filter:blur(10px);max-width:96vw}
+.bottom-nav button{position:relative;border:0;background:transparent;box-shadow:none;border-radius:16px;
+  padding:7px 13px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;color:var(--muted)}
+.bottom-nav button .nic{font-size:20px;line-height:1}
+.bottom-nav button[aria-selected="true"]{background:linear-gradient(160deg,#3a2f6e,#1d1a42);color:#ffe9b0}
+.red-dot{position:absolute;top:5px;right:9px;width:9px;height:9px;border-radius:50%;background:#ff5d73;box-shadow:0 0 0 2px #100e2a,0 0 10px #ff5d73}
+/* rarity frames */
+.rarity{position:absolute;top:12px;right:12px;z-index:2;font-family:var(--serif);font-weight:900;letter-spacing:.12em;
+  padding:2px 10px;border-radius:8px;font-size:13px}
+.rarity.SSR{background:var(--gold-foil);color:#2a1d02;box-shadow:0 0 18px #e3c98f88}
+.rarity.SR{background:linear-gradient(120deg,#8a6fd6,#c9b3ff);color:#1c1038;box-shadow:0 0 14px #b9a5ff77}
+.card.rarity-ssr{border-color:#e3c98f;box-shadow:0 16px 44px #0009,0 0 26px #e3c98f33}
+.card.rarity-sr{border-color:#b9a5ff}
+/* scene objects + inventory */
+.scene-object{position:absolute;transform:translate(-50%,-50%);width:52px;height:52px;min-height:52px;border-radius:16px;
+  padding:0;display:grid;place-items:center;font-size:23px;z-index:3;
+  background:radial-gradient(circle at 50% 32%,#3a2f6ecc,#12142ee0 72%);border:1.5px solid #e3c98fb0;
+  box-shadow:0 8px 20px #000a,0 0 16px #e3c98f33}
+.scene-object:hover{transform:translate(-50%,-50%) scale(1.1)}
+.scene-object .hs-label{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:11.5px;color:var(--silver);background:#0a0c1ad9;border:1px solid #e3c98f55;border-radius:99px;padding:2px 9px;pointer-events:none}
+.scene-object.done{border-color:#2f6b4f;color:var(--ok);opacity:.82}
+.scene-object.lit{box-shadow:0 0 30px #f0d9a0cc,0 8px 20px #000a;border-color:#ffe9b0}
+.scene-object.guide-target{animation:guidepulse 1.15s ease-in-out infinite;z-index:5}
+@keyframes guidepulse{0%,100%{box-shadow:0 0 0 0 #ffe9b0aa,0 0 22px #e3c98f88}50%{box-shadow:0 0 0 13px #ffe9b000,0 0 34px #e3c98fcc}}
+.guide-ring{animation:guidepulse 1.15s ease-in-out infinite!important;border-color:#ffe9b0!important}
+.inventory-bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:11px 14px;border-radius:16px;
+  border:1px solid #e3c98f55;background:var(--washi),linear-gradient(120deg,#191638,#0d1128)}
+.inventory-bar .inv-label{font-size:12px;letter-spacing:.2em;color:#e8cf96}
+.item-chip{display:inline-flex;gap:7px;align-items:center;border-radius:13px;padding:8px 13px;min-height:46px;font-weight:700}
+.item-chip[aria-pressed="true"]{border-color:#ffe9b0;background:linear-gradient(120deg,#5a4a1e,#2c2154);box-shadow:0 0 18px #e3c98f66}
+.coach{border:1px solid #ffe9b0;border-radius:14px;padding:11px 15px;margin:12px 0;background:linear-gradient(120deg,#38301ae6,#1d1840e6);
+  display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+/* puzzles */
+.puzzle-modal{width:min(620px,96vw)}
+.star-board{position:relative;height:300px;border-radius:16px;overflow:hidden;border:1px solid #554a96;
+  background:radial-gradient(600px 300px at 50% 0%,#232a5e,#0a0d20)}
+.star-node{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;min-height:54px;border-radius:50%;
+  display:grid;place-items:center;font-size:24px;color:#cfc2ff;background:radial-gradient(circle,#b9a5ff33,#141830cc 70%);border:1px solid #b9a5ff88}
+.star-node.lit{color:#2a1d02;background:radial-gradient(circle,#fff3cf,#e3c98f 72%);border-color:#ffe9b0;box-shadow:0 0 26px #e3c98fcc}
+.ring-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.gear-btn{width:104px;height:104px;min-height:104px;border-radius:50%;font-size:15px;position:relative;
+  background:radial-gradient(circle,#2c2760 0 34%,#171a38 36% 68%,#3a2f6e 70%);border:2px dashed #e3c98f99}
+.gear-btn .moon{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:20px;color:#ffe9b0}
+.gear-btn .rot{display:block;transition:transform .35s ease;font-size:30px}
+.rune-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.rune-card{height:82px;min-height:82px;font-size:32px;border-radius:14px;
+  background:var(--washi),linear-gradient(160deg,#2c2760,#141733);border:1.5px solid #6d5f9e}
+.rune-card.flipped{background:linear-gradient(160deg,#4a3f8a,#23204d);border-color:#c9b3ff;color:#ffe9b0}
+.rune-card.matched{border-color:#ffe9b0;color:#ffe9b0;box-shadow:0 0 18px #e3c98f77;opacity:.92}
+/* rule trials */
+.shadow-track{position:relative;height:74px;border-radius:16px;overflow:hidden;margin:16px 0;
+  background:linear-gradient(180deg,#1d1740,#0a0d20);border:1px solid #554a96}
+.shadow-zone{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#e3c98f55,#e3c98f22);
+  border-left:2px solid #ffe9b0;border-right:2px solid #ffe9b0}
+.shadow-figure{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:40px;filter:drop-shadow(0 0 12px #b9a5ff);transition:none}
+.door-glow{position:absolute;right:5%;top:12%;font-size:44px;filter:drop-shadow(0 0 18px #e3c98f)}
+.bell-banner{text-align:center;font-family:var(--serif);font-size:20px;padding:13px;border-radius:14px;margin:14px 0;
+  border:1px solid #554a96;background:#141733;transition:background .2s,border-color .2s}
+.bell-banner.tolling{background:#4a1f33;border-color:#ff9d9d;color:#ffd7d7;animation:bellshake .32s ease-in-out infinite}
+@keyframes bellshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.stones{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.stone{width:58px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+  background:radial-gradient(ellipse at 50% 32%,#3d4a7a,#171a38 74%);border:1.5px solid #6d5f9e;color:var(--muted)}
+.stone.done{border-color:#ffe9b0;color:#ffe9b0;box-shadow:0 0 18px #e3c98f88}
+.settle-rays{position:relative;overflow:hidden}
+.settle-rays::before{content:"";position:absolute;inset:-40%;pointer-events:none;opacity:.16;
+  background:repeating-conic-gradient(from 0deg at 50% 38%,#e3c98f 0 6deg,transparent 6deg 18deg);
+  animation:rays 26s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+  .courtyard{min-height:520px}
+  .court-cast{right:0;opacity:.96}
+  .court-cast .portrait{width:clamp(128px,42vw,180px)}
+  .scene-object{width:46px;height:46px;min-height:46px;font-size:20px}
+  .bottom-nav button{padding:7px 9px}
+  .rune-card{height:70px;min-height:70px}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
@@ -150,6 +279,7 @@ input[type="range"]{accent-color:var(--violet);width:180px;min-height:44px}
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
+<div id="petals" aria-hidden="true"></div>
 <div class="fog" aria-hidden="true"></div>
 <header>
   <div class="brand">幽玄星夜<small>NOCTURNE OF THE UNSEEN</small></div>
@@ -160,6 +290,7 @@ input[type="range"]{accent-color:var(--violet);width:180px;min-height:44px}
 </header>
 <main id="app" aria-live="polite"></main>
 <div id="overlay"></div>
+<nav id="bottomNav" aria-label="Main"></nav>
 <div class="footer" id="footer"></div>
 <script>
 "use strict";
@@ -167,18 +298,18 @@ input[type="range"]{accent-color:var(--violet);width:180px;min-height:44px}
 /* Pure game data + rules. No DOM access in this block so tests can load it directly. */
 var SAVE_KEY="notu-save-v2";
 var LEGACY_KEY="notu-proto";
-var SAVE_VERSION=2;
+var SAVE_VERSION=3;
 
 var STRINGS={
 zh:{
   footer:"原創神秘幻想 RPG · 進度僅保存在此瀏覽器（localStorage），非雲端存檔",
   langBtn:"English",soundOn:"🔊 音效開",soundOff:"🔇 音效關",
-  eyebrow:"星夜序章 · 垂直切片",heroTitle:"在未知凝視你之前，<br>先學會凝視未知。",
+  eyebrow:"星夜序章 · 庭院基地",heroTitle:"在未知凝視你之前，<br>先學會凝視未知。",
   heroDesc:"踏入幽玄星夜。從基地出發，調查異常領域、拼合規則、承受失序侵蝕，帶回禁忌遺物與契約夥伴，逐步接近世界真相。",
   enterBase:"進入觀測者基地",continueExpedition:"繼續進行中的探索",
-  howTo:"操作方式",howToBody:"點擊場景中發光的調查點蒐集線索；在筆記本回顧分類；在推理台把「真規則／證據／行動準則」拼合起來。失序值到達 100 會被迫撤離。隨時可以撤離保住已得線索。鍵盤可用 Tab 移動、Enter 確認。",
+  howTo:"操作方式",howToBody:"點場景物件拾取道具，在下方道具欄選取後再點物件使用；機關小遊戲要親手操作。蒐集線索後拼合規則，再進入規則試煉親自驗證。失序 100 被迫撤離，可隨時主動撤離。鍵盤 Tab 移動、Enter 確認。",
   tutorialTitle:"調查員守則",tutorialOk:"我明白了，開始調查",
-  tutorialBody:"1. 點擊場景熱點調查，線索會記進筆記本並分類。2. 蒐集至少 3 條線索後，前往推理台拼合規則——答錯會增加失序。3. 失序越高越危險，100 時被迫撤離且獎勵減半；你也可以主動撤離。4. 帶回的遺物可在基地鑑定並配置，夥伴與研究能改變下一次探索。",
+  tutorialBody:"跟著金色光圈走：先進入異常領域，拾取道具（例如火柴），在道具欄選取它，再點場景物件使用（例如點亮油燈）。解開機關、蒐集線索、拼合規則，最後親自驗證規則——影子與鐘聲都會真的動起來。失序到 100 會被迫撤離。",
   base:"觀測者基地",baseDesc:"星塵落在結界之外。這裡是你的據點：選擇異常領域、鑑定遺物、與夥伴契約、進行研究。",
   insight:"洞察",expeditions:"探索次數",bestGrade:"最佳評級",none:"—",
   tabZones:"異常領域",tabRelics:"遺物收藏",tabCompanion:"契約夥伴",tabResearch:"研究與能力",tabLog:"旅程紀錄",tabSettings:"設定",
@@ -193,7 +324,7 @@ zh:{
   unlock:"解鎖研究",unlocked:"已解鎖",cost:"需要洞察",notEnough:"洞察不足",
   logEmpty:"尚無旅程紀錄。你的第一次探索將寫在這裡。",
   settings:"設定",volume:"音量",mute:"靜音",reset:"重置存檔",resetWarn:"重置會清除全部進度、遺物、夥伴與研究，且無法復原。確定要重置嗎？",
-  resetConfirm:"確定重置",cancel:"取消",saveNote:"存檔版本 v2，保存在此瀏覽器。舊版原型存檔會自動遷移，不會遺失遺物與夥伴。",
+  resetConfirm:"確定重置",cancel:"取消",saveNote:"存檔版本 v3，保存在此瀏覽器。v2 與舊版原型存檔會自動遷移，不會遺失遺物、夥伴與進度。",
   backBase:"返回基地",retreat:"撤離",notebook:"線索筆記本",deduce:"前往推理台",
   disorder:"失序值",cluesFound:"已蒐集線索",phaseExplore:"調查階段",phaseDeduce:"推理階段",phaseAction:"行動抉擇",
   examine:"調查",alreadyExamined:"已調查過",riskySpot:"高風險調查點",
@@ -220,19 +351,37 @@ zh:{
   abilityEcho:"回聲視域",abilityEchoDesc:"進入領域時，自動標亮一個尚未調查的調查點。",
   abilityCalm:"靜心訓練",abilityCalmDesc:"所有失序增加量減少 25%。",
   logClear:"完成領域",logRetreat:"撤離領域",logForced:"失序爆發被迫撤離",logUnlock:"解鎖研究",logAppraise:"鑑定遺物",logCompanion:"與夥伴契約",
-  version:"版本 0.2.0 · 垂直切片",
-  features:["異常調查","規則推理","禁忌物回收"],
-  featuresDesc:["點擊場景熱點蒐集線索，判斷哪些現象值得相信。","把觀察拼合成規則，承擔判斷的後果。","帶回遺物與夥伴，研究解鎖新的探索方式。"]
+  version:"版本 0.3.0 · 手遊化大改",
+  courtyard:"星夜庭院",announcement:"異常速報",eventTitle:"午夜觀測站異常再啟",
+  eventDesc:"圓頂之下星圖錯位，影子比本體慢了三秒。拾取道具、解開機關，親自驗證規則。",
+  enterNow:"立即前往",navHome:"庭院",navZones:"領域",navRelics:"遺物",navCompanion:"夥伴",navResearch:"研究",navMore:"紀錄",
+  inventory:"道具欄",inventoryEmpty:"道具欄是空的——點場景物件拾取道具",selectedItem:"已選取",useHint:"選取道具後，點場景物件使用",
+  pickedUp:"取得道具",wrongUse:"這樣用沒有效果，異常似乎注意到你了。",needSelect:"先在道具欄選取道具，再點這個物件。",
+  alreadyDone:"已經處理過了。",objectLocked:"還缺少關鍵道具或前置機關。",
+  puzzle:"機關",puzzleSolved:"機關解開了！",puzzleWrong:"機關拒絕了你的嘗試。",puzzleClose:"先離開機關",
+  puzzleBonus:"機關獎勵（結算）",starPuzzle:"星圖連線",starDesc:"依油燈映出的順序，依序點亮六顆星。點錯會增加失序。",
+  ringPuzzle:"鐘塔齒輪校準",ringDesc:"點齒輪轉動 45°，讓三枚月紋同時對齊金色刻線，再按下校準。",
+  ringCheck:"校準齒輪",runePuzzle:"符文記憶翻牌",runeDesc:"翻開兩張相同的符文配對。配錯會增加少量失序。",
+  ruleTrial:"規則試煉",phaseRule:"規則試煉",
+  shadowCatch:"抓住影子",shadowDesc:"影子比本體慢三秒。等影子滑進金色區域的瞬間按下按鈕，把它釘在倒影之門上。",
+  bellStep:"踏石前進",bellDesc:"鐘聲響起時不能移動！在寂靜的空檔踏石前進，走完四步。鐘聲中移動會被拖回起點並增加失序。",
+  bellTolling:"🔔 鐘聲響起——不要動！",bellSafe:"寂靜空檔——現在前進",stepProgress:"踏石進度",
+  trialSuccess:"規則驗證成功！場景依你的理解改變了。",trialFail:"時機不對，異常趁隙靠近。",retryTrial:"再試一次",
+  skipGuide:"跳過引導",guideEnter:"點這裡進入異常領域",guidePickup:"點發光的物件拾取道具",
+  guideSelect:"在道具欄選取剛拾取的道具",guideUse:"再點場景物件使用道具，解開第一個機關",
+  rarity:"稀有度",mechanisms:"已解機關",itemsHeld:"持有道具",
+  features:["密室機關","規則試煉","禁忌物回收"],
+  featuresDesc:["拾取道具、用在正確的物件上，親手打開密室的每一道機關。","影子與鐘聲真的會動——拼合規則後，親自驗證它。","帶回遺物與夥伴，研究解鎖新的探索方式。"]
 },
 en:{
   footer:"Original mystery-fantasy RPG · Progress is saved only in this browser (localStorage), not in the cloud",
   langBtn:"繁體中文",soundOn:"🔊 Sound on",soundOff:"🔇 Sound off",
-  eyebrow:"PROLOGUE · VERTICAL SLICE",heroTitle:"Before the unknown<br>looks back, learn to observe.",
+  eyebrow:"PROLOGUE · COURTYARD OUTPOST",heroTitle:"Before the unknown<br>looks back, learn to observe.",
   heroDesc:"Enter the Nocturne. Set out from your outpost, investigate anomalous zones, piece together their rules, endure reality erosion, and bring back forbidden relics and contracted companions.",
   enterBase:"Enter the Observer Outpost",continueExpedition:"Continue the expedition in progress",
-  howTo:"How to play",howToBody:"Click the glowing investigation points in each scene to gather clues. Review them, sorted, in your notebook. At the deduction board, assemble the true rule, its evidence, and your course of action. If Disorder reaches 100 you are forced out. You may retreat at any time to keep your clues. Keyboard: Tab to move, Enter to confirm.",
+  howTo:"How to play",howToBody:"Click scene objects to pick up items; select an item in the inventory bar, then click an object to use it. Mechanism puzzles are hands-on. Gather clues, assemble the rule, then enter the Rule Trial to test it yourself. At 100 Disorder you are forced out; retreat anytime. Keyboard: Tab + Enter.",
   tutorialTitle:"Investigator's Protocol",tutorialOk:"Understood — begin",
-  tutorialBody:"1. Click scene hotspots to investigate; clues are filed in your notebook by category. 2. With at least 3 clues, assemble the rule at the deduction board — wrong answers raise Disorder. 3. At 100 Disorder you are forced out with halved rewards; retreating early is always an option. 4. Appraise and equip relics at base; companions and research change your next expedition.",
+  tutorialBody:"Follow the golden rings: enter a zone, pick up an item (such as matches), select it in your inventory, then use it on a scene object (such as lighting the lamp). Solve mechanisms, gather clues, assemble the rule, then test it yourself — shadows and bells really move. At 100 Disorder you are forced out.",
   base:"Observer Outpost",baseDesc:"Stardust settles beyond the ward. Choose an anomalous zone, appraise relics, contract companions, and conduct research.",
   insight:"Insight",expeditions:"Expeditions",bestGrade:"Best grade",none:"—",
   tabZones:"Anomalous Zones",tabRelics:"Relic Collection",tabCompanion:"Companions",tabResearch:"Research",tabLog:"Expedition Log",tabSettings:"Settings",
@@ -247,7 +396,7 @@ en:{
   unlock:"Unlock research",unlocked:"Unlocked",cost:"Insight required",notEnough:"Not enough Insight",
   logEmpty:"No expedition log yet. Your first expedition will be written here.",
   settings:"Settings",volume:"Volume",mute:"Mute",reset:"Reset save",resetWarn:"Resetting erases all progress, relics, companions and research. This cannot be undone. Reset anyway?",
-  resetConfirm:"Yes, reset",cancel:"Cancel",saveNote:"Save version v2, stored in this browser. Legacy prototype saves migrate automatically; relics and companions are preserved.",
+  resetConfirm:"Yes, reset",cancel:"Cancel",saveNote:"Save version v3, stored in this browser. v2 and legacy prototype saves migrate automatically; relics, companions and progress are preserved.",
   backBase:"Return to Outpost",retreat:"Retreat",notebook:"Clue Notebook",deduce:"Go to Deduction Board",
   disorder:"Disorder",cluesFound:"Clues found",phaseExplore:"Investigation",phaseDeduce:"Deduction",phaseAction:"Decision",
   examine:"Investigate",alreadyExamined:"Already investigated",riskySpot:"High-risk point",
@@ -274,18 +423,36 @@ en:{
   abilityEcho:"Echo Sight",abilityEchoDesc:"On entering a zone, one unexamined investigation point is highlighted.",
   abilityCalm:"Stillmind Training",abilityCalmDesc:"All Disorder gains are reduced by 25%.",
   logClear:"Cleared zone",logRetreat:"Retreated from zone",logForced:"Forced out by Disorder",logUnlock:"Unlocked research",logAppraise:"Appraised relic",logCompanion:"Contracted a companion",
-  version:"Version 0.2.0 · Vertical Slice",
-  features:["Anomaly Investigation","Rule Deduction","Forbidden Relics"],
-  featuresDesc:["Click scene hotspots to gather clues and decide what deserves trust.","Assemble observations into rules — and face the consequences.","Bring home relics and companions; research unlocks new ways to explore."]
+  version:"Version 0.3.0 · Mobile-game overhaul",
+  courtyard:"Starlit Courtyard",announcement:"ANOMALY BULLETIN",eventTitle:"The Observatory Anomaly Rekindles",
+  eventDesc:"Beneath the dome the star chart slips, and shadows lag three seconds behind. Take items, solve mechanisms, test the rule yourself.",
+  enterNow:"Go Now",navHome:"Courtyard",navZones:"Zones",navRelics:"Relics",navCompanion:"Companion",navResearch:"Research",navMore:"Log",
+  inventory:"Inventory",inventoryEmpty:"Inventory is empty — click scene objects to pick up items",selectedItem:"Selected",useHint:"Select an item, then click a scene object to use it",
+  pickedUp:"Item obtained",wrongUse:"That does nothing — and the anomaly seems to notice you.",needSelect:"Select an item in your inventory first, then click this object.",
+  alreadyDone:"Already dealt with.",objectLocked:"A key item or prerequisite mechanism is missing.",
+  puzzle:"Mechanism",puzzleSolved:"Mechanism solved!",puzzleWrong:"The mechanism rejects your attempt.",puzzleClose:"Leave the mechanism",
+  puzzleBonus:"Mechanism bonus (at settlement)",starPuzzle:"Star Chart Link",starDesc:"Light the six stars in the order the lamp revealed. Wrong stars raise Disorder.",
+  ringPuzzle:"Belfry Gear Calibration",ringDesc:"Click a gear to turn it 45°. Align all three moon marks with the gold line, then calibrate.",
+  ringCheck:"Calibrate Gears",runePuzzle:"Rune Memory",runeDesc:"Flip two matching runes to pair them. Mismatches raise a little Disorder.",
+  ruleTrial:"Rule Trial",phaseRule:"Rule Trial",
+  shadowCatch:"Catch the Shadow",shadowDesc:"The shadow lags three seconds behind its body. Press the instant it slides into the golden zone to pin it to the reflected door.",
+  bellStep:"Step Across",bellDesc:"Never move while the bell tolls! Cross four stepping stones during the silence. Moving during a toll drags you back and raises Disorder.",
+  bellTolling:"🔔 The bell tolls — freeze!",bellSafe:"Silence — move now",stepProgress:"Stepping stones",
+  trialSuccess:"Rule verified! The scene changes according to your understanding.",trialFail:"Wrong timing — the anomaly slips closer.",retryTrial:"Try Again",
+  skipGuide:"Skip guide",guideEnter:"Tap here to enter the anomalous zone",guidePickup:"Tap the glowing object to pick up an item",
+  guideSelect:"Select the item you just picked up",guideUse:"Now tap a scene object to use it and solve the first mechanism",
+  rarity:"Rarity",mechanisms:"Mechanisms solved",itemsHeld:"Items held",
+  features:["Escape-Room Mechanisms","Rule Trials","Forbidden Relics"],
+  featuresDesc:["Pick up items and use them on the right objects to open every mechanism yourself.","Shadows and bells really move — assemble the rule, then test it in person.","Bring home relics and companions; research unlocks new ways to explore."]
 }};
 
 var RELICS={
-  needle:{icon:"◇",
+  needle:{icon:"◇",rarity:"SSR",
     name:{zh:"逆時星針",en:"Chronostar Needle"},
     desc:{zh:"針尖永遠指向三分鐘前的星空。握著它，錯誤的判斷會先被時間察覺。",en:"Its tip always points at the sky of three minutes ago. Held tight, time notices your mistakes before you do."},
     effect:{zh:"配置時：推理錯誤造成的失序增加減半。",en:"While equipped: Disorder from a wrong deduction is halved."},
     source:{zh:"午夜觀測站",en:"Midnight Observatory"}},
-  bellcore:{icon:"♪",
+  bellcore:{icon:"♪",rarity:"SR",
     name:{zh:"霧鐘芯",en:"Mist Bell Core"},
     desc:{zh:"沉沒鐘樓的鐘芯，表面凝著不散的霧。靠近異常時會發出只有你聽得見的低鳴。",en:"The core of the sunken belfry's bell, filmed with undying mist. Near an anomaly it hums only for you."},
     effect:{zh:"配置時：調查高風險點不再增加失序。",en:"While equipped: investigating high-risk points no longer raises Disorder."},
@@ -301,6 +468,117 @@ var ABILITIES={
   echo:{cost:25,nameKey:"abilityEcho",descKey:"abilityEchoDesc"},
   calm:{cost:35,nameKey:"abilityCalm",descKey:"abilityCalmDesc"}
 };
+
+
+var ITEMS={
+  matches:{icon:"🔥",name:{zh:"防潮火柴",en:"Waterproof Matches"}},
+  brassKey:{icon:"🗝",name:{zh:"黃銅鑰匙",en:"Brass Key"}},
+  gear:{icon:"⚙",name:{zh:"星紋齒輪",en:"Star-etched Gear"}},
+  crank:{icon:"⟳",name:{zh:"鐵搖柄",en:"Iron Crank"}},
+  bellClapper:{icon:"♪",name:{zh:"霧鐘舌",en:"Mist Bell Clapper"}}
+};
+/* Escape-room interactables per zone: pickup / use(item->flag[+gives]) / puzzle */
+var ZONE_OBJECTS={
+  observatory:[
+    {id:"drawer",x:13,y:76,icon:"🗄",kind:"pickup",gives:"matches",
+     label:{zh:"值班抽屜",en:"Duty drawer"},
+     text:{zh:"抽屜裡有一盒防潮火柴，盒面寫著：「光到之處，星圖自現。」",en:"Inside: waterproof matches. The box reads: 'Where light reaches, the chart reveals itself.'"}},
+    {id:"keyhook",x:31,y:44,icon:"🗝",kind:"pickup",gives:"brassKey",
+     label:{zh:"鑰匙掛鉤",en:"Key hook"},
+     text:{zh:"掛鉤上只剩一把黃銅鑰匙，齒紋像一排小星星。",en:"One brass key remains; its teeth are cut like tiny stars."}},
+    {id:"lamp",x:87,y:68,icon:"🪔",kind:"use",requires:"matches",flag:"lampLit",
+     label:{zh:"星圖油燈",en:"Chart oil lamp"},
+     text:{zh:"油燈亮起，牆上浮現六顆星的連線順序——那是望遠鏡星圖的密碼。",en:"The lamp flares; six stars appear on the wall in sequence — the telescope chart's code."},
+     lockedText:{zh:"油燈是冷的。需要火源才能點亮。",en:"The lamp is cold. It needs a flame."}},
+    {id:"cabinet",x:64,y:50,icon:"🚪",kind:"use",requires:"brassKey",flag:"cabinetOpen",gives:"gear",
+     label:{zh:"上鎖的星圖櫃",en:"Locked chart cabinet"},
+     text:{zh:"鑰匙轉動，櫃門彈開：裡面躺著一枚星紋齒輪，邊緣還帶著機油。",en:"The key turns; the cabinet springs open on a star-etched gear, still oiled."},
+     lockedText:{zh:"櫃門鎖著，鎖孔是星形。需要一把鑰匙。",en:"Locked, with a star-shaped keyhole. You need a key."}},
+    {id:"clockwork",x:16,y:54,icon:"⚙",kind:"use",requires:"gear",flag:"clockFixed",
+     label:{zh:"停擺鐘的機芯",en:"Frozen clock works"},
+     text:{zh:"齒輪卡入機芯，秒針開始正向走動——影子卻還停在三秒前的位置。",en:"The gear seats home; the second hand runs forward again — but the shadows still lag three seconds behind."},
+     lockedText:{zh:"機芯缺了一枚齒輪，空轉著發出空洞的聲響。",en:"A gear is missing; the works spin hollowly."}},
+    {id:"telescopePuzzle",x:50,y:13,icon:"✦",kind:"puzzle",puzzle:"star",requiresFlag:"lampLit",
+     label:{zh:"望遠鏡星圖機關",en:"Telescope star mechanism"},
+     lockedText:{zh:"星圖一片漆黑。先點亮油燈，看清連線順序。",en:"The chart is dark. Light the lamp to reveal the sequence first."}}
+  ],
+  belfry:[
+    {id:"boatbox",x:9,y:64,icon:"🧰",kind:"pickup",gives:"matches",
+     label:{zh:"沉船工具箱",en:"Sunken toolbox"},
+     text:{zh:"工具箱裡有防潮火柴和一張濕透的便條：「霧裡的燈，照的是水下。」",en:"Waterproof matches, and a soaked note: 'A lamp in mist lights what is underwater.'"}},
+    {id:"crankPickup",x:20,y:82,icon:"⟳",kind:"pickup",gives:"crank",
+     label:{zh:"石縫中的搖柄",en:"Crank in the stones"},
+     text:{zh:"石縫裡卡著一支鐵搖柄，握把被磨得發亮。",en:"An iron crank wedged in the stones, its grip worn bright."}},
+    {id:"shrinelamp",x:90,y:70,icon:"🏮",kind:"use",requires:"matches",flag:"lampLit",
+     label:{zh:"湖畔石燈籠",en:"Lakeside stone lantern"},
+     text:{zh:"石燈籠亮起，霧裡浮現四枚符文的影子——聖歌譜機關的提示。",en:"The stone lantern glows; four rune shadows surface in the mist — a hint for the hymn mechanism."},
+     lockedText:{zh:"石燈籠裡只剩冷灰。需要火源。",en:"Only cold ash inside. It needs a flame."}},
+    {id:"winch",x:56,y:64,icon:"🎡",kind:"use",requires:"crank",flag:"plaqueRaised",gives:"bellClapper",
+     label:{zh:"絞盤",en:"Winch"},
+     text:{zh:"搖柄轉動，鐵鏈嘩啦作響，水下銘牌被拉出水面，底下掛著霧鐘舌。",en:"The crank turns, chains rattle, and the submerged plaque rises — with the Mist Bell Clapper hanging beneath it."},
+     lockedText:{zh:"絞盤缺了搖柄，轉不動。",en:"The winch has no crank; it will not turn."}},
+    {id:"belluse",x:55,y:23,icon:"🔔",kind:"use",requires:"bellClapper",flag:"bellReady",
+     label:{zh:"無舌的霧鐘",en:"Tongueless mist bell"},
+     text:{zh:"鐘舌裝回的瞬間，鐘身輕顫——下一聲鐘響，將決定你能不能移動。",en:"As the clapper seats, the bell trembles — the next toll will decide whether you may move."},
+     lockedText:{zh:"鐘沒有舌，敲不出聲。銘牌之下似乎藏著什麼。",en:"The bell has no tongue. Something hangs beneath the plaque."}},
+    {id:"hymnPuzzle",x:87,y:45,icon:"♫",kind:"puzzle",puzzle:"rune",requiresFlag:"lampLit",
+     label:{zh:"聖歌譜符文機關",en:"Hymn rune mechanism"},
+     lockedText:{zh:"符文在霧裡看不清。先點亮石燈籠。",en:"The runes are unreadable in mist. Light the stone lantern first."}},
+    {id:"ringPuzzle",x:64,y:15,icon:"⚙",kind:"puzzle",puzzle:"rings",requiresFlag:"plaqueRaised",
+     label:{zh:"鐘塔齒輪組",en:"Belfry gear assembly"},
+     lockedText:{zh:"齒輪組被水下鐵鏈鎖住。先轉動絞盤升起銘牌。",en:"The gears are chained underwater. Raise the plaque with the winch first."}}
+  ]
+};
+var STAR_ORDER=[0,2,5,1,4,3];
+var RING_START=[45,135,270];
+var RING_TARGET=[0,90,180];
+var RUNE_SYMBOLS=["☾","✦","❀","♆"];
+function zoneObjects(zoneId){return ZONE_OBJECTS[zoneId]||[];}
+function objectById(zoneId,objectId){
+  var list=zoneObjects(zoneId);
+  for(var i=0;i<list.length;i++)if(list[i].id===objectId)return list[i];
+  return null;
+}
+/* Pure escape-room resolution: what happens when itemId is used on an object. */
+function useItemResult(zoneId,objectId,itemId,flags){
+  var obj=objectById(zoneId,objectId);
+  if(!obj)return {ok:false,reason:"no-object"};
+  flags=flags||{};
+  if(obj.kind!=="use")return {ok:false,reason:"not-usable"};
+  if(obj.flag&&flags[obj.flag])return {ok:false,reason:"already-done"};
+  if(!itemId)return {ok:false,reason:"no-item-selected"};
+  if(itemId!==obj.requires)return {ok:false,reason:"wrong-item"};
+  return {ok:true,flag:obj.flag,gives:obj.gives||null,consumes:itemId==="matches"?false:true};
+}
+function starStepCorrect(step,starIndex){return STAR_ORDER[step]===starIndex;}
+function ringsAligned(angles){
+  for(var i=0;i<RING_TARGET.length;i++)if(((angles[i]%360)+360)%360!==RING_TARGET[i])return false;
+  return true;
+}
+function runeDeck(seed){
+  var deck=RUNE_SYMBOLS.concat(RUNE_SYMBOLS),x=seed||7;
+  function rnd(){x=(x*1103515245+12345)%2147483648;return x/2147483648;}
+  for(var i=deck.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}
+  return deck;
+}
+function runePair(deck,a,b){return a!==b&&deck[a]===deck[b];}
+/* Rule-trial judges (pure): shadow position 0..100, bell phase "toll"|"safe". */
+function shadowCatchSuccess(pos,score){
+  var half=score===3?9:6;
+  return pos>=50-half&&pos<=50+half;
+}
+function bellStepSuccess(phase){return phase==="safe";}
+function ensureRunFields(runObj){
+  if(!runObj)return runObj;
+  if(!Array.isArray(runObj.items))runObj.items=[];
+  if(!runObj.flags||typeof runObj.flags!=="object")runObj.flags={};
+  if(!Array.isArray(runObj.puzzlesSolved))runObj.puzzlesSolved=[];
+  if(typeof runObj.puzzleBonus!=="number")runObj.puzzleBonus=0;
+  if(!Array.isArray(runObj.clues))runObj.clues=[];
+  if(typeof runObj.disorder!=="number")runObj.disorder=0;
+  if(!runObj.phase)runObj.phase="explore";
+  return runObj;
+}
 
 var ZONES=[
 {
@@ -423,10 +701,11 @@ function defaultSave(){
 function migrateSave(raw,legacyRaw){
   var s=defaultSave();
   if(raw&&typeof raw==="object"){
-    if(raw.version===SAVE_VERSION){
+    if(raw.version===SAVE_VERSION||raw.version===2){
       for(var k in s){if(raw[k]!==undefined)s[k]=raw[k];}
       s.version=SAVE_VERSION;
       if(!s.audio)s.audio={muted:false,volume:0.7};
+      if(s.run)ensureRunFields(s.run);
       return s;
     }
   }
@@ -610,34 +889,120 @@ function belfrySVG(){
   +'</svg>';
 }
 function investigatorSVG(){
-  return '<svg viewBox="0 0 160 220" role="img" aria-label="Investigator">'
-  +'<defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3577"/><stop offset="1" stop-color="#171a38"/></linearGradient></defs>'
-  +'<ellipse cx="80" cy="212" rx="46" ry="7" fill="#000" opacity=".45"/>'
-  +'<path d="M80 62 C52 70 42 96 40 140 L34 210 L126 210 L120 140 C118 96 108 70 80 62Z" fill="url(#coat)" stroke="#6d5bb5"/>'
-  +'<path d="M80 66 L64 210 M80 66 L96 210" stroke="#e3c98f" stroke-width="2" opacity=".75"/>'
-  +'<path d="M58 96 q22 12 44 0 l-4 20 q-18 9 -36 0Z" fill="#e3c98f" opacity=".9"/>'
-  +'<circle cx="80" cy="46" r="24" fill="#e8d5c0"/>'
-  +'<path d="M54 44 a26 26 0 0 1 52 0 l3 20 q-10-16-16-24 q-13 7-26 1 q-6 8-10 23Z" fill="#241e52"/>'
-  +'<circle cx="71" cy="48" r="2.6" fill="#241e52"/><circle cx="89" cy="48" r="2.6" fill="#241e52"/>'
-  +'<path d="M74 59 q6 4 12 0" stroke="#9a6a5a" stroke-width="2" fill="none" stroke-linecap="round"/>'
-  /* lantern in hand */
-  +'<path d="M118 118 q18 8 20 26" stroke="#3d3577" stroke-width="11" fill="none" stroke-linecap="round"/>'
-  +'<g><rect x="126" y="146" width="24" height="32" rx="6" fill="#1a1c38" stroke="#e3c98f"/><circle cx="138" cy="162" r="8" fill="#f0d9a0"/><circle cx="138" cy="162" r="17" fill="#f0d9a0" opacity=".22"/><path d="M130 146 a8 8 0 0 1 16 0" stroke="#e3c98f" fill="none"/></g>'
-  +'<circle cx="80" cy="128" r="7" fill="none" stroke="#e3c98f" stroke-width="2"/><path d="M80 121 v14 M73 128 h14" stroke="#e3c98f" stroke-width="1.6"/>'
+  return '<svg viewBox="0 0 200 280" role="img" aria-label="Investigator">'
+  +'<defs><linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3f8a"/><stop offset=".55" stop-color="#2c2760"/><stop offset="1" stop-color="#141733"/></linearGradient>'
+  +'<linearGradient id="robeIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e7d5"/><stop offset="1" stop-color="#cbb894"/></linearGradient></defs>'
+  +'<ellipse cx="100" cy="270" rx="58" ry="8" fill="#000" opacity=".5"/>'
+  /* layered robe with wide sleeves */
+  +'<path d="M100 84 C66 92 50 122 46 168 L38 268 L162 268 L154 168 C150 122 134 92 100 84Z" fill="url(#robe)" stroke="#8a76c9" stroke-width="1.6"/>'
+  +'<path d="M100 88 L76 268 M100 88 L124 268" stroke="#e3c98f" stroke-width="2.2" opacity=".8"/>'
+  +'<path d="M84 92 L100 128 L116 92 L108 86 L100 104 L92 86Z" fill="#f2e7d5"/>'
+  /* sleeves */
+  +'<path d="M58 112 C34 128 26 164 34 196 L62 188 C56 160 58 134 66 120Z" fill="#372e6e" stroke="#8a76c9"/>'
+  +'<path d="M142 112 C166 128 174 164 166 196 L138 188 C144 160 142 134 134 120Z" fill="#372e6e" stroke="#8a76c9"/>'
+  +'<path d="M36 190 q13 7 26 2 M164 190 q-13 7-26 2" stroke="#e3c98f" stroke-width="2.4" fill="none"/>'
+  /* sash + cord + star pendant */
+  +'<path d="M62 158 q38 14 76 0 l-3 24 q-35 12-70 0Z" fill="#8f2f4a"/>'
+  +'<path d="M62 166 q38 13 76 0" stroke="#e3c98f" stroke-width="2" fill="none"/>'
+  +'<path d="M100 182 v26" stroke="#e3c98f" stroke-width="2"/><path d="M100 208 l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#e3c98f"/>'
+  /* cloud-wave hem embroidery */
+  +'<g fill="none" stroke="#b9a5ff" stroke-width="2" opacity=".75"><path d="M52 244 a12 9 0 0 1 24 0 a12 9 0 0 1 24 0 a12 9 0 0 1 24 0 a12 9 0 0 1 24 0"/><path d="M58 258 a11 8 0 0 1 22 0 a11 8 0 0 1 22 0 a11 8 0 0 1 22 0 a11 8 0 0 1 22 0"/></g>'
+  /* head, hair, ornament */
+  +'<circle cx="100" cy="58" r="27" fill="#f0dcc4"/>'
+  +'<path d="M70 56 a30 30 0 0 1 60 0 l5 34 q-9-22-17-32 q-18 10-36 2 q-8 10-12 30Z" fill="#1d1740"/>'
+  +'<circle cx="100" cy="26" r="11" fill="#1d1740"/><path d="M88 20 q12-9 24 0" stroke="#e3c98f" stroke-width="2.4" fill="none"/>'
+  +'<path d="M112 18 l16-8 M114 26 l17-3" stroke="#e3c98f" stroke-width="2.4" stroke-linecap="round"/>'
+  +'<circle cx="130" cy="9" r="4" fill="#f2a7c3"/><circle cx="133" cy="23" r="3.4" fill="#f2a7c3"/>'
+  +'<path d="M84 60 q5-4 10 0 M106 60 q5-4 10 0" stroke="#241e52" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="89" cy="63" r="2.7" fill="#241e52"/><circle cx="111" cy="63" r="2.7" fill="#241e52"/>'
+  +'<ellipse cx="80" cy="70" rx="5" ry="3" fill="#f2a7c3" opacity=".55"/><ellipse cx="120" cy="70" rx="5" ry="3" fill="#f2a7c3" opacity=".55"/>'
+  +'<path d="M94 74 q6 4 12 0" stroke="#9a5a6a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+  /* folding fan in left hand, lantern in right */
+  +'<g transform="rotate(-18 40 196)"><path d="M40 196 L14 162 a34 34 0 0 1 52 0Z" fill="#f2e7d5" stroke="#c9a85e"/><path d="M40 196 L24 166 M40 196 L40 162 M40 196 L56 166" stroke="#c9a85e" stroke-width="1.6"/><circle cx="40" cy="176" r="5" fill="#8f2f4a"/></g>'
+  +'<path d="M150 178 q16 6 18 24" stroke="#372e6e" stroke-width="12" fill="none" stroke-linecap="round"/>'
+  +'<g><rect x="156" y="202" width="28" height="38" rx="13" fill="#1a1c38" stroke="#e3c98f" stroke-width="1.8"/>'
+  +'<path d="M158 214 h24 M158 227 h24" stroke="#e3c98f" stroke-width="1.4" opacity=".8"/>'
+  +'<circle cx="170" cy="221" r="9" fill="#f0d9a0"/><circle cx="170" cy="221" r="20" fill="#f0d9a0" opacity=".22"/>'
+  +'<path d="M162 202 a8 8 0 0 1 16 0" stroke="#e3c98f" fill="none" stroke-width="2"/></g>'
   +'</svg>';
 }
 function guideSVG(){
-  return '<svg viewBox="0 0 160 220" role="img" aria-label="Silent Guide">'
-  +'<ellipse cx="80" cy="212" rx="40" ry="6" fill="#000" opacity=".5"/>'
-  +'<path d="M80 34 C50 44 40 84 42 128 L36 210 q14-10 24 0 q10-10 20 0 q10-10 20 0 q10-10 24 0 L118 128 C120 84 110 44 80 34Z" fill="#0d0f24" stroke="#554a96"/>'
-  +'<ellipse cx="80" cy="66" rx="21" ry="26" fill="#05060f"/>'
-  +'<circle cx="72" cy="64" r="3" fill="#e8e2ff"/><circle cx="88" cy="64" r="3" fill="#e8e2ff"/>'
-  +'<path d="M56 44 a28 30 0 0 1 48 0" stroke="#b9a5ff" stroke-width="2.4" fill="none" opacity=".8"/>'
-  +'<path d="M42 118 q-16 10-14 30" stroke="#0d0f24" stroke-width="11" fill="none" stroke-linecap="round"/>'
-  +'<g><rect x="16" y="148" width="22" height="30" rx="6" fill="#12142e" stroke="#b9a5ff"/><circle cx="27" cy="163" r="7" fill="#cfc2ff"/><circle cx="27" cy="163" r="16" fill="#b9a5ff" opacity=".2"/></g>'
-  +'<path d="M64 150 l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1Z" fill="#e3c98f" opacity=".9"/>'
+  return '<svg viewBox="0 0 200 280" role="img" aria-label="Silent Guide">'
+  +'<defs><linearGradient id="guideRobe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23204d"/><stop offset="1" stop-color="#080a1c"/></linearGradient></defs>'
+  +'<ellipse cx="100" cy="270" rx="52" ry="7" fill="#000" opacity=".55"/>'
+  +'<path d="M100 52 C62 64 48 110 50 162 L42 268 q15-12 29 0 q14-12 29 0 q15-12 29 0 q14-12 29 0 L150 162 C152 110 138 64 100 52Z" fill="url(#guideRobe)" stroke="#6d5bb5" stroke-width="1.6"/>'
+  +'<path d="M100 58 L82 268 M100 58 L118 268" stroke="#b9a5ff" stroke-width="1.8" opacity=".65"/>'
+  +'<path d="M66 150 q34 13 68 0 l-3 20 q-31 11-62 0Z" fill="#3a2f6e"/><path d="M66 158 q34 12 68 0" stroke="#e3c98f" stroke-width="1.8" fill="none"/>'
+  +'<g fill="none" stroke="#8fb7d9" stroke-width="2" opacity=".6"><path d="M56 238 a11 8 0 0 1 22 0 a11 8 0 0 1 22 0 a11 8 0 0 1 22 0 a11 8 0 0 1 22 0"/></g>'
+  /* hood + mask-like face */
+  +'<path d="M64 84 a38 42 0 0 1 72 0 l4 26 q-40-16-80 0Z" fill="#141733" stroke="#6d5bb5"/>'
+  +'<ellipse cx="100" cy="88" rx="25" ry="31" fill="#05060f"/>'
+  +'<circle cx="90" cy="86" r="3.6" fill="#e8e2ff"/><circle cx="110" cy="86" r="3.6" fill="#e8e2ff"/>'
+  +'<path d="M88 104 q12 7 24 0" stroke="#b9a5ff" stroke-width="1.8" fill="none" opacity=".7"/>'
+  +'<path d="M72 58 a34 34 0 0 1 56 0" stroke="#e3c98f" stroke-width="2.2" fill="none" opacity=".85"/>'
+  +'<path d="M100 40 l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#e3c98f"/>'
+  /* paper umbrella */
+  +'<g transform="rotate(14 158 120)"><path d="M104 122 a56 30 0 0 1 108 0 q-13-8-27 0 q-13-8-27 0 q-14-8-27 0 q-14-8-27 0Z" fill="#2c2760" stroke="#b9a5ff"/>'
+  +'<path d="M158 94 v96 q0 12-12 10" stroke="#c9a85e" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+  +'<path d="M158 96 L118 120 M158 96 L198 120 M158 96 V122" stroke="#b9a5ff" stroke-width="1.4" opacity=".8"/></g>'
+  /* lantern + paper crane */
+  +'<path d="M54 150 q-18 10-16 34" stroke="#141733" stroke-width="12" fill="none" stroke-linecap="round"/>'
+  +'<g><rect x="24" y="184" width="27" height="36" rx="13" fill="#12142e" stroke="#b9a5ff" stroke-width="1.8"/>'
+  +'<circle cx="37" cy="202" r="8.5" fill="#cfc2ff"/><circle cx="37" cy="202" r="19" fill="#b9a5ff" opacity=".22"/></g>'
+  +'<path d="M132 196 l22-12-8 16 14 4-18 4-4 12-5-13-15-3 13-5Z" fill="#f2e7d5" opacity=".92"/>'
   +'</svg>';
 }
+
+function cloudBand(y,scale,color,opacity){
+  var out='<g fill="'+color+'" opacity="'+opacity+'" transform="translate(0 '+y+') scale('+scale+')">';
+  for(var i=0;i<5;i++){var x=i*190-40;
+    out+='<path d="M'+x+' 26 a26 17 0 0 1 42-14 a30 20 0 0 1 52 4 a24 15 0 0 1 34 10 Z"/>';
+  }
+  return out+'</g>';
+}
+function courtyardSVG(){
+  return '<svg class="bg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Starlit courtyard">'
+  +'<defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18204e"/><stop offset=".55" stop-color="#241a4a"/><stop offset="1" stop-color="#0b0e24"/></linearGradient>'
+  +'<linearGradient id="croof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f6e"/><stop offset="1" stop-color="#171a38"/></linearGradient></defs>'
+  +'<rect width="1000" height="520" fill="url(#csky)"/>'+starField(61,150,1000,520)
+  +'<circle cx="852" cy="86" r="86" fill="#e9dcb4" opacity=".32"/><circle cx="852" cy="86" r="40" fill="#f7edd2"/>'
+  +'<circle cx="838" cy="76" r="8" fill="#e2d3ac"/><circle cx="866" cy="98" r="6" fill="#e2d3ac"/>'
+  +cloudBand(120,1.05,"#4a3f8a",.5)+cloudBand(196,.8,"#372e6e",.55)
+  /* observatory hall with tiled roof */
+  +'<g><rect x="330" y="300" width="340" height="150" fill="#1d1f42" stroke="#554a96"/>'
+  +'<path d="M300 308 Q500 218 700 308 L664 330 Q500 262 336 330Z" fill="url(#croof)" stroke="#8a76c9"/>'
+  +'<path d="M408 262 A92 74 0 0 1 592 262Z" fill="#332c66" stroke="#8a76c9"/>'
+  +'<g transform="rotate(-22 505 224)"><rect x="462" y="212" width="118" height="20" rx="9" fill="#8f7fd0"/><rect x="566" y="207" width="28" height="30" rx="7" fill="#e3c98f"/></g>'
+  +'<g fill="#f0d9a0"><rect x="372" y="340" width="38" height="62" rx="18" opacity=".95"/><rect x="590" y="340" width="38" height="62" rx="18" opacity=".65"/></g>'
+  +'<rect x="472" y="352" width="56" height="98" rx="26" fill="#12142e" stroke="#e3c98f" stroke-width="2"/>'
+  +'<circle cx="516" cy="402" r="5" fill="#e3c98f"/>'
+  +'<g stroke="#e3c98f" stroke-width="1.6" opacity=".8"><path d="M330 300 h340 M352 330 v120 M648 330 v120"/></g></g>'
+  /* pine trees */
+  +'<g stroke="#241e52" stroke-width="13" stroke-linecap="round"><path d="M150 452 C146 392 158 348 140 306"/><path d="M876 452 C882 396 868 356 888 316"/></g>'
+  +'<g fill="#1e3a3a"><ellipse cx="128" cy="292" rx="86" ry="34"/><ellipse cx="176" cy="264" rx="64" ry="27"/><ellipse cx="104" cy="330" rx="62" ry="25"/>'
+  +'<ellipse cx="896" cy="300" rx="82" ry="32"/><ellipse cx="850" cy="272" rx="58" ry="24"/><ellipse cx="922" cy="338" rx="56" ry="23"/></g>'
+  +'<g fill="#f2a7c3" opacity=".8"><circle cx="96" cy="276" r="5"/><circle cx="150" cy="252" r="4"/><circle cx="196" cy="288" r="4.5"/><circle cx="866" cy="258" r="4.5"/><circle cx="916" cy="292" r="5"/><circle cx="838" cy="300" r="4"/></g>'
+  /* stone lanterns */
+  +'<g><path d="M238 452 v-56 M222 452 h32 M226 396 h24" stroke="#4a4278" stroke-width="9" stroke-linecap="round"/>'
+  +'<rect x="222" y="356" width="32" height="34" rx="7" fill="#232048" stroke="#8a76c9"/><circle cx="238" cy="373" r="9" fill="#f0d9a0"/><circle cx="238" cy="373" r="24" fill="#f0d9a0" opacity=".2"/>'
+  +'<path d="M210 358 L238 334 L266 358Z" fill="#332c66" stroke="#8a76c9"/></g>'
+  +'<g><path d="M764 452 v-56 M748 452 h32 M752 396 h24" stroke="#4a4278" stroke-width="9" stroke-linecap="round"/>'
+  +'<rect x="748" y="356" width="32" height="34" rx="7" fill="#232048" stroke="#8a76c9"/><circle cx="764" cy="373" r="9" fill="#f0d9a0"/><circle cx="764" cy="373" r="24" fill="#f0d9a0" opacity=".2"/>'
+  +'<path d="M736 358 L764 334 L792 358Z" fill="#332c66" stroke="#8a76c9"/></g>'
+  /* hanging lantern string */
+  +'<path d="M60 150 Q500 226 940 140" stroke="#e3c98f" stroke-width="1.6" fill="none" opacity=".65"/>'
+  +'<g>'+[150,300,450,600,750,880].map(function(x,i){var y=168+Math.sin(i*1.1)*16;
+      return '<rect x="'+(x-13)+'" y="'+y+'" width="26" height="34" rx="13" fill="#8f2f4a" stroke="#e3c98f"/><circle cx="'+x+'" cy="'+(y+17)+'" r="7" fill="#f0d9a0"/><circle cx="'+x+'" cy="'+(y+17)+'" r="19" fill="#f0d9a0" opacity=".18"/>';
+    }).join("")+'</g>'
+  /* ground, stone path, pond waves */
+  +'<rect y="448" width="1000" height="72" fill="#10142e"/>'
+  +'<path d="M452 520 L486 450 L516 450 L556 520Z" fill="#2e2860"/>'
+  +'<g fill="#3a3670"><ellipse cx="496" cy="466" rx="26" ry="7"/><ellipse cx="502" cy="488" rx="32" ry="8"/><ellipse cx="508" cy="510" rx="38" ry="9"/></g>'
+  +'<g fill="none" stroke="#8fb7d9" stroke-width="2.2" opacity=".5"><path d="M40 478 a16 9 0 0 1 32 0 a16 9 0 0 1 32 0 a16 9 0 0 1 32 0"/><path d="M760 484 a16 9 0 0 1 32 0 a16 9 0 0 1 32 0 a16 9 0 0 1 32 0 a16 9 0 0 1 32 0"/></g>'
+  +'<ellipse cx="260" cy="462" rx="280" ry="24" fill="#9a8fd0" opacity=".12"/><ellipse cx="760" cy="474" rx="300" ry="26" fill="#7f96c8" opacity=".1"/>'
+  +'</svg>';
+}
+
 function heroSVG(){
   return '<svg viewBox="0 0 520 340" role="img" aria-label="Nocturne key art" preserveAspectRatio="xMidYMid slice">'
   +'<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161c44"/><stop offset="1" stop-color="#0a0d20"/></linearGradient></defs>'
@@ -661,8 +1026,10 @@ function loadSave(){
   return migrateSave(raw,legacy);
 }
 var save=loadSave();
+if(save.run)ensureRunFields(save.run);
 var ui={screen:save.run?"scene":"home",tab:"zones",feedback:null,lastResult:null,
-        picks:{},eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false};
+        picks:{},eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false,
+        selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null};
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function t(k){return (STRINGS[save.lang]&&STRINGS[save.lang][k])||STRINGS.zh[k]||k;}
 function L(obj){return obj?(obj[save.lang]||obj.zh||""):"";}
@@ -735,13 +1102,13 @@ function statsHTML(){
     +'<div class="stat"><span>'+t("insight")+'</span><b>✦ '+save.insight+'</b></div>'
     +'<div class="stat"><span>'+t("expeditions")+'</span><b>'+save.runs+'</b></div>'
     +'<div class="stat"><span>'+t("bestGrade")+'</span><b>'+(save.bestGrade||t("none"))+'</b></div>'
-    +'<div class="stat"><span>'+t("version")+'</span><b>0.2.0</b></div></div>';
+    +'<div class="stat"><span>'+t("version")+'</span><b>0.3.0</b></div></div>';
 }
 function hudHTML(){
   var r=run(),z=zone();
   return '<div class="hud">'
     +'<span class="pill gold">'+t("zoneNo")+" "+z.no+" · "+esc(L(z.name))+'</span>'
-    +'<span class="pill">'+(r.phase==="explore"?t("phaseExplore"):r.phase==="deduce"?t("phaseDeduce"):t("phaseAction"))+'</span>'
+    +'<span class="pill">'+(r.phase==="explore"?t("phaseExplore"):r.phase==="deduce"?t("phaseDeduce"):r.phase==="rule"?t("phaseRule"):t("phaseAction"))+'</span>'
     +'<div class="meter"><label><span>'+t("cluesFound")+'</span><span>'+r.clues.length+" / "+z.hotspots.length+'</span></label>'
     +'<div class="bar"><div class="fill" style="width:'+(r.clues.length/z.hotspots.length*100)+'%"></div></div></div>'
     +'<div class="meter disorder"><label><span>'+t("disorder")+'</span><span>'+r.disorder+' / 100</span></label>'
@@ -753,15 +1120,40 @@ function feedbackHTML(){
 }
 
 /* ---------- screens ---------- */
+function hudPillsHTML(){
+  return '<div class="hud-pills">'
+    +'<span class="hud-pill"><span class="ic">✦</span>'+t("insight")+" "+save.insight+'</span>'
+    +'<span class="hud-pill"><span class="ic">◷</span>'+t("expeditions")+" "+save.runs+'</span>'
+    +'<span class="hud-pill"><span class="ic">♛</span>'+t("bestGrade")+" "+(save.bestGrade||t("none"))+'</span>'
+    +'<span class="hud-pill"><span class="ic">v</span>0.3.0</span></div>';
+}
+function coachHTML(){
+  if(!ui.guideStep)return "";
+  var msg=ui.guideStep===1?t("guideEnter"):ui.guideStep===2?t("guidePickup"):ui.guideStep===3?t("guideSelect"):t("guideUse");
+  return '<div class="coach" role="status"><span>✦ '+msg+'</span>'
+    +'<button class="small ghost" data-action="guide-skip">'+t("skipGuide")+'</button></div>';
+}
 function renderHome(){
   var cont=run()?'<button class="gold-btn" data-action="continue">'+t("continueExpedition")+' →</button>':"";
-  return '<section class="hero fade-in"><div>'
-    +'<div class="eyebrow">'+t("eyebrow")+'</div><h1>'+t("heroTitle")+'<small>NOCTURNE OF THE UNSEEN</small></h1>'
-    +'<p class="muted">'+t("heroDesc")+'</p>'+statsHTML()
-    +'<div class="row"><button class="primary" data-action="base">'+t("enterBase")+' ↗</button>'+cont+'</div>'
-    +'<p class="faint">'+t("howTo")+'：'+t("howToBody")+'</p></div>'
-    +'<div class="hero-art">'+heroSVG()+'</div></section>'
-    +'<section class="grid">'+t("features").map(function(f,i){
+  var firstZone=ZONES[0];
+  return '<section class="courtyard fade-in">'+courtyardSVG()
+    +'<div class="court-copy"><div class="eyebrow">'+t("eyebrow")+" · "+t("courtyard")+'</div>'
+    +'<h1>'+t("heroTitle")+'<small>NOCTURNE OF THE UNSEEN</small></h1>'
+    +hudPillsHTML()
+    +'<p class="muted" style="text-shadow:0 2px 10px #000">'+t("heroDesc")+'</p>'
+    +'<div class="row"><button class="gold-btn'+(ui.guideStep===1?" guide-ring":"")+'" data-action="enter" data-zone="'+firstZone.id+'">'
+    +t("enterNow")+"："+esc(L(firstZone.name))+' →</button>'+cont
+    +'<button class="primary" data-action="base">'+t("enterBase")+'</button></div></div>'
+    +'<div class="court-cast"><div class="portrait">'+investigatorSVG()+'</div>'
+    +(save.companion.obtained?'<div class="portrait guide">'+guideSVG()+'</div>':"")
+    +'</div></section>'
+    +coachHTML()
+    +'<section class="announce"><div class="eyebrow">📣 '+t("announcement")+'</div>'
+    +'<h3>'+t("eventTitle")+'</h3><p class="muted" style="margin:4px 0">'+t("eventDesc")+'</p>'
+    +'<div class="row"><button class="small gold-btn" data-action="enter" data-zone="'+firstZone.id+'">'+t("enterNow")+' →</button>'
+    +'<span class="faint">'+t("howTo")+'：'+t("howToBody")+'</span></div></section>'
+    +renderZones()
+    +'<section class="grid" style="margin-top:14px">'+t("features").map(function(f,i){
         return '<article class="card"><div class="eyebrow">✦ 0'+(i+1)+'</div><h3>'+esc(f)+'</h3><p>'+esc(t("featuresDesc")[i])+'</p></article>';
       }).join("")+'</section>';
 }
@@ -802,7 +1194,7 @@ function renderRelics(){
   if(!ids.length)return '<div class="empty">'+t("relicEmpty")+'</div>';
   return '<div class="grid">'+ids.map(function(id){
     var r=RELICS[id],st=save.relics[id],equipped=save.equippedRelic===id;
-    return '<article class="card"><div class="eyebrow">'+r.icon+" "+t("tabRelics")+'</div><h3>'+esc(L(r.name))+'</h3>'
+    return '<article class="card rarity-'+r.rarity.toLowerCase()+'"><span class="rarity '+r.rarity+'">'+r.rarity+'</span><div class="eyebrow">'+r.icon+" "+t("tabRelics")+'</div><h3>'+esc(L(r.name))+'</h3>'
       +'<p>'+esc(L(r.desc))+'</p><p class="faint">'+t("relicSource")+"："+esc(L(r.source))+'</p>'
       +(st.appraised
         ?'<span class="pill ok">'+t("appraised")+'</span><p><b>'+t("relicEffect")+'：</b>'+esc(L(r.effect))+'</p>'
@@ -814,7 +1206,7 @@ function renderRelics(){
 }
 function renderCompanion(){
   if(!save.companion.obtained)return '<div class="empty">'+t("companionEmpty")+'</div>';
-  return '<div class="panel"><div class="portrait-row"><div class="portrait">'+guideSVG()+'</div><div>'
+  return '<div class="panel rarity-ssr" style="position:relative"><span class="rarity SSR">SSR</span><div class="portrait-row"><div class="portrait">'+guideSVG()+'</div><div>'
     +'<div class="eyebrow">'+COMPANION.icon+" "+t("tabCompanion")+'</div><h2 style="margin:4px 0">'+esc(L(COMPANION.name))+'</h2>'
     +'<p class="muted">'+esc(L(COMPANION.desc))+'</p>'
     +'<span class="pill gold">'+t("bond")+" Lv."+save.companion.bond+'</span>'
@@ -859,8 +1251,31 @@ function echoHintId(){
   for(var i=0;i<z.hotspots.length;i++)if(r.clues.indexOf(z.hotspots[i].id)<0)return z.hotspots[i].id;
   return null;
 }
+function objectDone(obj){
+  var r=run();if(!r)return false;
+  if(obj.kind==="pickup")return !!r.flags["taken_"+obj.id];
+  if(obj.kind==="use")return !!r.flags[obj.flag];
+  if(obj.kind==="puzzle")return r.puzzlesSolved.indexOf(obj.puzzle)>=0;
+  return false;
+}
+function guideObjectId(){
+  if(ui.guideStep===2)return run()&&run().zoneId==="belfry"?"boatbox":"drawer";
+  if(ui.guideStep===4)return run()&&run().zoneId==="belfry"?"shrinelamp":"lamp";
+  return null;
+}
+function inventoryHTML(){
+  var r=run();if(!r)return "";
+  var chips=r.items.map(function(id){
+    var it=ITEMS[id];if(!it)return "";
+    return '<button class="item-chip'+(ui.guideStep===3?" guide-ring":"")+'" data-action="select-item" data-item="'+id+'" aria-pressed="'+(ui.selectedItem===id)+'">'
+      +it.icon+" "+esc(L(it.name))+'</button>';
+  }).join("");
+  return '<div class="inventory-bar"><span class="inv-label">🎒 '+t("inventory")+'</span>'
+    +(chips||'<span class="faint">'+t("inventoryEmpty")+'</span>')
+    +'<span class="faint">'+(ui.selectedItem?t("selectedItem")+"："+esc(L(ITEMS[ui.selectedItem].name))+" · ":"")+t("useHint")+'</span></div>';
+}
 function renderScene(){
-  var r=run(),z=zone(),hint=echoHintId();
+  var r=run(),z=zone(),hint=echoHintId(),guideObj=guideObjectId();
   var hotspots=z.hotspots.map(function(h){
     var done=r.clues.indexOf(h.id)>=0;
     return '<button class="hotspot'+(done?" done":"")+(h.risky&&!done?" risky":"")+(hint===h.id?" hinted":"")+'" '
@@ -868,28 +1283,126 @@ function renderScene(){
       +'aria-label="'+esc(t("examine")+"："+L(h.label)+(done?"（"+t("alreadyExamined")+"）":""))+'">'
       +(done?"✓":h.icon)+'<span class="hs-label">'+esc(L(h.label))+'</span></button>';
   }).join("");
+  var objects=zoneObjects(z.id).map(function(o){
+    var done=objectDone(o);
+    var lit=(o.id==="lamp"||o.id==="shrinelamp")&&r.flags.lampLit;
+    var icon=o.id==="cabinet"&&done?"🔓":done?"✓":o.icon;
+    return '<button class="scene-object'+(done?" done":"")+(lit?" lit":"")+(guideObj===o.id?" guide-target":"")+'" '
+      +'style="left:'+o.x+'%;top:'+o.y+'%" data-action="object" data-object="'+o.id+'" '
+      +'aria-label="'+esc(L(o.label))+'">'+icon
+      +'<span class="hs-label">'+esc(L(o.label))+'</span></button>';
+  }).join("");
   var body="";
   if(r.phase==="explore"){
-    body='<p class="narrative">'+esc(L(z.intro))+'</p>'+feedbackHTML()
+    body=coachHTML()+'<p class="narrative">'+esc(L(z.intro))+'</p>'+feedbackHTML()
       +(hint?'<p><span class="pill gold">✦ '+t("echoHint")+'</span></p>':"")
+      +inventoryHTML()
       +'<div class="row"><button class="primary" data-action="to-deduce" '+(r.clues.length>=3?"":"disabled")+'>'+t("deduce")+' →</button>'
       +(r.clues.length<3?'<span class="faint">'+t("needClues")+"（"+r.clues.length+" / 3）</span>":"")
+      +'<span class="pill gold">'+t("mechanisms")+" "+r.puzzlesSolved.length+'</span>'
       +'<button data-action="notebook">📓 '+t("notebook")+"（"+r.clues.length+"）</button>"
       +'<button class="ghost" data-action="retreat">'+t("retreat")+'</button></div>';
   }else if(r.phase==="deduce"){
     body=renderDeduce();
+  }else if(r.phase==="rule"){
+    body=renderRuleTrial();
   }else if(r.phase==="action"){
     body=renderAction();
   }
   return '<div class="fade-in"><div class="spread"><div><div class="eyebrow">'+t("zoneNo")+" "+z.no+'</div>'
     +'<h1 style="margin:4px 0">'+esc(L(z.name))+'</h1></div>'
+    +'<div class="vertical-title" aria-hidden="true">'+esc(L(z.name))+'</div>'
     +'<button class="ghost small" data-action="notebook">📓 '+t("notebook")+'</button></div>'
     +hudHTML()
     +'<div class="scene-wrap">'+sceneSVG(z.id)+'<div class="scene-vignette"></div>'
     +'<div class="scene-cast"><div class="portrait">'+investigatorSVG()+'</div>'
     +(save.companion.obtained?'<div class="portrait guide">'+guideSVG()+'</div>':"")
-    +'</div>'+hotspots+'</div>'
+    +'</div>'+hotspots+objects+'</div>'
     +'<div class="panel" style="margin-top:16px">'+body+'</div></div>';
+}
+function renderRuleTrial(){
+  var r=run(),z=zone();
+  var inner="";
+  if(z.id==="observatory"){
+    var half=r.deductionScore===3?9:6;
+    inner='<p class="narrative">'+t("shadowDesc")+'</p>'
+      +'<div class="shadow-track"><div class="door-glow">🚪</div>'
+      +'<div class="shadow-zone" style="left:'+(50-half)+'%;width:'+(half*2)+'%"></div>'
+      +'<div class="shadow-figure" id="shadowFigure" style="left:'+ui.shadowPos+'%">👤</div></div>'
+      +'<div class="row"><button class="gold-btn" data-action="rule-catch">✦ '+t("shadowCatch")+'</button></div>';
+  }else{
+    var stones="";
+    for(var i=0;i<4;i++)stones+='<div class="stone'+(i<ui.bellSteps?" done":"")+'">'+(i<ui.bellSteps?"✓":"◯")+'</div>';
+    inner='<p class="narrative">'+t("bellDesc")+'</p>'
+      +'<div class="bell-banner'+(ui.bellPhase==="toll"?" tolling":"")+'" id="bellBanner">'
+      +(ui.bellPhase==="toll"?t("bellTolling"):t("bellSafe"))+'</div>'
+      +'<div class="faint" style="text-align:center">'+t("stepProgress")+" "+ui.bellSteps+" / 4</div>"
+      +'<div class="stones">'+stones+'</div>'
+      +'<div class="row" style="justify-content:center"><button class="gold-btn" data-action="rule-step">👣 '+t("bellStep")+'</button></div>';
+  }
+  return '<div class="eyebrow">✦ '+t("ruleTrial")+'</div><h2>'+t("ruleTrial")+" · "+esc(L(z.name))+'</h2>'
+    +feedbackHTML()+inner
+    +'<div class="row" style="margin-top:14px"><button data-action="notebook">📓 '+t("notebook")+'</button>'
+    +'<button class="ghost" data-action="retreat">'+t("retreat")+'</button></div>';
+}
+function renderPuzzle(){
+  var pz=ui.puzzle;if(!pz)return "";
+  var title=pz.type==="star"?t("starPuzzle"):pz.type==="rings"?t("ringPuzzle"):t("runePuzzle");
+  var desc=pz.type==="star"?t("starDesc"):pz.type==="rings"?t("ringDesc"):t("runeDesc");
+  var body="";
+  if(pz.type==="star"){
+    var pos=[[16,34],[36,16],[56,36],[76,16],[88,52],[64,74]];
+    body='<p class="faint">'+STAR_ORDER.map(function(n){return n+1;}).join(" → ")+'</p>'
+      +'<div class="star-board">'+starField(97,70,620,300).replace(/^/,'<svg viewBox="0 0 620 300" style="position:absolute;inset:0;width:100%;height:100%">')+'</svg>'
+      +pos.map(function(xy,i){
+        var lit=pz.step>STAR_ORDER.indexOf(i);
+        return '<button class="star-node'+(lit?" lit":"")+'" style="left:'+xy[0]+'%;top:'+xy[1]+'%" data-action="puzzle-star" data-star="'+i+'" aria-label="Star '+(i+1)+'">✦</button>';
+      }).join("")+'</div>';
+  }else if(pz.type==="rings"){
+    body='<div class="ring-row">'+pz.angles.map(function(a,i){
+      return '<button class="gear-btn" data-action="puzzle-ring" data-ring="'+i+'" aria-label="Gear '+(i+1)+'">'
+        +'<span class="moon">☾</span><span class="rot" style="transform:rotate('+a+'deg)">⚙</span>'+a+'°</button>';
+    }).join("")+'</div>'
+    +'<div class="row" style="justify-content:center"><button class="gold-btn" data-action="puzzle-ring-check">'+t("ringCheck")+'</button></div>';
+  }else if(pz.type==="rune"){
+    body='<div class="rune-grid">'+pz.deck.map(function(sym,i){
+      var flipped=pz.flipped.indexOf(i)>=0||pz.matched.indexOf(i)>=0;
+      var matched=pz.matched.indexOf(i)>=0;
+      return '<button class="rune-card'+(flipped?" flipped":"")+(matched?" matched":"")+'" data-action="puzzle-rune" data-card="'+i+'" aria-label="Rune card '+(i+1)+'">'
+        +(flipped?sym:"❀")+'</button>';
+    }).join("")+'</div>';
+  }
+  return '<div class="modal-backdrop"><div class="modal panel puzzle-modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'
+    +'<div class="eyebrow">⚙ '+t("puzzle")+'</div><h2 style="margin:4px 0">'+title+'</h2>'
+    +'<p class="muted">'+desc+'</p>'+feedbackHTML()+body
+    +'<div class="row" style="margin-top:14px"><button class="ghost" data-action="puzzle-close">'+t("puzzleClose")+'</button></div>'
+    +'</div></div>';
+}
+function renderBottomNav(){
+  var nav=document.getElementById("bottomNav");if(!nav)return;
+  var unappraised=Object.keys(save.relics).some(function(id){return save.relics[id].obtained&&!save.relics[id].appraised;});
+  var canResearch=Object.keys(ABILITIES).some(function(id){return !save.abilities[id]&&save.insight>=ABILITIES[id].cost;});
+  function item(action,tab,icon,label,dot,selected){
+    return '<button data-action="'+action+'"'+(tab?' data-tab="'+tab+'"':"")+' aria-selected="'+!!selected+'">'
+      +'<span class="nic">'+icon+'</span>'+label+(dot?'<span class="red-dot"></span>':"")+'</button>';
+  }
+  nav.className="bottom-nav";
+  nav.innerHTML=
+    item("nav-home",null,"🏮",t("navHome"),false,ui.screen==="home")
+    +item("nav-tab","zones","🌀",t("navZones"),!!run(),ui.screen==="base"&&ui.tab==="zones")
+    +item("nav-tab","relics","◇",t("navRelics"),unappraised,ui.screen==="base"&&ui.tab==="relics")
+    +item("nav-tab","companion","✧",t("navCompanion"),false,ui.screen==="base"&&ui.tab==="companion")
+    +item("nav-tab","research","✦",t("navResearch"),canResearch,ui.screen==="base"&&ui.tab==="research")
+    +item("nav-tab","log","📓",t("navMore"),false,ui.screen==="base"&&ui.tab==="log");
+}
+function initPetals(){
+  var box=document.getElementById("petals");if(!box||box.children.length)return;
+  var html="";
+  for(var i=0;i<16;i++){
+    var left=(i*61)%100,delay=-(i*1.7),dur=11+(i%5)*2.4,size=9+(i%4)*3;
+    html+='<span class="petal" style="left:'+left+'%;width:'+size+'px;height:'+(size-2)+'px;animation-delay:'+delay+'s;animation-duration:'+dur+'s"></span>';
+  }
+  box.innerHTML=html;
 }
 function slotHTML(slot,title){
   var z=zone();
@@ -928,13 +1441,15 @@ function renderSettle(){
     var idx=ZONES.indexOf(z);
     if(idx>=0&&idx<ZONES.length-1&&zoneUnlocked(save,ZONES[idx+1].id)&&!save.cleared[ZONES[idx+1].id])nextZone=ZONES[idx+1];
   }
-  return '<div class="fade-in panel" style="max-width:760px;margin:auto"><div class="eyebrow">'+t("settleTitle")+'</div>'
+  return '<div class="fade-in panel settle-rays" style="max-width:760px;margin:auto"><div class="eyebrow">'+t("settleTitle")+'</div>'
     +'<div class="spread"><h1 style="margin:6px 0">'+title+(z?" · "+esc(L(z.name)):"")+'</h1>'
     +(res.grade?'<div style="text-align:center"><div class="grade">'+res.grade+'</div><div class="faint">'+t("grade")+" · "+(res.firstClear?t("firstClear"):t("repeatClear"))+'</div></div>':"")
     +'</div>'
     +(res.narrative?'<p class="narrative">'+esc(res.narrative)+'</p>':"")
     +'<div class="stats"><div class="stat"><span>'+t("rewardInsight")+'</span><b>✦ +'+(res.reward||0)+'</b></div>'
-    +'<div class="stat"><span>'+t("insight")+'</span><b>✦ '+save.insight+'</b></div></div>'
+    +'<div class="stat"><span>'+t("insight")+'</span><b>✦ '+save.insight+'</b></div>'
+    +(res.puzzleBonus?'<div class="stat"><span>'+t("puzzleBonus")+'</span><b>✦ +'+res.puzzleBonus+'</b></div>':"")
+    +'</div>'
     +(res.newRelic?'<div class="feedback ok">◇ <b>'+t("newRelic")+"："+esc(L(RELICS[z.relic].name))+'</b><br>'+t("relicGot")+'</div>':"")
     +(res.newCompanion?'<div class="feedback ok">✧ <b>'+t("newCompanion")+"："+esc(L(COMPANION.name))+'</b><br>'+t("companionJoined")+'</div>':"")
     +'<div class="row"><button class="primary" data-action="base">'+t("toBase")+'</button>'
@@ -980,7 +1495,9 @@ function render(){
   else if(ui.screen==="settle")app.innerHTML=renderSettle();
   else{ui.screen="home";app.innerHTML=renderHome();}
   document.getElementById("overlay").innerHTML=
-    (ui.showTutorial?renderTutorial():"")+(ui.showNotebook?renderNotebook():"");
+    (ui.showTutorial?renderTutorial():"")+(ui.puzzle?renderPuzzle():"")+(ui.showNotebook?renderNotebook():"");
+  renderBottomNav();
+  syncTrialTimer();
   var vol=document.getElementById("volRange");
   if(vol)vol.addEventListener("input",function(){
     save.audio.volume=Number(vol.value)/100;persist();
@@ -993,9 +1510,12 @@ function setFeedback(kind,html){ui.feedback={kind:kind,html:html};}
 function startRun(zoneId){
   var z=zoneById(zoneId);
   if(!z||!zoneUnlocked(save,zoneId))return;
-  save.run={id:"run-"+Date.now()+"-"+Math.floor(Math.random()*1e6),zoneId:zoneId,
-    phase:"explore",clues:[],disorder:0,deductionScore:null,startedAt:Date.now()};
+  save.run=ensureRunFields({id:"run-"+Date.now()+"-"+Math.floor(Math.random()*1e6),zoneId:zoneId,
+    phase:"explore",clues:[],disorder:0,deductionScore:null,startedAt:Date.now(),
+    items:[],flags:{},puzzlesSolved:[],puzzleBonus:0});
   ui.picks={};ui.eliminated=null;ui.whisperUsed=false;ui.feedback=null;ui.screen="scene";
+  ui.selectedItem=null;ui.puzzle=null;ui.bellSteps=0;
+  if(ui.guideStep===1)ui.guideStep=2;
   persist();sfx(zoneId==="belfry"?"bell":"knock");render();window.scrollTo(0,0);
 }
 function addDisorder(base,opts){
@@ -1008,11 +1528,11 @@ function finishRun(outcome,narrative){
   var r=run();if(!r)return;
   var firstClear=!save.cleared[r.zoneId];
   var res=settleRun(save,r,outcome);
-  ui.lastResult={zoneId:r.zoneId,grade:res.grade,reward:res.reward,
+  ui.lastResult={zoneId:r.zoneId,grade:res.grade,reward:res.reward,puzzleBonus:outcome.retreated?0:(r.puzzleBonus||0),
     newRelic:res.newRelic,newCompanion:res.newCompanion,
     forced:!!outcome.forced,retreated:!!outcome.retreated,
     firstClear:firstClear,narrative:narrative||""};
-  ui.screen="settle";ui.feedback=null;ui.showNotebook=false;
+  ui.screen="settle";ui.feedback=null;ui.showNotebook=false;ui.puzzle=null;ui.selectedItem=null;stopTrialTimer();
   persist();
   sfx(outcome.forced?"danger":"success");
   render();window.scrollTo(0,0);
@@ -1055,7 +1575,7 @@ function submitDeduction(){
   if(score===3){gain=addDisorder(-8,{});setFeedback("ok","✦ "+t("deductionCorrect"));}
   else if(score===2){gain=addDisorder(12,{});setFeedback("warn",t("deductionPartial")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
   else{gain=addDisorder(28,{wrongDeduction:true});setFeedback("bad",t("deductionWrong")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');}
-  r.phase="action";persist();
+  r.phase="rule";ui.bellSteps=0;ui.shadowPos=0;ui.shadowDir=1;persist();
   sfx(score===3?"success":"danger");
   if(checkForced())return;
   render();
@@ -1074,8 +1594,191 @@ function chooseAction(choiceId){
   var a=null;z.actions.forEach(function(x){if(x.id===choiceId)a=x;});
   if(!a)return;
   addDisorder(a.disorder,{});
-  if(r.disorder>=100){finishRun({forced:true,bonus:a.bonus,actionId:a.id},t("forcedBody"));return;}
-  finishRun({bonus:a.bonus,actionId:a.id},L(a.text));
+  var totalBonus=a.bonus+(r.puzzleBonus||0);
+  if(r.disorder>=100){finishRun({forced:true,bonus:totalBonus,actionId:a.id},t("forcedBody"));return;}
+  finishRun({bonus:totalBonus,actionId:a.id},L(a.text));
+}
+
+
+/* ---------- escape-room objects, puzzles, rule trials ---------- */
+function gainItem(itemId){
+  var r=run();if(!r||!ITEMS[itemId])return false;
+  if(r.items.indexOf(itemId)<0)r.items.push(itemId);
+  return true;
+}
+function interactObject(objectId){
+  var r=run(),z=zone();if(!r||r.phase!=="explore")return;
+  ensureRunFields(r);
+  var obj=objectById(z.id,objectId);if(!obj)return;
+  if(obj.kind==="pickup"){
+    if(r.flags["taken_"+obj.id]){setFeedback("warn",t("alreadyDone"));render();return;}
+    r.flags["taken_"+obj.id]=true;gainItem(obj.gives);
+    setFeedback("ok","🎒 <b>"+t("pickedUp")+"："+ITEMS[obj.gives].icon+" "+esc(L(ITEMS[obj.gives].name))+"</b><br>"+esc(L(obj.text)));
+    if(ui.guideStep===2&&(obj.id==="drawer"||obj.id==="boatbox"))ui.guideStep=3;
+    persist();sfx("clue");render();return;
+  }
+  if(obj.kind==="puzzle"){
+    if(r.puzzlesSolved.indexOf(obj.puzzle)>=0){setFeedback("warn",t("alreadyDone"));render();return;}
+    if(obj.requiresFlag&&!r.flags[obj.requiresFlag]){
+      setFeedback("warn","🔒 "+esc(L(obj.lockedText)));sfx("danger");render();return;
+    }
+    openPuzzle(obj.puzzle);return;
+  }
+  if(obj.kind==="use"){
+    if(r.flags[obj.flag]){setFeedback("warn",t("alreadyDone")+" "+esc(L(obj.text)));render();return;}
+    if(!ui.selectedItem){
+      setFeedback("warn","🔒 "+esc(L(obj.lockedText))+"<br>"+t("needSelect"));render();return;
+    }
+    var res=useItemResult(z.id,obj.id,ui.selectedItem,r.flags);
+    if(!res.ok){
+      var gain=addDisorder(3,{});
+      setFeedback("bad",t("wrongUse")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
+      persist();sfx("danger");
+      if(checkForced())return;
+      render();return;
+    }
+    r.flags[res.flag]=true;
+    if(res.consumes){
+      r.items=r.items.filter(function(id){return id!==ui.selectedItem;});
+      ui.selectedItem=null;
+    }
+    var extra="";
+    if(res.gives){gainItem(res.gives);extra="<br>🎒 <b>"+t("pickedUp")+"："+ITEMS[res.gives].icon+" "+esc(L(ITEMS[res.gives].name))+"</b>";}
+    setFeedback("ok","✦ "+esc(L(obj.text))+extra);
+    if(ui.guideStep===4&&(obj.id==="lamp"||obj.id==="shrinelamp"))ui.guideStep=0;
+    persist();sfx("success");render();return;
+  }
+}
+function selectItem(itemId){
+  ui.selectedItem=ui.selectedItem===itemId?null:itemId;
+  if(ui.guideStep===3&&ui.selectedItem)ui.guideStep=4;
+  sfx("click");render();
+}
+function openPuzzle(type){
+  ui.feedback=null;
+  if(type==="star")ui.puzzle={type:"star",step:0};
+  else if(type==="rings")ui.puzzle={type:"rings",angles:RING_START.slice()};
+  else if(type==="rune")ui.puzzle={type:"rune",deck:runeDeck(Date.now()%100000),flipped:[],matched:[],lock:false};
+  sfx("click");render();
+}
+function solvePuzzle(type){
+  var r=run();if(!r)return;
+  if(r.puzzlesSolved.indexOf(type)<0){
+    r.puzzlesSolved.push(type);r.puzzleBonus=(r.puzzleBonus||0)+6;
+  }
+  ui.puzzle=null;
+  setFeedback("ok","⚙ <b>"+t("puzzleSolved")+"</b> "+t("puzzleBonus")+" ✦ +6");
+  persist();sfx("success");render();
+}
+function puzzlePenalty(base){
+  var gain=addDisorder(base,{});
+  setFeedback("bad",t("puzzleWrong")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
+  persist();sfx("danger");
+  if(checkForced()){ui.puzzle=null;return true;}
+  return false;
+}
+function puzzleStar(starIndex){
+  var pz=ui.puzzle;if(!pz||pz.type!=="star")return;
+  if(starStepCorrect(pz.step,starIndex)){
+    pz.step++;ui.feedback=null;sfx("clue");
+    if(pz.step>=STAR_ORDER.length){solvePuzzle("star");return;}
+    render();
+  }else{
+    pz.step=0;
+    if(!puzzlePenalty(4))render();
+  }
+}
+function puzzleRing(index){
+  var pz=ui.puzzle;if(!pz||pz.type!=="rings")return;
+  pz.angles[index]=(pz.angles[index]+45)%360;
+  ui.feedback=null;sfx("click");render();
+}
+function puzzleRingCheck(){
+  var pz=ui.puzzle;if(!pz||pz.type!=="rings")return;
+  if(ringsAligned(pz.angles))solvePuzzle("rings");
+  else if(!puzzlePenalty(4))render();
+}
+function puzzleRune(cardIndex){
+  var pz=ui.puzzle;if(!pz||pz.type!=="rune"||pz.lock)return;
+  if(pz.matched.indexOf(cardIndex)>=0||pz.flipped.indexOf(cardIndex)>=0)return;
+  pz.flipped.push(cardIndex);ui.feedback=null;sfx("click");
+  if(pz.flipped.length<2){render();return;}
+  var a=pz.flipped[0],b=pz.flipped[1];
+  if(runePair(pz.deck,a,b)){
+    pz.matched.push(a,b);pz.flipped=[];sfx("clue");
+    if(pz.matched.length>=pz.deck.length){solvePuzzle("rune");return;}
+    render();
+  }else{
+    pz.lock=true;render();
+    setTimeout(function(){
+      if(!ui.puzzle||ui.puzzle.type!=="rune")return;
+      ui.puzzle.flipped=[];ui.puzzle.lock=false;
+      if(!puzzlePenalty(2))render();
+    },750);
+  }
+}
+/* rule-trial timers: shadow sweep + bell cycle, updated in place (no re-render) */
+function stopTrialTimer(){
+  if(ui.trialTimer){clearInterval(ui.trialTimer);ui.trialTimer=null;}
+}
+function syncTrialTimer(){
+  var r=run();
+  var active=ui.screen==="scene"&&r&&r.phase==="rule";
+  if(!active){stopTrialTimer();return;}
+  if(ui.trialTimer)return;
+  ui.trialTimer=setInterval(function(){
+    var rr=run();
+    if(!rr||rr.phase!=="rule"||ui.screen!=="scene"){stopTrialTimer();return;}
+    if(rr.zoneId==="observatory"){
+      ui.shadowPos+=ui.shadowDir*2.6;
+      if(ui.shadowPos>=100){ui.shadowPos=100;ui.shadowDir=-1;}
+      if(ui.shadowPos<=0){ui.shadowPos=0;ui.shadowDir=1;}
+      var el=document.getElementById("shadowFigure");
+      if(el)el.style.left=ui.shadowPos+"%";
+    }else{
+      var phase=(Date.now()%3000)<1100?"toll":"safe";
+      if(phase!==ui.bellPhase){
+        ui.bellPhase=phase;
+        var banner=document.getElementById("bellBanner");
+        if(banner){
+          banner.className="bell-banner"+(phase==="toll"?" tolling":"");
+          banner.textContent=phase==="toll"?t("bellTolling"):t("bellSafe");
+        }
+        if(phase==="toll")sfx("bell");
+      }
+    }
+  },50);
+}
+function trialSuccess(){
+  var r=run();if(!r)return;
+  r.puzzleBonus=(r.puzzleBonus||0)+8;
+  r.phase="action";stopTrialTimer();
+  setFeedback("ok","✦ <b>"+t("trialSuccess")+"</b> "+t("puzzleBonus")+" ✦ +8");
+  persist();sfx("success");render();
+}
+function ruleCatch(){
+  var r=run();if(!r||r.phase!=="rule")return;
+  if(shadowCatchSuccess(ui.shadowPos,r.deductionScore)){trialSuccess();return;}
+  var gain=addDisorder(10,{});
+  setFeedback("bad",t("trialFail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
+  persist();sfx("danger");
+  if(checkForced())return;
+  render();
+}
+function ruleStep(){
+  var r=run();if(!r||r.phase!=="rule")return;
+  if(bellStepSuccess(ui.bellPhase)){
+    ui.bellSteps++;ui.feedback=null;sfx("clue");
+    if(ui.bellSteps>=4){trialSuccess();return;}
+    render();
+  }else{
+    ui.bellSteps=0;
+    var gain=addDisorder(12,{});
+    setFeedback("bad",t("trialFail")+' <span class="pill danger">'+t("disorderUp")+gain+'</span>');
+    persist();sfx("danger");
+    if(checkForced())return;
+    render();
+  }
 }
 
 /* ---------- events ---------- */
@@ -1101,6 +1804,18 @@ document.addEventListener("click",function(ev){
     case "submit-deduction":submitDeduction();break;
     case "whisper":whisper();break;
     case "choose-action":chooseAction(el.getAttribute("data-choice"));break;
+    case "object":interactObject(el.getAttribute("data-object"));break;
+    case "select-item":selectItem(el.getAttribute("data-item"));break;
+    case "puzzle-star":puzzleStar(Number(el.getAttribute("data-star")));break;
+    case "puzzle-ring":puzzleRing(Number(el.getAttribute("data-ring")));break;
+    case "puzzle-ring-check":puzzleRingCheck();break;
+    case "puzzle-rune":puzzleRune(Number(el.getAttribute("data-card")));break;
+    case "puzzle-close":ui.puzzle=null;ui.feedback=null;render();break;
+    case "rule-catch":ruleCatch();break;
+    case "rule-step":ruleStep();break;
+    case "guide-skip":ui.guideStep=0;render();break;
+    case "nav-home":ui.screen="home";ui.feedback=null;render();window.scrollTo(0,0);break;
+    case "nav-tab":ui.screen="base";ui.tab=el.getAttribute("data-tab");ui.feedback=null;ui.confirmReset=false;render();window.scrollTo(0,0);break;
     case "retreat":finishRun({retreated:true},t("retreatBody"));break;
     case "appraise":{
       var rid=el.getAttribute("data-relic");
@@ -1131,11 +1846,13 @@ document.addEventListener("click",function(ev){
     case "reset-confirm":{
       var lang=save.lang;
       save=defaultSave();save.lang=lang;save.tutorialSeen=true;
+      stopTrialTimer();
       ui={screen:"home",tab:"zones",feedback:null,lastResult:null,picks:{},
-          eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false};
+          eliminated:null,whisperUsed:false,showNotebook:false,showTutorial:false,confirmReset:false,
+          selectedItem:null,puzzle:null,guideStep:0,shadowPos:0,shadowDir:1,bellPhase:"safe",bellSteps:0,trialTimer:null};
       persist();render();window.scrollTo(0,0);break;}
     case "tutorial-ok":
-      save.tutorialSeen=true;ui.showTutorial=false;persist();render();break;
+      save.tutorialSeen=true;ui.showTutorial=false;ui.guideStep=1;ui.screen="home";persist();render();break;
   }
 });
 document.getElementById("langBtn").addEventListener("click",function(){
@@ -1152,9 +1869,13 @@ document.addEventListener("keydown",function(ev){
 /* expose a tiny hook for automated verification */
 window.__notu={getSave:function(){return save;},startRun:startRun,examine:examine,
   submitDeduction:submitDeduction,chooseAction:chooseAction,ui:ui,
+  interactObject:interactObject,selectItem:selectItem,openPuzzle:openPuzzle,
+  puzzleStar:puzzleStar,puzzleRing:puzzleRing,puzzleRingCheck:puzzleRingCheck,puzzleRune:puzzleRune,
+  ruleCatch:ruleCatch,ruleStep:ruleStep,
   setPicks:function(p){ui.picks=p;}};
 persist();
 if(!save.tutorialSeen)ui.showTutorial=true;
+initPetals();
 drawStars();
 render();
 </script>

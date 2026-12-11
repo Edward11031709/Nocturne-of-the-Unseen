@@ -2,6 +2,16 @@
 
 All notable changes to this project are recorded here.
 
+## 2026-12-11 — Mobile-game overhaul v0.3.0
+- Player feedback after v0.2.0 playtest: not polished enough, no mobile-game feel, too much text, rules not engaging. v0.3.0 rebuilds presentation and gameplay around hands-on mechanisms (still one self-contained `index.html`, no external assets/CDN, itch.io ZIP-ready).
+- Art direction (original, genre-level inspiration only — no copied characters, motifs, UI assets or names): washi texture, gold-foil borders, cloud/wave bands, falling sakura petals, hanging lanterns, vertical title accents; courtyard home screen with large investigator/companion portraits, currency-style HUD pills, anomaly announcement card, fixed bottom navigation with red-dot badges; rarity frames (SSR/SR) on relics and companion; reward-ray settlement.
+- Escape-room gameplay: scene objects can be picked up into an inventory bar; select an item and use it on objects (matches light lamps, brass key opens the chart cabinet for a gear, gear repairs the clock; crank raises the plaque for the bell clapper). Wrong-item use gives feedback and +3 Disorder; object states visibly change (lit lamps glow, cabinet unlocks).
+- Three hands-on mini-games: star-chart linking (Observatory), rune memory matching and belfry gear-ring calibration (Sunken Belfry). Solving grants settlement Insight bonus; mistakes raise Disorder.
+- Playable rules: after assembling the deduction, a Rule Trial makes the anomaly rule real — catch the lagging shadow in the golden window (Observatory; wrong deduction narrows it) or cross stepping stones only during bell silence (Belfry; moving during a toll resets progress and raises Disorder).
+- Step-by-step coach-mark tutorial (golden rings): enter zone → pick up item → select item → use it on the lamp, so the first mechanism is solved hands-on within the first minute.
+- Save v3; v2 and legacy saves migrate automatically, including mid-expedition runs (new item/flag/puzzle fields backfilled). Bilingual zh/en for all new content; keyboard focus, reduced-motion, mute/volume preserved.
+- Tests: `tests/v03-mobile-game.test.mjs` added (7 tests); full suite 17/17. Scripted DOM playthrough verified courtyard → pickup → item use → star/rune/ring puzzles → deduction → both rule trials → graded settlement in both zones.
+
 ## 2026-12-11 — Vertical slice v0.2.0
 - Rebuilt `index.html` from the text prototype into a visual vertical slice (still a single self-contained file, no external assets or CDN, itch.io ZIP-ready with `index.html` at root).
 - Presentation: procedural SVG scenes for both zones (Midnight Observatory, The Sunken Belfry), investigator/companion portraits, clickable scene hotspots, starfield canvas, fog, transitions, responsive layout, visible keyboard focus, `prefers-reduced-motion` support.
