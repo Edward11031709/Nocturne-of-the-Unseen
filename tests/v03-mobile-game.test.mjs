@@ -83,7 +83,7 @@ test("rule-trial judges: shadow timing window and bell silence", () => {
   assert.equal(api.bellStepSuccess("toll"), false);
 });
 
-test("v2 save migrates to v3 without losing progress or mid-run state", () => {
+test("v2 save migrates to current version without losing progress or mid-run state", () => {
   const v2 = api.defaultSave();
   v2.version = 2;
   v2.insight = 77;
@@ -92,8 +92,8 @@ test("v2 save migrates to v3 without losing progress or mid-run state", () => {
   v2.cleared.observatory = "A";
   v2.run = { id: "run-old", zoneId: "belfry", phase: "explore", clues: ["rope"], disorder: 20, deductionScore: null };
   const migrated = api.migrateSave(JSON.parse(JSON.stringify(v2)), null);
-  assert.equal(migrated.version, 3);
-  assert.equal(api.SAVE_VERSION, 3);
+  assert.equal(migrated.version, api.SAVE_VERSION);
+  assert.ok(api.SAVE_VERSION >= 4);
   assert.equal(migrated.insight, 77);
   assert.equal(migrated.relics.needle.appraised, true);
   assert.equal(migrated.companion.bond, 3);
