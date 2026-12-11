@@ -117,5 +117,5 @@ test("v0.3 presentation hooks exist and page stays self-contained", () => {
   }
   assert.ok(!/src\s*=\s*"https?:/i.test(html), "no external src");
   assert.ok(!/href\s*=\s*"https?:/i.test(html), "no external href");
-  assert.ok(html.includes("0.5.0"), "version shown");
+  assert.ok(html.includes("0.6.0"), "version shown");
 });
