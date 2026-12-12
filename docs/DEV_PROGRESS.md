@@ -1,6 +1,5 @@
 # 開發進度頁面
 
-- 頁面：`docs/dev-progress.html`（四副本故事/設計/道具/模型截圖/美術/驗證 + 專業標準評分，截圖內嵌自包含）
-- 用途：驗證版本、對照試玩回饋找錯誤；驗證迴圈見 `docs/VERIFICATION_LOOP.md`
-- GitHub Pages：https://edward11031709.github.io/Nocturne-of-the-Unseen/docs/dev-progress.html （若 Pages 未啟用，先看 repo 檔案頁）
-- 更新方式：本機產生新版後照分支 → PR → merge 流程推送
+- 頁面：docs/dev-progress.html（GitHub Pages，自己看的開發記錄，含劇透）
+- 內容：四副本故事/設計/道具/截圖/美術/驗證、專業評分、普通/完美通關方式與設計、整體大故事架構、新副本規劃（木偶劇場等）、待辦清單、版本紀錄
+- 更新：本機 docs/make_dev_page.py 產生→截圖 base64 內嵌→分支 PR merge，Pages 自動更新
